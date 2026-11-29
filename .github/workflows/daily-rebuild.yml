@@ -19,10 +19,13 @@ jobs:
           python-version: '3.12'
       - name: 从上游重建播放列表
         run: python3 build_playlist.py
+      - name: 生成补好的节目单（黑龙江/重庆用 CCTVCat 补全）
+        run: python3 patch_epg.py epg/epg.xml
+        continue-on-error: true
       - name: 提交更新（有变化才提交）
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add iptv.m3u "IPTV-全频道-去重版.m3u" "IPTV-全频道-央视卫视港澳台日韩.m3u"
+          git add iptv.m3u "IPTV-全频道-去重版.m3u" "IPTV-全频道-央视卫视港澳台日韩.m3u" epg/epg.xml
           git diff --cached --quiet || git commit -m "每日自动更新：$(date -u +%Y-%m-%d)"
           git push
