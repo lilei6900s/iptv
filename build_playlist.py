@@ -951,11 +951,11 @@ def main():
 
     # 2026-11-29：Guovin 头里的 x-tvg-url 指向 master 分支 output/epg/epg.gz，
     # 该文件不存在（404；gd 分支的有，但节目单停在 2026-08-07）。改用
-    # fanmingming 的 e.xml（现用、当天数据，id 与播单 tvg-id 一致；已验证
-    # 湖北/北京/安徽三台与 App 显示逐字相符）。注意：这只修播单头的死链；
-    # 黑龙江（整周只有“暂无导播信息”占位）、重庆（每天 12:49–17:47 空档）
-    # 的缺失是节目单数据源本身没有这两台的数据，换源修不了。
-    _epg_url = "https://raw.githubusercontent.com/fanmingming/live/main/e.xml"
+    # 自家补好的节目单 epg/epg.xml（fanmingming e.xml 为底，黑龙江/重庆两台
+    # 用 CCTVCat 的完整节目表替换；每天重建时由 patch_epg.py 重新生成）。
+    # 注意：黑龙江（整周只有“暂无导播信息”占位）、重庆（每天 12:49–17:47
+    # 空档）的缺失是节目单数据源本身没有这两台的数据，换源修不了，只能这样补。
+    _epg_url = "https://cdn.jsdelivr.net/gh/lilei6900s/iptv@main/epg/epg.xml"
     header = [x for x in header if "x-tvg-url" not in x]
     if header and header[0].startswith("#EXTM3U"):
         header[0] = f'#EXTM3U x-tvg-url="{_epg_url}"'
