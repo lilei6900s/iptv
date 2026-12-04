@@ -588,13 +588,13 @@ SOURCE_OVERRIDES = {
     # [已验] 帧画面确认真实内容：CCTV4->WCETV美洲版，CCTV9->livehwc4(Y77)，
     # CCTV10->SkyGo（2026-11-19 用户报超时，改 txiptv 221.7.175.154）。[待测] 仅播放列表可达、内容待用户实测：其余改 74.91 /
     # 198.204.240 / jdshipin / GITV；用户反馈哪个仍是广告就再换。
-    "CCTV2": "http://74.91.26.218:82/live/cctv2hd.m3u8",  # 待测：原 107.150 播广告
-    "CCTV3": "http://74.91.26.218:82/live/cctv3hd.m3u8",  # 待测：原 63.141 播广告
+    "CCTV2": "http://120.40.39.246:352/newlive/live/hls/2/live.m3u8",  # 2026-12-04 音画不同步：74.91 疑编码层延迟；F05 slot 2 帧验《正点财经》1920x1080。
+    "CCTV3": "http://69.30.245.50/live/cctv3.m3u8",  # 2026-12-04 音画不同步：74.91 疑编码层延迟；69.30 帧验综艺 1920x1080（12-02 验过，12-04 今天复验）。
     "CCTV4": "https://h5cul1yar48um3t.wcetv.com/hls/cctv4.m3u8",  # 已验：帧确认 CCTV-4 美洲版真实内容
     "CCTV5": "http://120.40.39.246:352/newlive/live/hls/5/live.m3u8",  # 2026-11-18 深度 hunt 帧验证：真CCTV-5直播(CBA)，1920x1080/25fps/~8.6Mbps，整段下载+60秒稳定性复查通过；newlive 家族（同之前能播的 SD 源家族），电信福建。txiptv 223.78.65.165 对 2026-11-18 晚移除：用户反馈所有网络都卡，沙箱测其吞吐 1.85~8.85Mbps 剧烈波动、播放列表 9 秒才返回；该 host 是全单唯一移动(山东济南)源。勿无证据加回 txiptv。旧SD源 http://221.226.51.220:50081/newlive/live/hls/5/live.m3u8 保留作回退备选
     "CCTV5+": "http://183.129.255.66:8480/hls/6/index.m3u8",  # 2026-11-22 run #48：C29（哈尔滨电信 219.147.245.238）今早死（06:30 体检 + 07:06 复测均 HTTP 000）；换 hunt 第 3 名 C25（183.129.255.66:8480，帧验真 CCTV-5+ 直播 1920x1080/25fps ~7.9Mbps，钻石联赛多哈站男子标枪决赛，60 秒 sequence 推进；txiptv 同源 2026-11-18 因一直缓冲移除，勿无证据加回；备选 bfgd 4200000246）
-    "CCTV6": "http://74.91.26.218:82/live/cctv6hd.m3u8",  # 待测：原 63.141 播广告
-    "CCTV7": "http://74.91.26.218:82/live/cctv7hd.m3u8",  # 待测：原 107.150 播广告
+    "CCTV6": "http://120.40.39.246:352/newlive/live/hls/7/live.m3u8",  # 2026-12-04 音画不同步：74.91 疑编码层延迟；F05 slot 7 帧验电影《全面回忆》1920x1080。
+    "CCTV7": "http://38.75.136.137:98/gslb/dsdqpub/cctv7hd.m3u8?auth=testpub",  # 2026-12-04 音画不同步：74.91 疑编码层延迟；38.75 dsdqpub 帧验 CCTV 7 国防军事 1920x1080（69.30 今天沙箱不通，勿用）。
     "CCTV8": "http://69.30.245.50/live/cctv8.m3u8",  # 2026-11-29 run #67：63.141 今日上午刚换上又并到卖药循环（400-689-3979/金鹿丸）；69.30 备选今早帧验《追风者》720p，换后复验正片。
     "CCTV9": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv9hd",  # 2026-12-01 run #69：xykt-fix Y77 播单 0；63.141 帧验真节目（CCTV 9 纪录台标+脑科学纪录片）1920x1080。107.150/74.91/198.204 全是卖药 feed 已拒；bestK ytelc 404。
     "CCTV9纪录": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv9hd",  # 2026-12-01 run #69：与 CCTV-9 同一频道；livehwc4 官方流播单 0（token 失效），换同一 63.141 源；从此丢 DIRECT（livehwc4 直连没了），走代理，画质同为 1080p。
@@ -602,13 +602,13 @@ SOURCE_OVERRIDES = {
     "VTV7": "https://dethich.pw/vtv7/index.m3u8",  # 2026-12-02 run #69 修正：dethich.pw 12-02 体检自愈（分片 LIVE），暂缓换源改回原源；run #69 替源 VTV 官方 manifest vtvgolive 帧验干净（卡通猫+VTV7 台标，720p），留作备选，12-03 体检再看。
     "VTV8": "https://dethich.pw/vtv8/index.m3u8",  # 2026-12-02 run #69 修正：dethich.pw 12-02 体检自愈（分片 LIVE），暂缓换源改回原源；run #69 替源 VTV 官方 manifest vtvgolive 帧验干净（VTV8 台标+讣告，720p），留作备选，12-03 体检再看。
     "CCTV10": "http://221.7.175.154:8445/tsfile/live/1008_1.m3u8?key=txiptv&playlive=1&authid=0",  # 2026-11-19 用户报超时：SkyGo 在沙箱仍能播（双码率分片均 200），超时是用户到蒙古 CDN 的路径问题。改 txiptv 221.7.175.154（与 5/5+ 移除的 223.78.65.165 不同 host），2026-11-19 帧验真 CCTV-10 科教内容（1080p，分片 ~5.4MB/4s）；备选 59.39.89.130:60901 同内容但慢（18s），74.91 cctv10hd 播单活、分片现 404（中继间歇性，同刻 cctv6hd 也 404）；若再卡先回 SkyGo
-    "CCTV11": "http://74.91.26.218:82/live/cctv11hd.m3u8",  # 待测：原 198.204.228 播广告
-    "CCTV12": "http://74.91.26.218:82/live/cctv12hd.m3u8",  # 待测：原 107.150 播广告
-    "CCTV13": "http://74.91.26.218:82/live/cctv13hd.m3u8",  # 待测：原 63.141 播广告
-    "CCTV14": "http://74.91.26.218:82/live/cctv14hd.m3u8",  # 待测：原 198.204.228 播广告
-    "CCTV15": "http://74.91.26.218:82/live/cctv15hd.m3u8",  # 待测：原 63.141 播广告
+    "CCTV11": "http://38.75.136.137:98/gslb/dsdqpub/cctv11hd.m3u8?auth=testpub",  # 2026-12-04 音画不同步：74.91 疑编码层延迟；38.75 dsdqpub 帧验 CCTV 11 戏曲京剧 1920x1080（204.12 cctv11 今天沙箱不通，勿用）。
+    "CCTV12": "http://120.40.39.246:352/newlive/live/hls/13/live.m3u8",  # 2026-12-04 音画不同步：74.91 疑编码层延迟；F05 slot 13 帧验《以法之名》1920x1080。
+    "CCTV13": "http://120.40.39.246:352/newlive/live/hls/14/live.m3u8",  # 2026-12-04 音画不同步：74.91 疑编码层延迟；F05 slot 14 帧验《新闻直播间》1920x1080。
+    "CCTV14": "http://120.40.39.246:352/newlive/live/hls/15/live.m3u8",  # 2026-12-04 音画不同步：74.91 疑编码层延迟；F05 slot 15 帧验《猪猪侠》1920x1080。
+    "CCTV15": "http://183.129.255.66:8480/hls/16/index.m3u8",  # 2026-12-04 音画不同步：74.91 疑编码层延迟；C25 slot 16 帧验音乐正片 1920x1080（备选 F05 slot 16《丝路之星》）。
     "CCTV16": "http://198.204.240.250:82/live/cctv16hd.m3u8",  # 待测：原 38.75 播广告
-    "CCTV17": "http://74.91.26.218:82/live/cctv17hd.m3u8",  # 待测：原 264788 播广告
+    "CCTV17": "http://69.30.245.50/live/cctv17.m3u8",  # 2026-12-04 音画不同步：74.91 疑编码层延迟；69.30 帧验《鲜花盛开的村庄》1920x1080。
     "CETV1": "http://117.161.133.51:81/gitv_live/G_CETV-1/G_CETV-1.m3u8?p=GITV",  # 待测：原 198.204.228 播广告；沙箱无法直连
     "CETV2": "http://223.110.241.204:6610/gitv/live1/G_CETV-2/G_CETV-2/",  # 2026-11-20 换 GITV 全国源（陕西 PLTV 直连仍 0 字节；沙箱无法直连，待用户实测）
     # 2026-11-20 海南卫视：原 bfgd 4200000473 播单能拉、分片全超时（整个 bfgd 分片 host 挂了，用户报看不了）。换陕西移动 PLTV 3221225769（xyq254245 live.txt；同文件 CETV1=753/CETV2=756 与已上线的一致，同族邻台四川 768/东南 766/河南 767 印证 ID 映射）；沙箱无法直连，待用户在移动网实测。官方 hnntv 流帧验是真节目但 token 只活 2 小时、没法当静态源用；裸官方 URL 是 token 门（403），不换。2026-11-20 晚：陕西 PLTV 直连移动网仍 0 字节，源本身死/锁，换黑龙江 PLTV 3221226465（沙箱无法验证，待用户实测；若还超时则 PLTV 家族对该机无解）。2026-11-20 晚：黑龙江 PLTV 直连仍 0 字节，PLTV 家族对该机无解，改 GITV 全国源（Hl190909 播单，LYWS 码与深查的 GITV 302 路径一致；CETV-1/2 同换 GITV）。
@@ -742,7 +742,7 @@ SOURCE_OVERRIDES = {
     "天映频道": "https://cdn3.indevs.in/stream/live/typd/",  # 2026-11-22 run #51：原 jdshipin smt.php?id=Celestial 死（301→302 后超时；与天映经典同后端下线），换 indevs（帧验《我爱你！》1080p50，序列推进；只推干净 base URL，variant 的 per-fetch token 不写）
     "翡翠": "http://120.198.84.146:9901/tsfile/live/1020_1.m3u8",  # 2026-11-22 run #48：原 jdshipin/163189 中继入口抖动、用户看不了，换 txiptv 120.198.84.146（帧验翡翠台台标 1080p；不是已删的 223.78.65.165）
     # 全量排查修复（2026-11-14）：以下 5 个台的上游源已死，改用实测直播源
-    "CCTV6电影": "http://74.91.26.218:82/live/cctv6hd.m3u8",  # 与 CCTV-6 同源；原 1905 PHP 已坏
+    "CCTV6电影": "http://120.40.39.246:352/newlive/live/hls/7/live.m3u8",  # 2026-12-04 音画不同步：与 CCTV-6 同源，跟 CCTV-6 一起换到 F05 slot 7。
     "安多卫视": "http://play.kankanlive.com/live/1711956137852982.m3u8",  # DB AndoTV.cn，内容待用户确认
     "新昌新闻综合": "https://l.cztvcloud.com/channels/lantian/SXxinchang1/720p.m3u8",
     "武进生活": "https://live.wjyanghu.com/live/CH2.m3u8",
