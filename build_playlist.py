@@ -740,7 +740,8 @@ SOURCE_OVERRIDES = {
     "千禧经典": "http://php.jdshipin.com/TVOD/iptv.php?id=tvbc",  # TVB千禧经典台
     "无线星河": "https://cdn3.indevs.in/stream/live/tvbxh/",  # 2026-11-22 run #48：原 jdshipin/163189 中继冻结循环（sequence 卡 2489），换 indevs（帧验《玫瑰战争》1080p；只推干净 base URL，variant 的 per-fetch token 不写）
     "天映频道": "https://cdn3.indevs.in/stream/live/typd/",  # 2026-11-22 run #51：原 jdshipin smt.php?id=Celestial 死（301→302 后超时；与天映经典同后端下线），换 indevs（帧验《我爱你！》1080p50，序列推进；只推干净 base URL，variant 的 per-fetch token 不写）
-    "翡翠": "http://120.198.84.146:9901/tsfile/live/1020_1.m3u8",  # 2026-11-22 run #48：原 jdshipin/163189 中继入口抖动、用户看不了，换 txiptv 120.198.84.146（帧验翡翠台台标 1080p；不是已删的 223.78.65.165）
+    "翡翠": "http://php.jdshipin.com:8880/TVOD/iptv.php?id=fct3",  # 2026-12-05 用户报看三四秒就缓冲：txiptv 1080p50、8.7Mbps，4.2s 分片沙箱拉 40 秒，跟 12-04 央视 1 台 F05 同因；fct3 帧验真翡翠台（台庆综艺+翡翠台台标）HEVC 1080p，4.8MB 分片拉 2.4s。注：2026-11-22 run #48 曾因 jdshipin/163189 入口抖动换走，这次 fct3 入口两次拉取都快，先用；备选：北美版 j1（TVBJ1 台标，节目编排不同）、原 txiptv 1020_1。
+    "RTHK31": "http://php.jdshipin.com:8880/TVOD/iptv.php?id=rthk31",  # 2026-12-05 用户报 31-35 超时：31 官方 Akamai 只走香港节点，沙箱 403 属预期拦截，源没挂；163189 中继帧验真 RTHK 31（乒乓世界杯准决赛+RTHK31 台标）1080p，10s 分片 6.3MB 拉得快。33/34/35 无任何非 Akamai 备选，只能等香港节点恢复。,  # 2026-11-22 run #48：原 jdshipin/163189 中继入口抖动、用户看不了，换 txiptv 120.198.84.146（帧验翡翠台台标 1080p；不是已删的 223.78.65.165）
     # 全量排查修复（2026-11-14）：以下 5 个台的上游源已死，改用实测直播源
     "CCTV6电影": "http://120.40.39.246:352/newlive/live/hls/7/live.m3u8",  # 2026-12-04 音画不同步：与 CCTV-6 同源，跟 CCTV-6 一起换到 F05 slot 7。
     "安多卫视": "http://play.kankanlive.com/live/1711956137852982.m3u8",  # DB AndoTV.cn，内容待用户确认
