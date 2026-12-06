@@ -1,0 +1,7 @@
+# 抖音走策略节点 (Loon 远程规则, 粘贴链接到 Loon 配置 > 远程规则)
+DOMAIN-SUFFIX,douyin.com,🚀 策略选择
+DOMAIN-SUFFIX,iesdouyin.com,🚀 策略选择
+DOMAIN-SUFFIX,douyincdn.com,🚀 策略选择
+DOMAIN-SUFFIX,douyinstatic.com,🚀 策略选择
+DOMAIN-SUFFIX,douyinvod.com,🚀 策略选择
+DOMAIN-SUFFIX,aweme.snssdk.com,🚀 策略选择
