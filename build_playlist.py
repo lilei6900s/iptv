@@ -626,7 +626,7 @@ SOURCE_OVERRIDES = {
     "云南卫视": "https://h5cul1yar48um3t.wcetv.com/hls/yunnantv.m3u8",  # 帧验《独立纵队》
     "北京卫视": "http://38.75.136.137:98/gslb/dsdqbv/bjwshd.m3u8?auth=test20251009",  # 2026-11-29 run #67：63.141 并到 400-689-3979/金鹿丸卖药循环；Guovin 38.75 dsdqbv 帧验带台标广告时段 1920x1080（次选：38.75 dsdq 中继，bv 分支本次帧验为真节目）。
     "重庆卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cqwshd",  # 2026-11-22 run #48：107.150 中继并台播同一广告，换回 63.141（播单已验各台独立）
-    "东南卫视": "http://120.76.248.139/live/bfgd/4200000483.m3u8",  # 2026-12-01 run #68 修正：bfgd 12-01 体检半夜自愈（分片 LIVE），暂缓换源改回 bfgd 原源；run #68 替源 38.75 dsdqpub 帧验干净，留作备选，12-02 体检再看。
+    "东南卫视": "http://120.76.248.139/live/bfgd/4200000483.m3u8",  # 2026-12-05 bfgd 4200000483 早体检新坏、中午复查仍死（分片 curl 52）；63.141 帧验真节目带台标 1080p，7.6s 分片 2.5s 拉完。备选 107.150 dnwshd 亦真节目；拒 38.75 dsdqpub（已掉 720p 且 10s 分片拉 21.6s）、fjtv 官方（302 后 exit 7）。
     "广西卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gxwshd",  # 2026-11-22 run #48：107.150 中继并台播同一广告，换回 63.141（播单已验各台独立）
     "江苏卫视": "http://38.75.136.137:98/gslb/dsdqbv/jswshd.m3u8?auth=test20251009",  # 2026-11-29 run #67：63.141 并到 400-913-5966 金鹿丸卖药循环；Guovin 38.75 dsdqbv 帧验真节目（台标+古装剧）1920x1080（次选：38.75 dsdq 中继，bv 分支本次帧验为真节目；江苏卫视4K 独立条目未动）。
     "辽宁卫视": "http://204.12.221.218:8181/3m1080p/lnws.m3u8",  # 2026-11-29 run #67：63.141 并到 400-1106-678 卖药循环；Guovin 204.12 帧验真节目（草原纪录片）1920x1080，与 198.204 同 feed，换后复验。
@@ -647,7 +647,7 @@ SOURCE_OVERRIDES = {
     "甘肃卫视": "http://69.30.245.50/live/gswshd.m3u8",  # 2026-12-05 38.75 dsdqpub 翻卖药（400-689-3979，无台标），63.141 亦卖药（金鹿丸）；69.30 帧验真节目《飞虎神鹰》37 带台标 1080p，两次拉取 1.7s/2.3s。备选 bfgd 4200000119 亦真节目但 5s 分片拉 6.3s 偏慢；198.204/74.91 均卖药。
     "安徽卫视": "http://204.12.221.218:8181/3m1080p/ahws.m3u8",  # 2026-11-29 run #67：63.141 并到 400-1106-678 卖药循环；Guovin 204.12 帧验带台标广告时段 1920x1080，与 198.204 同 feed，换后复验正片。
     "深圳卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=szwshd",  # 2026-11-22 run #48：107.150 中继并台播同一广告，换回 63.141（播单已验各台独立）
-    "河南卫视": "http://69.30.245.50/live/haws.m3u8",  # 2026-12-04 16:13 用户报超时：38.75 dsdqpub 当天 5XX 整站抖；69.30 两次帧验河南卫视台标+购物真节目 1920x1080（63.141/204.12 与它同一 feed，107.150 已死）。
+    "河南卫视": "http://107.150.60.122/live/hawshd.m3u8",  # 2026-12-06 体检新坏：69.30 haws 302 死；107.150 两次帧验真节目（河南卫视台标+少儿动画正片）1920x1080，10s 分片 1.9s。63.141 播 400-066-2600、38.75 dsdqpub 播 400-689-3979 卖药已拒；173.208 302、txiptv 000、bestK 签名 000 全死。107.150 后端轮换，偶有拉取失败。
     "湖北卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hbwshd",  # 2026-11-22 run #48：107.150 中继并台播同一广告，换回 63.141（播单已验各台独立）
     "青海卫视": "http://38.75.136.137:98/gslb/dsdqpub/qhws.m3u8?auth=testpub",  # 2026-12-03 run #70：63.141 分片 404（历史卖药 feed）；38.75 dsdqpub 帧验青海卫视台标+盐官古城纪录片 1920x1080；解掉滞留 4 台之一；198.204 拒（跳 applive/byt 卖药 400-1106-678）、bfgd 4200000111 空回應。
     # 2026-11-19 福建海峡卫视：原 Guovin 源 38.64.72.148 modn 404 已死（2026-11-14 审计即死，用户 2026-11-19 04:00 报不能看）。换官方源：r.jdshipin 短链跳转到 live1-fuyun.fjtv.net/haixiapd/hd/live.m3u8（海博TV 官方流，640x360/25fps，分片实测 200）。注意：2026-11-19 04:0x 帧验为“因版权问题暂时无法观看”slate——官方流在部分节目时段黑屏，待用户白天实测内容；短链每次跳转带 _upt 参数，勿写死最终 URL。备选未验：pi.0472.org/hls/hxws.m3u8（沙箱无法直连）。
@@ -705,7 +705,8 @@ SOURCE_OVERRIDES = {
     "3HD": "https://live-us1.thaimomo.com/live-as/ch3hd-2/playlist.m3u8",
     "AmarinTV": "https://live-us1.thaimomo.com/live-as/chamarin-2/playlist.m3u8",
     "Channel8": "https://live-us1.thaimomo.com/live-as/cheight-2/playlist.m3u8",
-    "MCOT": "https://mcothd-streaming-edge-cdn.mcot.net/tencentmcot/smil:tencentmcot.smil/playlist.m3u8",  # 官方源主播放列表，AVPlayer 自适应(500k-3M)
+    "MCOT": "https://live-us1.thaimomo.com/live-as/chmcothd-3/playlist.m3u8",  # 2026-12-06 体检新坏：官方 mcot edge 404 死；thaimomo 帧验 MCOT HD 30 台标+泰语购物真节目 1024x576，10s 分片 3.9s；v2h gdhk 403。thaimomo 脆弱，已跟 variant 验过。
+    "VTV1": "https://luuchieu.truyenhinhso.vn/media/live/C90B082632CD4A75F4B3EDB3/index.m3u8",  # 2026-12-06 体检新坏：dethich vtv1 404 死；luuchieu 帧验 VTV1 台标+新闻真节目 1280x720，5.6s 分片 2.3s。
     "NationTV": "https://live-us1.thaimomo.com/live-as/chNation-2/playlist.m3u8",
     "ThairathTV": "https://live-us1.thaimomo.com/live-as/chthairathhd-2/playlist.m3u8",
     "WorkpointTV": "https://live-us1.thaimomo.com/live-as/chworkpointt-2/playlist.m3u8",
