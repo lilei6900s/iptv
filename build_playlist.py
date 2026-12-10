@@ -948,7 +948,7 @@ LIVE_SG_URLS = {
     'https://amg01082-cna-amg01082c1-rlaxx-us-11304.playouts.now.amagi.tv/playlist.m3u8',
 }
 
-GROUP_ORDER = ["央视", "卫视", "港澳台", "新加坡", "泰国", "越南", "老挝", "菲律宾", "日韩", "地方台", "其他"]
+GROUP_ORDER = ["央视", "卫视", "港澳台", "新加坡", "日本", "韩国", "泰国", "越南", "老挝", "菲律宾", "地方台", "其他"]
 
 # 港澳台组内排序（2026-11-11 用户要求）：香港在上，澳门其次，台湾最后，
 # 归属不明的（CNA 等海外/综合台）排在末尾、保持原有相对顺序。
@@ -986,10 +986,14 @@ HK_MARKERS = (
     "Supreme Master", "CNA", "NOW NEWS", "WXTV", "SJTV", "Dali TV",
     "人间卫视", "ELEVEN",
 )
-JP_KR_MARKERS = (
-    "NHK", "Nippon", "TV Tokyo", "Fuji", "TV Asahi", "TBS", "MBS", "KBS",
-    "SBS", "MBC", "JTBC", "tvN", "Arirang", "EBS", "YTN", "WOWOW", "KPop",
-    "韩国", "日本", "JP1", "BS-",
+JP_MARKERS = (
+    "NHK", "Nippon", "TV Tokyo", "Fuji", "TV Asahi", "WOWOW", "日本",
+    "Japan", "Japanese", "JP1", "BS-", "Yamagata", "Sakuranbo", "GSTV",
+    "CNNj", "气象新闻台", "东京电视台",
+)
+KR_MARKERS = (
+    "KBS", "SBS", "MBC", "JTBC", "tvN", "Arirang", "阿里郎", "EBS",
+    "YTN", "KPop", "韩国", "Korea", "Korean", "TV朝鲜",
 )
 # Upstream groups that are specialty content, not local channels.
 SPECIALTY_GROUPS = {
@@ -1041,17 +1045,18 @@ def classify(display, upstream_group, source):
                                           "Xinjiang TV", "Xizang TV",
                                           "Zhejiang TV")):
         return "卫视"
-    if re.search(r"[\u3040-\u30ff\uac00-\ud7af]", d) or any(
-            m in d for m in JP_KR_MARKERS):
-        return "日韩"
+    if source in ("jp", "kr"):
+        if any(m in d for m in SHOP_MARKERS):
+            return "其他"
+        return "日本" if source == "jp" else "韩国"
+    if re.search(r"[\u3040-\u30ff]", d) or any(m in d for m in JP_MARKERS):
+        return "日本"
+    if re.search(r"[\uac00-\ud7af]", d) or any(m in d for m in KR_MARKERS):
+        return "韩国"
     if any(k in d for k in ("围棋", "棋牌")):
         return "其他"
     if source in ("hk", "tw"):
         return "港澳台"
-    if source in ("jp", "kr"):
-        if any(m in d for m in SHOP_MARKERS):
-            return "其他"
-        return "日韩"
     if d.startswith("QTV") or any(p in d for p in LOCAL_ENGLISH):
         return "地方台"
     if upstream_group in SPECIALTY_GROUPS:
@@ -1161,6 +1166,17 @@ def resolve_lotustv_url():
         return LOTUSTV_FALLBACK_URL
 
 
+# 日本电视剧/娱乐台补充（2026-12-11 用户要求多加能播电视剧的日本台；
+# 以下 5 条均已抽帧验为真节目。TBS 走 mov3，需已有 Referer 插件）。
+EXTRA_JP_CHANNELS = [
+    ('日本TBS电视台', 'https://tbs5.mov3.co/hls/tbs.m3u8'),
+    ('日本时代剧TV', 'https://livetv.fastv.jp/channel_assembly/696074B664B80F46A876/master.m3u8'),
+    ('日本亚洲娱乐台', 'https://livetv.fastv.jp/channel_assembly/696078CF64B81069221E/master.m3u8'),
+    ('LeminoTV', 'https://livetv.fastv.jp/channel_assembly/696082290000105F1525/master.m3u8'),
+    ('Animax FREE', 'https://livetv.fastv.jp/channel_assembly/69608FB2725E0FA3B972/master.m3u8'),
+]
+
+
 def main():
     all_entries = []  # (source, extinf, display, url)
     header = ["#EXTM3U"]
@@ -1193,6 +1209,9 @@ def main():
                      'tvg-logo="https://www.lotustv.mo/view/assets/image/logo.png" '
                      'group-title="港澳台",澳门莲花卫视')
     all_entries.append(("hk", _lotus_extinf, "澳门莲花卫视", _lotus_url, []))
+    for _jp_name, _jp_url in EXTRA_JP_CHANNELS:
+        _jp_extinf = f'#EXTINF:-1 group-title="日本",{_jp_name}'
+        all_entries.append(("jp", _jp_extinf, _jp_name, _jp_url, []))
 
     # merged: drop exact (display, url) duplicates, drop junk entries
     merged = []
