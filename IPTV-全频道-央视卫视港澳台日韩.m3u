@@ -1792,3 +1792,5 @@ https://livetv.fastv.jp/channel_assembly/696078CF64B81069221E/master.m3u8
 https://livetv.fastv.jp/channel_assembly/696082290000105F1525/master.m3u8
 #EXTINF:-1 group-title="日本",Animax FREE
 https://livetv.fastv.jp/channel_assembly/69608FB2725E0FA3B972/master.m3u8
+#EXTINF:-1 group-title="日本",日本电影电视剧台
+https://cdn-apne1.tsv2.amagi.tv/linear/amg01287-rakutentvjapan-moviecmaf-rakutenjp/playlist.m3u8

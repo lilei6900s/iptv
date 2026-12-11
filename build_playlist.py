@@ -598,9 +598,15 @@ SOURCE_OVERRIDES = {
     "CCTV8": "http://69.30.245.50/live/cctv8.m3u8",  # 2026-11-29 run #67：63.141 今日上午刚换上又并到卖药循环（400-689-3979/金鹿丸）；69.30 备选今早帧验《追风者》720p，换后复验正片。
     "CCTV9": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv9hd",  # 2026-12-01 run #69：xykt-fix Y77 播单 0；63.141 帧验真节目（CCTV 9 纪录台标+脑科学纪录片）1920x1080。107.150/74.91/198.204 全是卖药 feed 已拒；bestK ytelc 404。
     "CCTV9纪录": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv9hd",  # 2026-12-01 run #69：与 CCTV-9 同一频道；livehwc4 官方流播单 0（token 失效），换同一 63.141 源；从此丢 DIRECT（livehwc4 直连没了），走代理，画质同为 1080p。
-    "VTV6": "https://dethich.pw/vtv6/index.m3u8",  # 2026-12-02 run #69 修正：dethich.pw 12-02 体检自愈（分片 LIVE），暂缓换源改回原源；run #69 替源 VTV 官方 manifest vtvgolive 帧验干净（儿童博物馆+VTV 台标，720p），留作备选，12-03 体检再看。
-    "VTV7": "https://dethich.pw/vtv7/index.m3u8",  # 2026-12-02 run #69 修正：dethich.pw 12-02 体检自愈（分片 LIVE），暂缓换源改回原源；run #69 替源 VTV 官方 manifest vtvgolive 帧验干净（卡通猫+VTV7 台标，720p），留作备选，12-03 体检再看。
-    "VTV8": "https://dethich.pw/vtv8/index.m3u8",  # 2026-12-02 run #69 修正：dethich.pw 12-02 体检自愈（分片 LIVE），暂缓换源改回原源；run #69 替源 VTV 官方 manifest vtvgolive 帧验干净（VTV8 台标+讣告，720p），留作备选，12-03 体检再看。
+    "VTV6": "https://dethich.pw/vtv6/index.m3u8",  # 2026-12-11 run #73：dethich vtv6 404 死；官方 manifest vtv6 两次抽帧均为 VTV10 内容（足球+VTV10 台标，720p），不能当 VTV6 用；vtvgiaitri vtv6 连不上、FPT 403、vcdn 连不上，无可用 VTV6 替源，先留死源待明早体检观察。
+    "VTV7": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv7/master.m3u8",  # 2026-12-11 run #73：dethich vtv7 404 死；官方 manifest 帧验 VTV7 台标+儿童节目真节目 1280x720。
+    "VTV8": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv8/master.m3u8",  # 2026-12-11 run #73：dethich vtv8 子播单 404 死；官方 manifest 帧验 VTV8 台标+民族歌舞真节目 1280x720。
+    "VTV5": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5/master.m3u8",  # 2026-12-11 run #73：dethich vtv5 子播单 404 死；官方 manifest 帧验 VTV5 台标+座谈真节目 1280x720。
+    "VTV5TayNamBo": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5tnb/master.m3u8",  # 2026-12-11 run #73：dethich vtv5tnb 子播单 404 死；官方 manifest 帧验 VTV5 TAY NAM BO 台标 1280x720。
+    "VTV5TayNguyen": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv5tn/master.m3u8",  # 2026-12-11 run #73：dethich vtv5tn 子播单 404 死；官方 manifest 帧验 VTV5 TIENG K'HO（西原高棉语）台标+开学典礼真节目 1280x720。
+    "VTV9": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv9/master.m3u8",  # 2026-12-11 run #73：dethich vtv9 子播单 404 死；官方 manifest 帧验 VTV9 台标+访谈真节目 1280x720。
+    "VTV10": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv6/master.m3u8",  # 2026-12-11 run #73：dethich vtv10 子播单 404 死；官方 vtv10 slug 返回 400 storage error；注意官方 vtv6 manifest 两次抽帧均为 VTV10 内容（360p 自然风光 + 720p 足球赛，VTV10 台标），故以此作 VTV10 替源，勿作 VTV6 用。
+    "BloombergAsia": "https://bloomberg.com/media-manifest/streams/asia.m3u8",  # 2026-12-11 run #73：epg.pw 超时连不上；官方 asia manifest 帧验 Bloomberg The Asia Trade（亚洲股市）真节目 1280x720。
     "CCTV10": "http://221.7.175.154:8445/tsfile/live/1008_1.m3u8?key=txiptv&playlive=1&authid=0",  # 2026-11-19 用户报超时：SkyGo 在沙箱仍能播（双码率分片均 200），超时是用户到蒙古 CDN 的路径问题。改 txiptv 221.7.175.154（与 5/5+ 移除的 223.78.65.165 不同 host），2026-11-19 帧验真 CCTV-10 科教内容（1080p，分片 ~5.4MB/4s）；备选 59.39.89.130:60901 同内容但慢（18s），74.91 cctv10hd 播单活、分片现 404（中继间歇性，同刻 cctv6hd 也 404）；若再卡先回 SkyGo
     "CCTV11": "http://120.40.39.246:352/newlive/live/hls/12/live.m3u8",  # 2026-12-04 14:48 用户报超时：38.75 dsdqpub 当天 5XX；F05 slot 12 帧验 CCTV 11 戏曲台标 1920x1080（当时本台广告段）。
     "CCTV12": "http://120.40.39.246:352/newlive/live/hls/13/live.m3u8",  # 2026-12-04 音画不同步：74.91 疑编码层延迟；F05 slot 13 帧验《以法之名》1920x1080。
@@ -1167,13 +1173,14 @@ def resolve_lotustv_url():
 
 
 # 日本电视剧/娱乐台补充（2026-12-11 用户要求多加能播电视剧的日本台；
-# 以下 5 条均已抽帧验为真节目。TBS 走 mov3，需已有 Referer 插件）。
+# 以下 6 条均已抽帧验为真节目。TBS 走 mov3，需已有 Referer 插件）。
 EXTRA_JP_CHANNELS = [
     ('日本TBS电视台', 'https://tbs5.mov3.co/hls/tbs.m3u8'),
     ('日本时代剧TV', 'https://livetv.fastv.jp/channel_assembly/696074B664B80F46A876/master.m3u8'),
     ('日本亚洲娱乐台', 'https://livetv.fastv.jp/channel_assembly/696078CF64B81069221E/master.m3u8'),
     ('LeminoTV', 'https://livetv.fastv.jp/channel_assembly/696082290000105F1525/master.m3u8'),
     ('Animax FREE', 'https://livetv.fastv.jp/channel_assembly/69608FB2725E0FA3B972/master.m3u8'),
+    ('日本电影电视剧台', 'https://cdn-apne1.tsv2.amagi.tv/linear/amg01287-rakutentvjapan-moviecmaf-rakutenjp/playlist.m3u8'),  # ムビドラTV（Rakuten TV Japan 电影电视剧 FAST 台；2026-12-11 run #73 补加：播单 200、10 分片、序列推进、无 ENDLIST，probe 1920x1080，抽帧真实动画节目画面；电影+电视剧轮播，非剧集专属台）
 ]
 
 
