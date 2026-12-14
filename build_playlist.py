@@ -680,6 +680,14 @@ SOURCE_OVERRIDES = {
     "浙江生活": "http://ali-xwl.cztv.com/live/channel031080Plxw.m3u8",
     "浙江民生": "http://ali-xwl.cztv.com/live/channel061080Plxw.m3u8",
     "浙江教科": "http://ali-xwl.cztv.com/live/channel041080Plxw.m3u8",
+    # 2026-12-15 地方台高清检查（214 台全测）：以下 4 台现源为 ali-m-l 同频道
+    # 720p 版，同路径 1080p 版实测 LIVE 1920x1080 h264、帧验真节目带浙江台标
+    # （浙江休闲台帧为自家购物广告时段），换 1080p 版。余姚姚江文化
+    # SXyuyao3/1080p 画面解码损坏（花屏竖条），已拒、保留现源。
+    "浙江教育": "http://ali-m-l.cztv.com/channels/lantian/channel04/1080p.m3u8",
+    "浙江休闲": "http://ali-m-l.cztv.com/channels/lantian/channel006/1080p.m3u8",
+    "浙江数码时代": "http://ali-m-l.cztv.com/channels/lantian/channel12/1080p.m3u8",
+    "数码时代": "http://ali-m-l.cztv.com/channels/lantian/channel12/1080p.m3u8",
     # 浙江 6 个县级台：原 freetv.fun 全死（522），换浙江广电官方 cztvcloud
     # lantian SX* 720p（?zzhed），帧验真节目；嵊泗帧为停机检修测试卡（无台标，
     # 身份靠路径判定，恢复播出后需复验），其余 5 台均为真节目。
