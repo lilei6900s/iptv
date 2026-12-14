@@ -565,7 +565,7 @@ def excluded(display):
 # keeps the live source and the merged file still holds all backups.
 SOURCE_OVERRIDES = {
     "湖南卫视": "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8",  # 芒果 4K HEVC 源（3840x2160，沙箱验过是活的）；2026-11-27 用户要 4K 换上后手机超时，加 DIRECT 规则仍超时，重找无其他 4K 源，同日换回 63.141 1080p。勿无证据再换回。
-    "广东卫视": "https://h5cul1yar48um3t.wcetv.com/hls/gdsatellite.m3u8",  # 2026-11-30 run #68：bfgd 全站分片死（今早体检 12 台全 PLAYLIST_ONLY）；iptv-org WCETV（广东台海外平台）帧验真节目（台标+《苍狼》24集）1280x720。63.141/dsdqpub 1080p 今早亦帧验干净，作备选。
+    "广东卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gdwshd",  # 2026-12-14 体检新坏：WCETV gdsatellite 播单 404（同 host CCTV-4 仍活，复测仍 404）；换 Guovin 63.141 gdwshd，两次帧验广东卫视台标真节目/自家广告时段 1920x1080，序列推进，分片 1.6-2.3s。备选 38.75 dsdqpub 同 feed 亦干净；107.150 播无台标卖药已拒，bfgd 分片空回应。63.141 中继池会轮换，每日体检盯并台，待手机确认。
     "四川卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=scwshd",  # 2026-11-22 run #48：107.150 中继并台播同一广告，换回 63.141（播单已验各台独立）
     "江西卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jxwshd",  # 2026-11-22 run #48：107.150 中继并台播同一广告，换回 63.141（播单已验各台独立）
     "贵州卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gzwshd",  # 2026-11-22 run #48：107.150 中继并台播同一广告，换回 63.141（播单已验各台独立）
@@ -634,7 +634,7 @@ SOURCE_OVERRIDES = {
     "浙江国际": "http://ali-xwl.cztv.com/live/channel101080Plxw.m3u8",  # 2026-11-22 run #49：原 ali-m-l channel10 同样冻结（序列恒 287140087），换官方 ali-xwl，帧验《孤战迷城》1080p，序列 156835→156840 推进
     "河北卫视": "https://restream.pdtvhd.com/memfs/1db8c005-9365-4b32-94a4-3736987b5646.m3u8",  # 帧验《大决战》；官方 live101 是美丽河北慢直播风景画面，不用
     "吉林卫视": "http://221.7.175.154:8445/tsfile/live/1014_1.m3u8?key=txiptv&playlive=1&authid=0",  # 帧验《薛仁贵传奇》ep41
-    "云南卫视": "https://h5cul1yar48um3t.wcetv.com/hls/yunnantv.m3u8",  # 帧验《独立纵队》
+    "云南卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ynwshd",  # 2026-12-14 体检新坏：WCETV yunnantv 播单 404（复测仍 404）；换 Guovin 63.141 ynwshd，两次帧验云南卫视台标养生节目真节目 1920x1080，序列推进，分片 1.9-2.7s。备选 192.151.150.154 同 feed 亦干净；107.150 播无台标卖药、bestK nn.7x9d.cn 404 已拒，bfgd 能播但分片 9.9s 偏慢且 bfgd 今日抖动。63.141 中继池会轮换，每日体检盯并台，待手机确认。
     "北京卫视": "http://38.75.136.137:98/gslb/dsdqbv/bjwshd.m3u8?auth=test20251009",  # 2026-11-29 run #67：63.141 并到 400-689-3979/金鹿丸卖药循环；Guovin 38.75 dsdqbv 帧验带台标广告时段 1920x1080（次选：38.75 dsdq 中继，bv 分支本次帧验为真节目）。
     "重庆卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cqwshd",  # 2026-11-22 run #48：107.150 中继并台播同一广告，换回 63.141（播单已验各台独立）
     "东南卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dnwshd",  # 2026-12-05 bfgd 4200000483 早体检新坏、中午复查仍死（分片 curl 52）；63.141 帧验真节目带台标 1080p，7.6s 分片 2.5s 拉完。备选 107.150 dnwshd 亦真节目；拒 38.75 dsdqpub（已掉 720p 且 10s 分片拉 21.6s）、fjtv 官方（302 后 exit 7）。
