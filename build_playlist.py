@@ -598,6 +598,7 @@ SOURCE_OVERRIDES = {
     "CCTV8": "http://69.30.245.50/live/cctv8.m3u8",  # 2026-11-29 run #67：63.141 今日上午刚换上又并到卖药循环（400-689-3979/金鹿丸）；69.30 备选今早帧验《追风者》720p，换后复验正片。
     "CCTV9": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv9hd",  # 2026-12-01 run #69：xykt-fix Y77 播单 0；63.141 帧验真节目（CCTV 9 纪录台标+脑科学纪录片）1920x1080。107.150/74.91/198.204 全是卖药 feed 已拒；bestK ytelc 404。
     "CCTV9纪录": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cctv9hd",  # 2026-12-01 run #69：与 CCTV-9 同一频道；livehwc4 官方流播单 0（token 失效），换同一 63.141 源；从此丢 DIRECT（livehwc4 直连没了），走代理，画质同为 1080p。
+    "VTV2": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv2/master.m3u8",  # 2026-12-15 体检新坏：125hvt.ddns 403 死、dethich vtv2 404；官方 manifest（与 VTV5/7/8/9 同族）帧验 VTV2 台标农业节目真节目 1280x720。
     "VTV6": "https://dethich.pw/vtv6/index.m3u8",  # 2026-12-11 run #73：dethich vtv6 404 死；官方 manifest vtv6 两次抽帧均为 VTV10 内容（足球+VTV10 台标，720p），不能当 VTV6 用；vtvgiaitri vtv6 连不上、FPT 403、vcdn 连不上，无可用 VTV6 替源，先留死源待明早体检观察。
     "VTV7": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv7/master.m3u8",  # 2026-12-11 run #73：dethich vtv7 404 死；官方 manifest 帧验 VTV7 台标+儿童节目真节目 1280x720。
     "VTV8": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv8/master.m3u8",  # 2026-12-11 run #73：dethich vtv8 子播单 404 死；官方 manifest 帧验 VTV8 台标+民族歌舞真节目 1280x720。
@@ -662,7 +663,8 @@ SOURCE_OVERRIDES = {
     "湖北卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hbwshd",  # 2026-11-22 run #48：107.150 中继并台播同一广告，换回 63.141（播单已验各台独立）
     "青海卫视": "http://38.75.136.137:98/gslb/dsdqpub/qhws.m3u8?auth=testpub",  # 2026-12-03 run #70：63.141 分片 404（历史卖药 feed）；38.75 dsdqpub 帧验青海卫视台标+盐官古城纪录片 1920x1080；解掉滞留 4 台之一；198.204 拒（跳 applive/byt 卖药 400-1106-678）、bfgd 4200000111 空回應。
     # 2026-11-19 福建海峡卫视：原 Guovin 源 38.64.72.148 modn 404 已死（2026-11-14 审计即死，用户 2026-11-19 04:00 报不能看）。换官方源：r.jdshipin 短链跳转到 live1-fuyun.fjtv.net/haixiapd/hd/live.m3u8（海博TV 官方流，640x360/25fps，分片实测 200）。注意：2026-11-19 04:0x 帧验为“因版权问题暂时无法观看”slate——官方流在部分节目时段黑屏，待用户白天实测内容；短链每次跳转带 _upt 参数，勿写死最终 URL。备选未验：pi.0472.org/hls/hxws.m3u8（沙箱无法直连）。
-    "福建海峡卫视": "http://r.jdshipin.com/WtYt3",
+    # 2026-12-15 体检新坏：r.jdshipin 短链 302 跳 127.0.0.1 死，官方 fjtv 直链同样跳 127（沙箱出口拦截）；Guovin modn 4009 仍 404、italkbbtv 是网页、pi.0472 空回應。换 iptv-org streams 的 ip1.xiaomidadi.cn:8004 源，两次帧验海峡卫视台标真节目《本色华年》1920x1080 HEVC、序列推进（7149→7164）、分片 2.1s。
+    "福建海峡卫视": "http://ip1.xiaomidadi.cn:8004/pull/Jz1noGIw0vdIts18/hls.m3u8",
     # 2026-11-19 澳门体育/澳门综艺：原 cdn6.163189.xyz 中继已死（200 但无 #EXTM3U，2026-11-14 审计即死，用户 2026-11-19 12:04 报不能看）。先换 TDM 官方流（live3.tdm.com.mo）run #28 上线，但用户刷新后仍超时——TDM 直连疑似限澳门 IP。改换同中继的另一入口 cdn.qd.je/163189/{amty,amzy}（与在播的澳视卫星/澳视澳门同族：jdshipin 短链解析后就是 cdn.qd.je/163189/as、asam），2026-11-19 12:25 沙箱实测：主播单→cdn6.cc.cd 变体→分片 200（~3.5MB/10s），1080p25 h264，帧验真内容（体育=澳门大赛车直播，综艺=电视剧+澳门综艺角标）。
     # 2026-12-06 还原：TDM 官方 720p 四路用户手机全超时（与 11-19 相同，疑限澳门 IP），换回 163189 中继（录播循环，至少能放；待中继恢复直播再复查）。
     "澳门体育": "https://cdn.qd.je/163189/amty",
