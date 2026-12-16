@@ -727,11 +727,11 @@ SOURCE_OVERRIDES = {
     "3HD": "https://live-us1.thaimomo.com/live-as/ch3hd-2/playlist.m3u8",
     "AmarinTV": "https://live-us1.thaimomo.com/live-as/chamarin-2/playlist.m3u8",
     "Channel8": "https://live-us1.thaimomo.com/live-as/cheight-2/playlist.m3u8",
-    "MCOT": "https://live-us1.thaimomo.com/live-as/chmcothd-3/playlist.m3u8",  # 2026-12-06 体检新坏：官方 mcot edge 404 死；thaimomo 帧验 MCOT HD 30 台标+泰语购物真节目 1024x576，10s 分片 3.9s；v2h gdhk 403。thaimomo 脆弱，已跟 variant 验过。
+    "MCOT": "https://mcothd-streaming-edge-cdn.mcot.net/tencentmcot/smil:tencentmcot.smil/playlist.m3u8",  # 2026-12-16 体检新坏：thaimomo 全站路径 404（-1/-2/-3 均死）；官方 mcot edge 已恢复，两次帧验皇家仪式航拍真节目 1280x720、序列推进；v2h gdhk 403 泰国限定不换。
     "VTV1": "https://luuchieu.truyenhinhso.vn/media/live/C90B082632CD4A75F4B3EDB3/index.m3u8",  # 2026-12-06 体检新坏：dethich vtv1 404 死；luuchieu 帧验 VTV1 台标+新闻真节目 1280x720，5.6s 分片 2.3s。
     "NationTV": "https://live-us1.thaimomo.com/live-as/chNation-2/playlist.m3u8",
     "ThairathTV": "https://live-us1.thaimomo.com/live-as/chthairathhd-2/playlist.m3u8",
-    "WorkpointTV": "https://live-us1.thaimomo.com/live-as/chworkpointt-2/playlist.m3u8",
+    "WorkpointTV": "https://rumble.com/live-hls-dvr/QK6l2_u7Kds/playlist.m3u8",  # 2026-12-16 体检新坏：thaimomo 全站 404；换 iptv-org 上游 Rumble 直播，两次帧验皇家仪式航拍 1920x1080、序列推进（DVR 窗口大，待手机确认起播位置）；v2h 403 不换。
     "13SiamThai": "https://live.x2.co.th/live/13livetv-th_480p/index.m3u8",
     "BoonniyomTV": "https://live.x2.co.th/live/bntv_480p/index.m3u8",
     "ThaiParliamentTelevision": "https://tv-live.tpchannel.org/live/tv_480p.m3u8?vhost=tv-live.tpchannel.org",
