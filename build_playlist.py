@@ -342,6 +342,10 @@ EXCLUDE_KEYS = {
     # 老源（同站 CCTV-5 源用户已验看不了）、2022 酒店源全死，全网无替补。
     # 用户 2026-11-20 09:28 选删掉。星空国际是另一个台，不动。
     "星空卫视",
+    # 2026-12-17 用户要求老挝组只留 Oh Muang Lao TV，其余 8 台删掉
+    # （norm_key 为上游原名；其 URL 同步移出 LIVE_SEA_URLS 双保险）。
+    "BrianTV", "HmongStarTV", "ISTV", "LaoNetTV",
+    "LookThoongTV", "LSTV", "NingTV", "VatiLao",
     # 2026-12-04 清掉长期死台：截至 2026-12-04 连续非 LIVE >=7 天（体检窗口
     # 2026-11-20 至 2026-12-04），共 197 条 norm_key（上游原名，见 AGENTS.md
     # 教训：SOURCE_OVERRIDES/排除键必须是上游原名 norm_key，不是中文显示名）。
@@ -844,19 +848,11 @@ LIVE_SEA_URLS = {
     'https://live.cltv36.tv:5443/LiveApp/streams/cltvlive.m3u8',
     'https://live.mediatech.vn/live/2859145290d0d7947ef88b6240123b62474/chunklist.m3u8',
     'https://live.mediatech.vn/live/285b59a111d76974225a8e3004bfc31a509/chunklist.m3u8',
-    'https://livefta.malimarcdn.com/ftaedge00/briantv.sdp/playlist.m3u8',
-    'https://livefta.malimarcdn.com/ftaedge00/hmongstartv.sdp/playlist.m3u8',
-    'https://livefta.malimarcdn.com/ftaedge00/ichannel.sdp/playlist.m3u8',
-    'https://livefta.malimarcdn.com/ftaedge00/laonet.sdp/playlist.m3u8',
-    'https://livefta.malimarcdn.com/ftaedge00/laostv.sdp/playlist.m3u8',
     'https://livefta.malimarcdn.com/ftaedge00/laosvtv.stream/playlist.m3u8',
     'https://livefta.malimarcdn.com/ftaedge00/laothaius.sdp/playlist.m3u8',
-    'https://livefta.malimarcdn.com/ftaedge00/lookthoongtv.sdp/playlist.m3u8',
-    'https://livefta.malimarcdn.com/ftaedge00/ningtv.sdp/playlist.m3u8',
     'https://livefta.malimarcdn.com/ftaedge00/ohmuanglao.stream/playlist.m3u8',
     'https://livefta.malimarcdn.com/ftaedge00/teatv.sdp/playlist.m3u8',
     'https://livefta.malimarcdn.com/ftaedge00/uniquely.sdp/playlist.m3u8',
-    'https://livefta.malimarcdn.com/ftaedge00/vatilaotv.stream/playlist.m3u8',
     'https://stream-243529.castr.net/6842a712b68c56f675d988f1/live_b60a96e056fc11f084c05f5d0649296b/rewind-1800.m3u8',
     'https://stream-243529.castr.net/6842a712b68c56f675d988f1/live_f5ac22b0566511f0805217b960326aaa/rewind-1800.m3u8',
     'https://stream.kdlc.click/hls/0/stream.m3u8',
