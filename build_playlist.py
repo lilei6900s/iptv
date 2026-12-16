@@ -671,8 +671,15 @@ SOURCE_OVERRIDES = {
     "福建海峡卫视": "http://ip1.xiaomidadi.cn:8004/pull/Jz1noGIw0vdIts18/hls.m3u8",
     # 2026-11-19 澳门体育/澳门综艺：原 cdn6.163189.xyz 中继已死（200 但无 #EXTM3U，2026-11-14 审计即死，用户 2026-11-19 12:04 报不能看）。先换 TDM 官方流（live3.tdm.com.mo）run #28 上线，但用户刷新后仍超时——TDM 直连疑似限澳门 IP。改换同中继的另一入口 cdn.qd.je/163189/{amty,amzy}（与在播的澳视卫星/澳视澳门同族：jdshipin 短链解析后就是 cdn.qd.je/163189/as、asam），2026-11-19 12:25 沙箱实测：主播单→cdn6.cc.cd 变体→分片 200（~3.5MB/10s），1080p25 h264，帧验真内容（体育=澳门大赛车直播，综艺=电视剧+澳门综艺角标）。
     # 2026-12-06 还原：TDM 官方 720p 四路用户手机全超时（与 11-19 相同，疑限澳门 IP），换回 163189 中继（录播循环，至少能放；待中继恢复直播再复查）。
-    "澳门体育": "https://cdn.qd.je/163189/amty",
-    "澳门综艺": "https://cdn.qd.je/163189/amzy",
+    # 2026-12-17 全球深查：163189 四台仍录播（ENDLIST 6分片）。发现澳广视官方海外CDN
+    # live5.tdm.com.mo（别名globallive；此前试的是澳门本地live3/locallive）。四台1920x1080
+    # 无ENDLIST、序列推进；澳视澳门两帧04:04→04:08 12月17日真节目带台标，卫星/体育/综艺
+    # 凌晨版权slate（序列推进）。大陆直连live5疑超时，靠Loon代理海外节点播，待手机确认；
+    # 若手机超时则回退163189录播。官网api get-domain按网络返回live3→live5映射。
+    "澳视澳门": "https://live5.tdm.com.mo/ch1/ch1.live/playlist.m3u8",
+    "澳视卫星": "https://live5.tdm.com.mo/ch3/ch3.live/playlist.m3u8",
+    "澳门体育": "https://live5.tdm.com.mo/ch4/sport_ch4.live/playlist.m3u8",
+    "澳门综艺": "https://live5.tdm.com.mo/ch6/hd_ch6.live/playlist.m3u8",
     # 2026-11-20 地方台深查换源（371 台全验：真节目 76、死 157、播单活分片死 31、
     # 广告循环 13、夜间测试卡 94；201 个目标猎手 hunt，帧验找到 21 个替补）：
     # 浙江 6 个广告台：原 ali-m-l.cztv.com channel003/004/006 在播同步购物广告
