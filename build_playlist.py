@@ -1197,6 +1197,16 @@ EXTRA_JP_CHANNELS = [
 ]
 
 
+# 澳门影视台补充（2026-12-17 用户要求只加澳门播电视剧/电影的台）：
+# 澳视葡文 Canal Macau 葡语综合娱乐台，播葡语/英文电视剧并转播 RTP Mundo；
+# live5 官方海外 CDN 1920x1080 真直播（序列推进、无 ENDLIST、两次帧验
+# RTP Telejornal 带澳门台标）。澳门资讯 ch5 同为 live5 1080p，但为新闻
+# 财经台、不播影视，未加，待用户决定。
+EXTRA_MO_CHANNELS = [
+    ('澳视葡文', 'https://live5.tdm.com.mo/ch2/ch2.live/playlist.m3u8'),
+]
+
+
 def main():
     all_entries = []  # (source, extinf, display, url)
     header = ["#EXTM3U"]
@@ -1232,6 +1242,9 @@ def main():
     for _jp_name, _jp_url in EXTRA_JP_CHANNELS:
         _jp_extinf = f'#EXTINF:-1 group-title="日本",{_jp_name}'
         all_entries.append(("jp", _jp_extinf, _jp_name, _jp_url, []))
+    for _mo_name, _mo_url in EXTRA_MO_CHANNELS:
+        _mo_extinf = f'#EXTINF:-1 group-title="港澳台",{_mo_name}'
+        all_entries.append(("hk", _mo_extinf, _mo_name, _mo_url, []))
 
     # merged: drop exact (display, url) duplicates, drop junk entries
     merged = []

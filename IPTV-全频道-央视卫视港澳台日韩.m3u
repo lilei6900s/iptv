@@ -1778,3 +1778,5 @@ https://livetv.fastv.jp/channel_assembly/696082290000105F1525/master.m3u8
 https://livetv.fastv.jp/channel_assembly/69608FB2725E0FA3B972/master.m3u8
 #EXTINF:-1 group-title="日本",日本电影电视剧台
 https://cdn-apne1.tsv2.amagi.tv/linear/amg01287-rakutentvjapan-moviecmaf-rakutenjp/playlist.m3u8
+#EXTINF:-1 group-title="港澳台",澳视葡文
+https://live5.tdm.com.mo/ch2/ch2.live/playlist.m3u8
