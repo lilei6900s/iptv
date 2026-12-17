@@ -1195,6 +1195,43 @@ def resolve_lotustv_url():
         return LOTUSTV_FALLBACK_URL
 
 
+# KCM 电影电视剧台（2026-12-17 用户反馈手机看两秒卡住）：sooka 主播单
+# 播放器选最高档 1920x1080（BANDWIDTH 6.71Mbps、平均 5.16Mbps），且
+# 302 跳欧洲 playout（ts-eu-w1），手机经香港节点拉不动。1280x720 档
+# BANDWIDTH 3.71Mbps、平均 2.85Mbps，分片约 2.1MB/6s。sooka 分档 URL
+# 带每次变的 session UUID 不能写死；Samsung India 版主播单分档 URL
+# 稳定，但仍可能轮换，故每次重建时重新解析 720p 分档，失败回退 sooka
+# 主播单（1080p 卡版）不让构建失败。分档 token 不打印到日志。
+KCM_MASTER_URL = ("https://amg02159-amg02159c7-samsung-in-4001.playouts."
+                  "now.amagi.tv/playlist/amg02159-kcglobal-kcm-samsungin/"
+                  "playlist.m3u8")
+KCM_FALLBACK_URL = ("https://cdn-apse1-prod.tsv2.amagi.tv/linear/"
+                    "amg02159-kcglobalmediasi-kcm-asia-hls-sooka-sooka/"
+                    "playlist.m3u8")
+
+
+def resolve_kcm_url():
+    try:
+        req = urllib.request.Request(
+            KCM_MASTER_URL, headers={"User-Agent": LOTUSTV_UA})
+        with urllib.request.urlopen(req, timeout=20) as r:
+            if r.status != 200:
+                raise ValueError(f"HTTP {r.status}")
+            master = r.read().decode("utf-8", errors="ignore")
+        url = re.search(r"RESOLUTION=1280x720[^\n]*\n(https://\S+)",
+                        master).group(1).strip()
+        u = urllib.parse.urlparse(url)
+        if (u.scheme != "https"
+                or not (u.hostname or "").endswith(".amagi.tv")
+                or "1280x720" not in u.path):
+            raise ValueError("unexpected variant")
+        print("kcm: resolved 720p variant")
+        return url
+    except Exception as e:
+        print(f"kcm: resolve failed ({e}), using fallback master URL")
+        return KCM_FALLBACK_URL
+
+
 # 日本电视剧/娱乐台补充（2026-12-11 用户要求多加能播电视剧的日本台；
 # 以下 6 条均已抽帧验为真节目。TBS 走 mov3，需已有 Referer 插件）。
 EXTRA_JP_CHANNELS = [
@@ -1245,6 +1282,7 @@ def main():
     # 澳门莲花卫视（用户 2026-11-19 要求加入澳门栏）：不在任何上游源里，
     # 在此注入一条。display 含“澳门”→ classify 分到港澳台、hkmo_tier 1（澳门栏）。
     _lotus_url = resolve_lotustv_url()
+    SOURCE_OVERRIDES["KCM"] = resolve_kcm_url()
     _lotus_extinf = ('#EXTINF:-1 tvg-id="LotusTV.mo" tvg-name="澳门莲花卫视" '
                      'tvg-logo="https://www.lotustv.mo/view/assets/image/logo.png" '
                      'group-title="港澳台",澳门莲花卫视')
