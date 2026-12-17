@@ -631,7 +631,7 @@ SOURCE_OVERRIDES = {
     "湖州新闻综合": "https://hzcm-live.media.hugd.com/3f5fa7d64c7c46a38c6bd8ad35e836cc/65128273761b4731ae53729ea6dcf932.m3u8?auth_key=2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865",  # 2026-12-08 体检新坏：hugd.com http://80 端口超时（curl 28），同一源改 https:// 即 200；帧验 公益广告剧带新闻综合台标 1280x720，分片 2s 约 1.7s 拉完；仅改 scheme，同一源同一 auth_key。
     "湖州文化娱乐": "https://hzcm-live.media.hugd.com/613c47f0ab0d4eaa98b21378d0db6ded/0051d31c9dd543a7825eea4e49675b2a.m3u8?auth_key=2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887",  # 2026-12-08 体检新坏：同上 http 超时改 https；帧验《开心大赢家》棋牌节目带文化娱乐台标 1280x720，分片约 1.9s。
     "湖州公共民生": "https://hzcm-live.media.hugd.com/1e6b554b9ab74513958c0e1ffe664d22/9acaa7634309494cb29a85eb12136607.m3u8?auth_key=2272900830-9a2389b8bf4e49d580d4ad807423d326-0-ea78a5c7a678c436263582d368f5009e",  # 2026-12-08 体检新坏：同上 http 超时改 https；帧验电视购物带公共频道台标 1280x720，分片约 1.8s。
-    "黑龙江卫视": "http://120.76.248.139/live/bfgd/4200000095.m3u8",  # 2026-12-01 run #68 修正：bfgd 12-01 体检半夜自愈（分片 LIVE），暂缓换源改回 bfgd 原源；run #68 替源 63.141 ?id=hljwshd 帧验干净但属昨日并卖药的中继池，留作备选，12-02 体检再看。
+    "黑龙江卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hljwshd",  # 2026-12-17 体检：bfgd 连续第二天 PLAYLIST_ONLY（分片空回），换 63.141 hljwshd 备选，二次帧验龙江台标电视剧《雪狼谷》1920x1080 无卖药
     "湖南卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hnwshd",  # 2026-11-27 换回 1080p：4K 芒果源手机超时（代理和直连都超时），重找无其他 4K 源；63.141 1080p（run #61 已验）
     # 2026-11-20 run #38: 63.141 中继同一共享广告+全超时，25 台换源（8 台帧验替源 + 17 台换同家中继 107.150.60.122，用户手机上东方/河南走它 133/261ms；海南无替源不动）
     "CCTV1": "http://221.7.175.154:8445/tsfile/live/1000_1.m3u8?key=txiptv&playlive=1&authid=0",  # 2026-12-05 22:52 用户要 1080p：txiptv 1000_1 帧验 CCTV-1《开讲啦》1920x1080 25fps 9.2Mbps，5.4s 分片 4.7/4.4/4.3s 拉完（比值 0.79-0.87）；若家里移动 WiFi 缓冲则回退 38.75 dsdqbv 720p。
@@ -738,7 +738,7 @@ SOURCE_OVERRIDES = {
     "3HD": "https://live-us1.thaimomo.com/live-as/ch3hd-2/playlist.m3u8",
     "AmarinTV": "https://live-us1.thaimomo.com/live-as/chamarin-2/playlist.m3u8",
     "Channel8": "https://live-us1.thaimomo.com/live-as/cheight-2/playlist.m3u8",
-    "MCOT": "https://mcothd-streaming-edge-cdn.mcot.net/tencentmcot/smil:tencentmcot.smil/playlist.m3u8",  # 2026-12-16 体检新坏：thaimomo 全站路径 404（-1/-2/-3 均死）；官方 mcot edge 已恢复，两次帧验皇家仪式航拍真节目 1280x720、序列推进；v2h gdhk 403 泰国限定不换。
+    "MCOT": "https://live-us1.thaimomo.com/live-as/chmcothd-3/playlist.m3u8",  # 2026-12-17 体检：官方 edge 源沙箱四次空回 DEAD，thaimomo 已恢复，帧验 MCOT HD30 LIVE 台标时钟吻合 1024x576，换回 thaimomo
     "VTV1": "https://luuchieu.truyenhinhso.vn/media/live/C90B082632CD4A75F4B3EDB3/index.m3u8",  # 2026-12-06 体检新坏：dethich vtv1 404 死；luuchieu 帧验 VTV1 台标+新闻真节目 1280x720，5.6s 分片 2.3s。
     "NationTV": "https://live-us1.thaimomo.com/live-as/chNation-2/playlist.m3u8",
     "ThairathTV": "https://live-us1.thaimomo.com/live-as/chthairathhd-2/playlist.m3u8",
