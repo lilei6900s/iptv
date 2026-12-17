@@ -301,6 +301,7 @@ SG_DISPLAY_NAMES = {
     "CNASingapore": "CNA亚洲新闻台",
     "CNAOriginals": "CNA原创纪录片",
     "Suria": "苏丽娅频道",
+    "KCM": "KCM电影电视剧台",
 }
 
 
@@ -971,6 +972,9 @@ LIVE_SG_URLS = {
     'https://cdn.qd.je/163189/chu',
     'https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8',
     'https://amg01082-cna-amg01082c1-rlaxx-us-11304.playouts.now.amagi.tv/playlist.m3u8',
+    # KCM (KC Global Media FAST, movies/series) 2026-12-17 added: amagi 1080p
+    # true live, frame-verified KCM True Crime / The New Detectives.
+    'https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg02159-kcglobalmediasi-kcm-asia-hls-sooka-sooka/playlist.m3u8',
 }
 
 GROUP_ORDER = ["央视", "卫视", "港澳台", "新加坡", "日本", "韩国", "泰国", "越南", "老挝", "菲律宾", "地方台", "其他"]
