@@ -984,12 +984,13 @@ GROUP_ORDER = ["央视", "卫视", "港澳台", "新加坡", "日本", "韩国",
 # 归属不明的（CNA 等海外/综合台）排在末尾、保持原有相对顺序。
 HK_TIER = ("凤凰", "翡翠", "明珠", "RTHK", "港台", "有线新闻", "HOY",
            "ViuTV", "香港", "耀才", "NOW NEWS", "星空", "美亚", "无线",
-           "千禧", "华丽", "BSTV", "阳光卫视")
+           "千禧", "华丽", "BSTV", "阳光卫视", "亚洲武侠")
 # 注意：TVB 与天映不用子串匹配——TVBS（台湾）含 TVB，靖天（台湾）含“天映”，
 # 必须用正则排除这两种台湾台。
 TW_TIER = ("TVBS", "东森", "EBC", "三立", "台视", "华视", "民视", "中天", "大爱",
            "客家", "原住民", "MOMO", "公视", "Good TV", "GOOD TV", "人间卫视",
-           "靖天", "唯心", "纬来", "八大", "ELEVEN", "NTD", "大立", "台湾")
+           "靖天", "唯心", "纬来", "八大", "ELEVEN", "NTD", "大立", "台湾",
+           "Beautiful Life", "Dali TV", "Supreme Master", "TTV", "WXTV")
 
 
 def hkmo_tier(disp):
@@ -998,7 +999,7 @@ def hkmo_tier(disp):
     if (re.search(r"TVB(?!S)", disp) or re.search(r"(?<!靖)天映", disp)
             or any(m in disp for m in HK_TIER)):
         return 0
-    if any(m in disp for m in TW_TIER):
+    if disp in ("Good", "Good 2") or any(m in disp for m in TW_TIER):
         return 2
     return 3
 
@@ -1367,6 +1368,18 @@ def main():
     _hkmo_sub.sort(key=lambda e: hkmo_tier(e[2]))
     for i, e in zip(_hkmo_idx, _hkmo_sub):
         deduped[i] = e
+
+    # 亚洲武侠是香港台，固定排在天映频道正上方（2026-12-17 用户要求；
+    # 此前漏在台湾段末尾）。只在两台都在港澳台组时移动。
+    _yz_idx = [i for i, e in enumerate(deduped)
+               if e[5] == "港澳台" and e[2] == "亚洲武侠"]
+    _ty_idx = [i for i, e in enumerate(deduped)
+               if e[5] == "港澳台" and e[2] == "天映频道"]
+    if _yz_idx and _ty_idx and _yz_idx[0] != _ty_idx[0] - 1:
+        _yz = deduped.pop(_yz_idx[0])
+        _ty = [i for i, e in enumerate(deduped)
+               if e[5] == "港澳台" and e[2] == "天映频道"][0]
+        deduped.insert(_ty, _yz)
 
     # RTHK 31-35 聚在一起（2026-11-14 用户要求）：把港澳台组内的 RTHK 31~35
     # 按台号排成连续一块，放回第一个 RTHK 原来的位置，其余顺序不动。
