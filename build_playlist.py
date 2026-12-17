@@ -643,6 +643,7 @@ SOURCE_OVERRIDES = {
     "浙江卫视": "http://ali-xwl.cztv.com/live/channel011080Plxw.m3u8",  # 2026-11-22 run #49：原 ali-m-l channel001 冻结（序列恒 359977910，PDT 停 2025-12-30），换浙江广电官方另一路 ali-xwl，帧验《津门飞鹰》1080p，序列 101707→101711 推进
     "浙江国际": "http://ali-xwl.cztv.com/live/channel101080Plxw.m3u8",  # 2026-11-22 run #49：原 ali-m-l channel10 同样冻结（序列恒 287140087），换官方 ali-xwl，帧验《孤战迷城》1080p，序列 156835→156840 推进
     "无线新闻": "http://r.jdshipin.com/CkuBd",  # 2026-12-17 用户报无线新闻台坏：原 kylintv 源 720p 帧验机顶盒菜单画面非新闻；换 TVB News 条目的 jdshipin 源，二次帧验无线新闻台台标+2026-12-17 11:06 时钟真直播 1920x1080，序列推进；两条合并只留一条
+    "ViuTV": "http://128.14.206.166/pull-f5.flive.douyincdn.com/live/viu.flv",  # 2026-12-17 用户报ViuTV画面卡住后快进追赶：原php.jdshipin跳163189中继，1080p50 4.6Mbps音视频分离fMP4、8s分片4.5MB，沙箱分片拉取不稳（IncompleteRead）真直播带台标；全球搜无muxed HLS替源（iptv-org/Guovin同源，bestK/fanmingming无，indevs池全404，官方viu.tv DRM+香港限定），换douyincdn muxed FLV 1920x1080+AAC约4.7Mbps，两次帧验ViuTV台标真节目内容推进，持续拉流稳定；APTV对FLV支持待手机确认，播不了回退原jdshipin源
     "河北卫视": "https://restream.pdtvhd.com/memfs/1db8c005-9365-4b32-94a4-3736987b5646.m3u8",  # 帧验《大决战》；官方 live101 是美丽河北慢直播风景画面，不用
     "吉林卫视": "http://221.7.175.154:8445/tsfile/live/1014_1.m3u8?key=txiptv&playlive=1&authid=0",  # 帧验《薛仁贵传奇》ep41
     "云南卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ynwshd",  # 2026-12-14 体检新坏：WCETV yunnantv 播单 404（复测仍 404）；换 Guovin 63.141 ynwshd，两次帧验云南卫视台标养生节目真节目 1920x1080，序列推进，分片 1.9-2.7s。备选 192.151.150.154 同 feed 亦干净；107.150 播无台标卖药、bestK nn.7x9d.cn 404 已拒，bfgd 能播但分片 9.9s 偏慢且 bfgd 今日抖动。63.141 中继池会轮换，每日体检盯并台，待手机确认。
