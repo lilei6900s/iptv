@@ -177,9 +177,9 @@ http://ottproxy2.ist.ooo/livehls/MOB-U1-NO/03.m3u8
 #EXTINF:-1 tvg-name="耀才财经" tvg-logo="https://live.fanmingming.cn/tv/耀才财经.png" group-title="港澳台",耀才财经
 https://v3.mediacast.hk/webcast/bshdlive-pc/chunklist_w99771165.m3u8
 #EXTINF:-1 tvg-id="HongKongInternationalBusinessChannel.hk@SD" tvg-logo="https://i.imgur.com/jaIdkbz.png" group-title="港澳台",香港国际财经台
-https://hoytv-live-stream.hoy.tv/ch76/index-fhd.m3u8
+https://ch76-live-stream.hoy.tv/ch76/index-fhd.m3u8
 #EXTINF:-1 tvg-id="HOYInfotainment.hk@HD" tvg-logo="https://i.imgur.com/LNokYLQ.png" group-title="港澳台",HOY资讯台
-https://hoytv-live-stream.hoy.tv/ch78/index.m3u8
+https://cdn.qd.je/163189/hoy78
 #EXTINF:-1 tvg-id="ViuTV.hk@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/ViuTV_logo.svg/960px-ViuTV_logo.svg.png" group-title="港澳台",ViuTV (1080i)
 http://128.14.206.166/pull-f5.flive.douyincdn.com/live/viu.flv
 #EXTINF:-1 tvg-name="澳视卫星" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/澳视卫星.png" group-title="港澳台",澳视卫星
@@ -258,7 +258,7 @@ https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u
 #EXTINF:-1 tvg-id="CNAOriginals.sg@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/CNA_new_logo.svg/500px-CNA_new_logo.svg.png" group-title="新加坡",CNA原创纪录片 (1080p)
 https://amg01082-cna-amg01082c1-rlaxx-us-11304.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="KCM.sg@SD" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/KCM.png" group-title="新加坡",KCM电影电视剧台
-https://amg02159-amg02159c7-samsung-in-4001.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg02159-kcglobal-kcm-samsungin/cb4d3e187b746f8b9e993e6cd1fb49f28a0c68830437de3c6e880bea2a8b4605d9edeec6f34bff703bc6418a3e4d2e412303db18de6201ccce1df10f32781c64d29eb662c9e85249ee8d687f78c8235a4efb0d12ce26553291c2323ca811f939091ae30c2e71378eb606b466219dc255d62a368aafd97f39635a419f4d3eb4f60fe1a6fe5846df72a2b70e5c907c46e0d3109cd101edd1820983428720f009cf90a3ddce17d7d59630f851b3350808744ff3ea19e1a927d690fa3b59a6bc492c1178e9b99af2423dc9120d0cb8b7fcb66bfb1cd99a65af5477ea50d61fdf70bd62a45ff3ba0eb8fbef96026029b4c85e5622a2cea99eb46060ea28a8f4a9955854addb383407c564d3276b1f95fec01bcd83369ea42c88b1264c6a94df15d5cdfcd3af838c4c9d37c388a1cb6a0c1d357677ec37959363df26ca6be89f43533b6370edcb058ad6a31d5a0468898f59d81661c9f88391d0033e8a2d5b6de16edd54127f8e534879f626ed952c66ea775dd4d55c5096c03924286e9256f2eae7a2d7b10689e9976fb0/171/1280x720_3706560/index.m3u8
+https://amg02159-amg02159c7-samsung-in-4001.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg02159-kcglobal-kcm-samsungin/cb413e4f7b766f8acfce3e6cd4fb47f5dd05688b0163d23065fc019176e34024daf6a89fb11af06d429f0fc60653330502208809a01811c6de64a85a241b4e2a9c9cb96b919f1610a2a94f6a76e61d4b03855751cf20502597ba4c48cd169d4d283fa449625f3988fd2ef825099a991af8276bd4f0887e387f5e419f435dfba04ec0aeb70c078173a4b21b56962957f3874accd21deed48746c8118770ec159cc4f196824483848c67fc52ba6c59002725ccd77fa1f637ceb21bc2a4fe0b4a732d178b969df75a3982077048f9ebceac178779aca704f1adb32662e222aa3f987fa24986ec4bb2a4b8de382173c4961e0923d16665715f75b39f46823ada5eb6878dceb43228e860dd30223b91b2e81c8dc01491b91948d5031215cf8b4c9791b3ccbafedd0ad412c3c9f0972a510e4d3042d70decca369b1ed476fe9a4861441b10e4da74d496d55b07674dad894a9b4648ee95d8d59f4610e2543676a420d5520e698c13697fee22b0da1f649b2907807a6ca90c7bd00cacf67cb594dae30729bc919211a821bce378a79c689e64325d0da4e16c0e153e1afeda265c6037933fa7b9acc6780607e0f2b78ee35b2a0834121241cbd5ee7e9f81d73a5f71e556356b601f079c6787398ce028f1c73fa7b56a877e02669a1f2aba860fcb4b15a3a8/103/1280x720_3706560/index.m3u8
 #EXTINF:-1 tvg-id="CartoonNetwork.jp@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png" group-title="日本",Cartoon Network (Japan) HD
 http://103.255.250.188:5002/cs25.m3u8?channel=zhongying&gid=cs25&token=guoziyun
 #EXTINF:-1 tvg-id="CGNTVJapan.jp@SD" tvg-logo="https://i.imgur.com/5LNZeVq.png" http-referrer="http://japan.cgntv.net/HD_player_jp.html" group-title="日本",CGNTV Japan (1080p)
