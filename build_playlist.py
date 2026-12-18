@@ -350,6 +350,11 @@ EXCLUDE_KEYS = {
     # 2026-12-17 用户要求老挝组只留 Oh Muang Lao TV，其余 8 台删掉
     # （norm_key 为上游原名；其 URL 同步移出 LIVE_SEA_URLS 双保险）。
     "BrianTV", "HmongStarTV", "ISTV", "LaoNetTV",
+    # 2026-12-18 台湾段重复条目合并（用户重开台湾台线，要求能换就换）：
+    # Good/Good TV (Taiwan) 与 GOOD TV CH1 同一 URL、Good 2 与 CH2 同一 URL、
+    # Dali TV 与大立电视台同一 URL、WXTV 与唯心电视同一 URL、
+    # Beautiful Life TV 与人间卫视同一 BLTV 流。只留中文名条目，删英文重复。
+    "Good", "Good2", "GoodTVTaiwan", "DaliTV", "WXTV", "BeautifulLifeTV",
     "LookThoongTV", "LSTV", "NingTV", "VatiLao",
     # 2026-12-04 清掉长期死台：截至 2026-12-04 连续非 LIVE >=7 天（体检窗口
     # 2026-11-20 至 2026-12-04），共 197 条 norm_key（上游原名，见 AGENTS.md
@@ -644,6 +649,9 @@ SOURCE_OVERRIDES = {
     "浙江国际": "http://ali-xwl.cztv.com/live/channel101080Plxw.m3u8",  # 2026-11-22 run #49：原 ali-m-l channel10 同样冻结（序列恒 287140087），换官方 ali-xwl，帧验《孤战迷城》1080p，序列 156835→156840 推进
     "无线新闻": "http://r.jdshipin.com/CkuBd",  # 2026-12-17 用户报无线新闻台坏：原 kylintv 源 720p 帧验机顶盒菜单画面非新闻；换 TVB News 条目的 jdshipin 源，二次帧验无线新闻台台标+2026-12-17 11:06 时钟真直播 1920x1080，序列推进；两条合并只留一条
     "ViuTV": "http://128.14.206.166/pull-f5.flive.douyincdn.com/live/viu.flv",  # 2026-12-17 用户报ViuTV画面卡住后快进追赶：原php.jdshipin跳163189中继，1080p50 4.6Mbps音视频分离fMP4、8s分片4.5MB，沙箱分片拉取不稳（IncompleteRead）真直播带台标；全球搜无muxed HLS替源（iptv-org/Guovin同源，bestK/fanmingming无，indevs池全404，官方viu.tv DRM+香港限定），换douyincdn muxed FLV 1920x1080+AAC约4.7Mbps，两次帧验ViuTV台标真节目内容推进，持续拉流稳定；APTV对FLV支持待手机确认，播不了回退原jdshipin源
+    "RTDocРусский（俄语纪录）": "https://rt-doc.rttv.com/live/rtdru/playlist.m3u8",  # 2026-12-18 体检新坏：原 dvr/rtdru/rtdru1080.m3u8 多次 404（bestK 同死路径）；换官方 live 路径，主播单三档至 1080p/4.35Mbps，两次帧验 RTД 台标俄语纪录片真节目 1920x1080，seq 推进无 ENDLIST，分片 8s 拉 2.9-3.2s。备选 dvr/rtdru/playlist.m3u8 同 feed 但 DVR 窗口 4 小时起播风险，thestream 仅 720p 慢，均拒。
+    "新视觉HD": "http://221.7.49.226:50085/tsfile/live/0016_2.m3u8?key=txiptv&playlive=1&authid=0",  # 2026-12-18 体检新坏：bfgd 4200000249 播单活、分片 host 空回（bfgd 全站故障）；换 CCSH txiptv 0016_2，两次帧验新视觉HD台标英超回放真节目 1920x1080，seq 推进无 ENDLIST，5s 分片 4.3MB。备选 txiptv 120.238.84.45:9901 1097_1 分片慢已拒。
+    "镇江二套社会民生": "http://cm-wshls.homecdn.com/live/2aa16.m3u8",  # 2026-12-18 体检新坏：原 zjtv-wshls.homecdn.com 同 id 2aa16 主机抖动（播单/分片间歇超时，曾自愈帧验真节目）；换同频道 id 的 cm-wshls.homecdn.com 主机，两次帧验教育·民生台标《健康之路》真节目 1920x1080，seq 推进无 ENDLIST，分片 1.1MB。
     "河北卫视": "https://restream.pdtvhd.com/memfs/1db8c005-9365-4b32-94a4-3736987b5646.m3u8",  # 帧验《大决战》；官方 live101 是美丽河北慢直播风景画面，不用
     "吉林卫视": "http://221.7.175.154:8445/tsfile/live/1014_1.m3u8?key=txiptv&playlive=1&authid=0",  # 帧验《薛仁贵传奇》ep41
     "云南卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ynwshd",  # 2026-12-14 体检新坏：WCETV yunnantv 播单 404（复测仍 404）；换 Guovin 63.141 ynwshd，两次帧验云南卫视台标养生节目真节目 1920x1080，序列推进，分片 1.9-2.7s。备选 192.151.150.154 同 feed 亦干净；107.150 播无台标卖药、bestK nn.7x9d.cn 404 已拒，bfgd 能播但分片 9.9s 偏慢且 bfgd 今日抖动。63.141 中继池会轮换，每日体检盯并台，待手机确认。
@@ -1255,6 +1263,16 @@ EXTRA_MO_CHANNELS = [
     ('澳视葡文', 'https://live5.tdm.com.mo/ch2/ch2.live/playlist.m3u8'),
 ]
 
+# 台湾新闻台补充（2026-12-18 用户重开台湾台线，全球搜源时在 modn 池
+# 38.64.72.148 全扫发现，均为 1920x1080 真直播、序列推进、帧验带台标：
+# 中天新闻 list/4010、民视新闻 list/4012（画面时钟与当晚对上）、
+# 华视新闻 list/4025（CTS HD 台标）。此前 2026-11-21 深查无此三台替源。
+EXTRA_TW_CHANNELS = [
+    ('中天新闻', 'http://38.64.72.148/hls/modn/list/4010/playlist.m3u8'),
+    ('民视新闻', 'http://38.64.72.148/hls/modn/list/4012/playlist.m3u8'),
+    ('华视新闻', 'http://38.64.72.148/hls/modn/list/4025/playlist.m3u8'),
+]
+
 
 def main():
     all_entries = []  # (source, extinf, display, url)
@@ -1295,6 +1313,9 @@ def main():
     for _mo_name, _mo_url in EXTRA_MO_CHANNELS:
         _mo_extinf = f'#EXTINF:-1 group-title="港澳台",{_mo_name}'
         all_entries.append(("hk", _mo_extinf, _mo_name, _mo_url, []))
+    for _tw_name, _tw_url in EXTRA_TW_CHANNELS:
+        _tw_extinf = f'#EXTINF:-1 group-title="港澳台",{_tw_name}'
+        all_entries.append(("hk", _tw_extinf, _tw_name, _tw_url, []))
 
     # merged: drop exact (display, url) duplicates, drop junk entries
     merged = []
