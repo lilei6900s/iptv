@@ -143,11 +143,11 @@ http://php.jdshipin.com:8880/TVOD/iptv.php?id=rthk31
 #EXTINF:-1 tvg-name="RTHK32" tvg-logo="https://live.fanmingming.cn/tv/RTHK32.png" group-title="港澳台",RTHK32
 http://php.jdshipin.com:8880/TVOD/iptv.php?id=rthk32
 #EXTINF:-1 tvg-id="RTHKTV33.hk@SD" tvg-logo="https://i.imgur.com/2MProun.png" group-title="港澳台",RTHK TV 33 (1080p) [Geo-blocked]
-https://rthktv33-live.akamaized.net/hls/live/2101641/RTHKTV33/master.m3u8
+http://php.jdshipin.com:8880/TVOD/iptv.php?id=rthk33
 #EXTINF:-1 tvg-id="RTHKTV34.hk@SD" tvg-logo="https://i.imgur.com/Kq5A6Qn.png" group-title="港澳台",RTHK TV 34 (1080p) [Geo-blocked]
-https://rthktv34-live.akamaized.net/hls/live/2101642/RTHKTV34/master.m3u8
+https://english-livebkali.cgtn.com/live/doccgtn.m3u8
 #EXTINF:-1 tvg-id="RTHKTV35.hk@HD" tvg-logo="https://i.imgur.com/FQmNKDS.png" group-title="港澳台",RTHK TV 35 (1080p) [Geo-blocked]
-https://rthktv35-live.akamaized.net/hls/live/2101643/RTHKTV35/master.m3u8
+http://38.64.72.148/hls/modn/list/2012/playlist.m3u8
 #EXTINF:-1 tvg-name="TVB娱乐新闻台" tvg-logo="https://live.fanmingming.cn/tv/TVB娱乐新闻台.png" group-title="港澳台",TVB娱乐新闻台
 http://php.jdshipin.com/TVOD/iptv.php?id=tvbylxw
 #EXTINF:-1 tvg-name="TVB无线星河" tvg-logo="https://gitee.com/suxuang/epglogo/raw/master/gangaotai/TVB6.png" group-title="港澳台",TVB无线星河
@@ -258,7 +258,7 @@ https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u
 #EXTINF:-1 tvg-id="CNAOriginals.sg@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/CNA_new_logo.svg/500px-CNA_new_logo.svg.png" group-title="新加坡",CNA原创纪录片 (1080p)
 https://amg01082-cna-amg01082c1-rlaxx-us-11304.playouts.now.amagi.tv/playlist.m3u8
 #EXTINF:-1 tvg-id="KCM.sg@SD" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/KCM.png" group-title="新加坡",KCM电影电视剧台
-https://amg02159-amg02159c7-samsung-in-4001.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg02159-kcglobal-kcm-samsungin/cb413e4f7b766f8acfce3e6cd4fb47f5dd05688b0163d23065fc019176e34024daf6a89fb11af06d429f0fc60653330502208809a01811c6de64a85a241b4e2a9c9cb96b919f1610a2a94f6a76e61d4b03855751cf20502597ba4c48cd169d4d283fa449625f3988fd2ef825099a991af8276bd4f0887e387f5e419f435dfba04ec0aeb70c078173a4b21b56962957f3874accd21deed48746c8118770ec159cc4f196824483848c67fc52ba6c59002725ccd77fa1f637ceb21bc2a4fe0b4a732d178b969df75a3982077048f9ebceac178779aca704f1adb32662e222aa3f987fa24986ec4bb2a4b8de382173c4961e0923d16665715f75b39f46823ada5eb6878dceb43228e860dd30223b91b2e81c8dc01491b91948d5031215cf8b4c9791b3ccbafedd0ad412c3c9f0972a510e4d3042d70decca369b1ed476fe9a4861441b10e4da74d496d55b07674dad894a9b4648ee95d8d59f4610e2543676a420d5520e698c13697fee22b0da1f649b2907807a6ca90c7bd00cacf67cb594dae30729bc919211a821bce378a79c689e64325d0da4e16c0e153e1afeda265c6037933fa7b9acc6780607e0f2b78ee35b2a0834121241cbd5ee7e9f81d73a5f71e556356b601f079c6787398ce028f1c73fa7b56a877e02669a1f2aba860fcb4b15a3a8/103/1280x720_3706560/index.m3u8
+https://amg02159-amg02159c7-samsung-in-4001.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg02159-kcglobal-kcm-samsungin/cb413e4f7b766f8acfce3e6cd4fb43a68d0e688b5535806665f852c17de34024daf6a89fb11af06d429f0fc60653330502208809a01811c6de64a85a241b4e2a9c9cb96b919f1610a2a94f6a76e61d4b03855751cf20502597ba4c48cd169d4d283fa449625f3988fd2ef825099a991af8276bd4f0887e387f5e419f435dfba04ec0aeb70c078173a4b21b56962957f38a4b9ad61fef868246c8118722ec159cc4f196da4185878c63ab04b666505b767f988528a1f637ceb21bc2a4fe0b4a732d178b969df75a3982077048f9ebceac178779aca704f1adb32662e222aa3f987fa24986ec4bb2a4b8de382173c4961e0923d16665715f75b39f46823ada5eb6878dceb43228e860dd30223b91b2e81c8dc01491b91948d5031215cf8b4c9791b3ccbafedd0ad412c3c9f0972a510e4d3042d70decca369b1ed476fe9a4861441b10e4da74d496d55b07674dad894a9b4648ee95d8d59f4610e2543676a420d5520e698c13697fee22b0da1f649b2907807a6ca90c7bd00cacf67cb594dae30729bc919211a821bce378a79c689e64325d0da4e16c0e153e1afeda265c6037933fa7b9acc6780607e0f2b78ee35b2a0834121241cbd5ee7e9f81d73a5f71e556356b601f079c66873b3f618bc1d87078a67c3fe485363459e8d0b9c322e6cd2f/12/1280x720_3706560/index.m3u8
 #EXTINF:-1 tvg-id="CartoonNetwork.jp@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/80/Cartoon_Network_2010_logo.svg/960px-Cartoon_Network_2010_logo.svg.png" group-title="日本",Cartoon Network (Japan) HD
 http://103.255.250.188:5002/cs25.m3u8?channel=zhongying&gid=cs25&token=guoziyun
 #EXTINF:-1 tvg-id="CGNTVJapan.jp@SD" tvg-logo="https://i.imgur.com/5LNZeVq.png" http-referrer="http://japan.cgntv.net/HD_player_jp.html" group-title="日本",CGNTV Japan (1080p)
