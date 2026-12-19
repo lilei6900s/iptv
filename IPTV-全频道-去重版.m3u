@@ -319,7 +319,7 @@ https://backup.760515.xyz/playlist/JTBC-playlist.m3u8
 #EXTINF:-1 group-title="韩国",ENA
 http://124.222.153.240/kakaotv/get_channel.php?channel=ena
 #EXTINF:-1 group-title="韩国",OCN
-http://124.222.153.240/kakaotv/get_channel.php?channel=ocn
+http://141.164.53.195/live/get_channel.php?channel=ocn
 #EXTINF:-1 tvg-name="韩国电影1" tvg-logo="https://live.fanmingming.cn/tv/韩国电影1.png" group-title="韩国",韩国电影1
 https://stream.ads.ottera.tv/playlist.m3u8?network_id=595
 #EXTINF:-1 tvg-name="韩国电影2" tvg-logo="https://live.fanmingming.cn/tv/韩国电影2.png" group-title="韩国",韩国电影2

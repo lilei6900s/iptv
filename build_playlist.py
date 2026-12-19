@@ -1284,7 +1284,8 @@ EXTRA_TW_CHANNELS = [
 # 官方 onair 韩国限定+登录+动态签名）；合格源来自 GitHub 聚合的解析器/
 # 服务端更新 playlist，均为真直播帧验带台标时钟。MBC 1080p 约1.9Mbps，
 # 其余 720p（无 1080p 主台源；aria 标 tvN 1080p 实为 Samsung FAST 轮播已拒）。
-# ENA/OCN 解析器间歇 expired（复测 2/3 成功），打不开重试。JTBC 音视频
+# ENA 解析器间歇 expired 打不开重试；OCN 原124解析器用户手机打不开、
+# 复测仅2/8，2026-12-20 换141解析器（8/8，720p码率偏低）。JTBC 音视频
 # 分离 rendition，手机确认有声。SBS 主台唯一真直播 token 仅2小时、静态
 # 播单撑不住，未加。记录 diag-korea-drama-2026-12-20/。
 EXTRA_KR_CHANNELS = [
@@ -1294,7 +1295,7 @@ EXTRA_KR_CHANNELS = [
     ('tvN', 'http://43.164.132.11/kakaotv/get_channel.php?channel=tvn'),
     ('JTBC', 'https://backup.760515.xyz/playlist/JTBC-playlist.m3u8'),
     ('ENA', 'http://124.222.153.240/kakaotv/get_channel.php?channel=ena'),
-    ('OCN', 'http://124.222.153.240/kakaotv/get_channel.php?channel=ocn'),
+    ('OCN', 'http://141.164.53.195/live/get_channel.php?channel=ocn'),
 ]
 
 
