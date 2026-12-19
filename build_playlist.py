@@ -1279,6 +1279,25 @@ EXTRA_TW_CHANNELS = [
     ('华视新闻', 'http://38.64.72.148/hls/modn/list/4025/playlist.m3u8'),
 ]
 
+# 韩国韩剧大台补充（2026-12-20 用户问为何无 SBS/KBS/tvN 全球搜源）：
+# iptv-org/Guovin/bestK/fanmingming 均无主台条目（韩剧版权按地区出售、
+# 官方 onair 韩国限定+登录+动态签名）；合格源来自 GitHub 聚合的解析器/
+# 服务端更新 playlist，均为真直播帧验带台标时钟。MBC 1080p 约1.9Mbps，
+# 其余 720p（无 1080p 主台源；aria 标 tvN 1080p 实为 Samsung FAST 轮播已拒）。
+# ENA/OCN 解析器间歇 expired（复测 2/3 成功），打不开重试。JTBC 音视频
+# 分离 rendition，手机确认有声。SBS 主台唯一真直播 token 仅2小时、静态
+# 播单撑不住，未加。记录 diag-korea-drama-2026-12-20/。
+EXTRA_KR_CHANNELS = [
+    ('KBS1', 'http://43.164.132.11/kakaotv/get_channel.php?channel=kbs1'),
+    ('KBS2', 'https://backup.760515.xyz/playlist/KBS2-playlist.m3u8'),
+    ('MBC', 'https://5c3639aa99149.streamlock.net/live_TV/tv/playlist.m3u8'),
+    ('tvN', 'http://43.164.132.11/kakaotv/get_channel.php?channel=tvn'),
+    ('JTBC', 'https://backup.760515.xyz/playlist/JTBC-playlist.m3u8'),
+    ('ENA', 'http://124.222.153.240/kakaotv/get_channel.php?channel=ena'),
+    ('OCN', 'http://124.222.153.240/kakaotv/get_channel.php?channel=ocn'),
+]
+
+
 
 def main():
     all_entries = []  # (source, extinf, display, url)
@@ -1322,6 +1341,9 @@ def main():
     for _tw_name, _tw_url in EXTRA_TW_CHANNELS:
         _tw_extinf = f'#EXTINF:-1 group-title="港澳台",{_tw_name}'
         all_entries.append(("hk", _tw_extinf, _tw_name, _tw_url, []))
+    for _kr_name, _kr_url in EXTRA_KR_CHANNELS:
+        _kr_extinf = f'#EXTINF:-1 group-title="韩国",{_kr_name}'
+        all_entries.append(("kr", _kr_extinf, _kr_name, _kr_url, []))
 
     # merged: drop exact (display, url) duplicates, drop junk entries
     merged = []
@@ -1395,6 +1417,15 @@ def main():
     _hkmo_sub.sort(key=lambda e: hkmo_tier(e[2]))
     for i, e in zip(_hkmo_idx, _hkmo_sub):
         deduped[i] = e
+
+# 韩国韩剧大台排韩国组最前（2026-12-20 新增 KBS1/KBS2/MBC/tvN/JTBC/ENA/OCN）
+    _kr_names = [n for n, _ in EXTRA_KR_CHANNELS]
+    _kr_block = [e for n in _kr_names for e in deduped if e[5] == "韩国" and e[2] == n]
+    if _kr_block:
+        _kr_first = [i for i, e in enumerate(deduped) if e[5] == "韩国"][0]
+        _kr_set = set(id(e) for e in _kr_block)
+        deduped = [e for e in deduped if id(e) not in _kr_set]
+        deduped[_kr_first:_kr_first] = _kr_block
 
     # 亚洲武侠是香港台，固定排在天映频道正上方（2026-12-17 用户要求；
     # 此前漏在台湾段末尾）。只在两台都在港澳台组时移动。
