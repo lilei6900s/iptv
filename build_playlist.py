@@ -123,6 +123,7 @@ DISPLAY_NAMES = {
     "HongKongInternationalBusinessChannel": "香港国际财经台",
     "无线新闻": "无线新闻",
     "浙江国际": "浙江国际",
+    "WorkpointTV": "Workpoint TV (576p)",  # 2026-12-20 换thaimomo 576p兜底，上游名仍标1080p，显示名改实测档
 }
 
 
@@ -760,7 +761,7 @@ SOURCE_OVERRIDES = {
     "VTV1": "https://luuchieu.truyenhinhso.vn/media/live/C90B082632CD4A75F4B3EDB3/index.m3u8",  # 2026-12-06 体检新坏：dethich vtv1 404 死；luuchieu 帧验 VTV1 台标+新闻真节目 1280x720，5.6s 分片 2.3s。
     "NationTV": "https://live-us1.thaimomo.com/live-as/chNation-2/playlist.m3u8",
     "ThairathTV": "https://live-us1.thaimomo.com/live-as/chthairathhd-2/playlist.m3u8",
-    "WorkpointTV": "https://rumble.com/live-hls-dvr/QK6l2_u7Kds/playlist.m3u8",  # 2026-12-16 体检新坏：thaimomo 全站 404；换 iptv-org 上游 Rumble 直播，两次帧验皇家仪式航拍 1920x1080、序列推进（DVR 窗口大，待手机确认起播位置）；v2h 403 不换。
+    "WorkpointTV": "https://live-us1.thaimomo.com/live-as/chworkpointt-3/playlist.m3u8",  # 2026-12-20 体检新坏：Rumble 官方直播间已结束、子播单全404，全球无1080p真直播替源（v2h泰国限定403、AIS/3BB DASH+DRM）；换回 thaimomo 最高档 -3，1024x576约2.22Mbps、10s分片拉1.7-2.0s，两帧LIVE台标曼谷时钟吻合真直播。576p兜底，官方开新1080直播间再换回。
     "13SiamThai": "https://live.x2.co.th/live/13livetv-th_480p/index.m3u8",
     "BoonniyomTV": "https://live.x2.co.th/live/bntv_480p/index.m3u8",
     "ThaiParliamentTelevision": "https://tv-live.tpchannel.org/live/tv_480p.m3u8?vhost=tv-live.tpchannel.org",
@@ -789,6 +790,7 @@ SOURCE_OVERRIDES = {
     "明珠": "http://r.jdshipin.com/jUx8K",  # TVB明珠台，原 163189 中继返回空列表
     "凤凰中文": "http://php.jdshipin.com/TVOD/iptv.php?id=fhzw",  # 与凤凰卫视台同一条流
     "凤凰资讯": "http://php.jdshipin.com/TVOD/iptv.php?id=fhzx",  # 替换原来的 FLV 直连
+    "凤凰香港": "http://43.152.224.209/qctv.fengshows.cn/live/0701phk72.m3u8",  # 2026-12-20 体检抽查冻结：原jdshipin yDoTN跳163189 fhhk序列停滞、帧日期9月24日录播循环；bestK cdn6 fhhk链接失效、indevs/modn/douyincdn无此台，全球无1080真直播。换凤凰秀官方香港台feed最高档720p（0701phk72），1280x720约0.8-1.3Mbps、4s分片拉1.9-2.2s，三帧香港台台标+LIVE时钟12月20日真直播。须IP主机http版，域名/https版沙箱403或秒断；待手机确认起播/分流。
     "千禧经典": "http://php.jdshipin.com/TVOD/iptv.php?id=tvbc",  # TVB千禧经典台
     "无线星河": "https://cdn3.indevs.in/stream/live/tvbxh/",  # 2026-11-22 run #48：原 jdshipin/163189 中继冻结循环（sequence 卡 2489），换 indevs（帧验《玫瑰战争》1080p；只推干净 base URL，variant 的 per-fetch token 不写）
     "天映频道": "https://cdn3.indevs.in/stream/live/typd/",  # 2026-11-22 run #51：原 jdshipin smt.php?id=Celestial 死（301→302 后超时；与天映经典同后端下线），换 indevs（帧验《我爱你！》1080p50，序列推进；只推干净 base URL，variant 的 per-fetch token 不写）
