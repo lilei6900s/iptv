@@ -584,11 +584,11 @@ SOURCE_OVERRIDES = {
     "四川卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=scwshd",  # 2026-11-22 run #48：107.150 中继并台播同一广告，换回 63.141（播单已验各台独立）
     "江西卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jxwshd",  # 2026-11-22 run #48：107.150 中继并台播同一广告，换回 63.141（播单已验各台独立）
     "贵州卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gzwshd",  # 2026-11-22 run #48：107.150 中继并台播同一广告，换回 63.141（播单已验各台独立）
-    "宁夏卫视": "http://198.204.228.26/live/nxws.m3u8",  # 2026-11-29 run #67：63.141 并到 400-1106-678 卖药循环；Guovin 198.204 帧验真节目（台标+《破晓东方》）1920x1080（198.204 属中继类主机）。
-    "新疆卫视": "http://198.204.228.26/live/xjws.m3u8",  # 2026-11-29 run #67：63.141 并到 400-1106-678 卖药循环；Guovin 198.204 帧验带台标购物广告时段 1920x1080（次选：198.204 属中继类主机，换后复验正片）。
+    "宁夏卫视": "http://192.151.150.154/live/nxws.m3u8",  # 2026-11-29 run #67：63.141 并到 400-1106-678 卖药循环；Guovin 198.204 帧验真节目（台标+《破晓东方》）1920x1080（198.204 属中继类主机）。
+    "新疆卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=xjws",  # 2026-11-29 run #67：63.141 并到 400-1106-678 卖药循环；Guovin 198.204 帧验带台标购物广告时段 1920x1080（次选：198.204 属中继类主机，换后复验正片）。
     "西藏卫视": "https://live.vtibet.cn/live/ZYWS20261016.stream.m3u8",  # 2026-11-20 帧验官方藏语节目
     "内蒙古卫视": "http://play1-qk.nmtv.cn/live/1769652018126032.m3u8",  # 2026-11-29 run #67：63.141 并到 400-1106-678 卖药循环；Guovin 内蒙古台官方流（nmtv.cn）帧验真节目 1920x1080。
-    "陕西卫视": "http://107.150.60.122/live/snwshd.m3u8",  # 2026-11-20 63.141 换 107.150 中继
+    "陕西卫视": "http://69.30.245.50/live/snws.m3u8",  # 2026-11-20 63.141 换 107.150 中继
     "山西卫视": "http://204.12.221.218:8181/3m1080p/sxws.m3u8",  # 2026-12-03 run #70：63.141 分片 404（与 107.150 同一 479B 报错体）；204.12 帧验山西卫视台标+《等着我》1920x1080；38.75 dsdqpub sxwshd 同一 feed 备选；264788 拒（未授权+Telegram 码，账号被封）。
     # 2026-12-04 清长期死台：美亚电影替源（103.172.187.30:12000）已死 15 天，
     # 频道已进 EXCLUDE_KEYS，override 一并移除，否则 build 的 override 断言会失败。
@@ -666,14 +666,18 @@ SOURCE_OVERRIDES = {
     "江苏卫视": "http://38.75.136.137:98/gslb/dsdqbv/jswshd.m3u8?auth=test20251009",  # 2026-11-29 run #67：63.141 并到 400-913-5966 金鹿丸卖药循环；Guovin 38.75 dsdqbv 帧验真节目（台标+古装剧）1920x1080（次选：38.75 dsdq 中继，bv 分支本次帧验为真节目；江苏卫视4K 独立条目未动）。
     "辽宁卫视": "http://204.12.221.218:8181/3m1080p/lnws.m3u8",  # 2026-11-29 run #67：63.141 并到 400-1106-678 卖药循环；Guovin 204.12 帧验真节目（草原纪录片）1920x1080，与 198.204 同 feed，换后复验。
     "山东卫视": "http://198.204.228.26/live/sdwshd.m3u8",  # 2026-11-29 run #67：63.141 并到 400-913-5966 金鹿丸卖药循环；Guovin 198.204 帧验真节目（台标+年代剧）1920x1080（198.204 属中继类主机）。
-    "天津卫视": "http://107.150.60.122/live/tjwshd.m3u8",  # 2026-11-20 63.141 换 107.150 中继
+    "天津卫视": "http://204.12.221.218:8181/3m1080p/tjwshd.m3u8",  # 2026-11-20 63.141 换 107.150 中继
     "天津体育": "http://107.150.60.122/live/tjtv5.m3u8",  # 2026-11-20 63.141 换 107.150 中继
     "三沙卫视": "https://livessws.hnntv.cn/live/ssws_260111hnntv.m3u8",  # 2026-11-20 换 hnntv 官方 720p（帧验新闻联播）；路径含日期串 260111，若轮换会断，每日体检盯；1080p 全网未找到
     # 2026-11-21 台湾台：61.221.215.25:8800 中继整体冻结——TVBS新闻台/三立戏剧/纬来精采是 40-55 秒循环录像（播单 MEDIA-SEQUENCE 不动、分片逐字节相同），八大戏剧台分片全 404。TVBS新闻台换 modn 4027（2026-11-21 帧验真直播 1080p，序列 189974→189981 推进；沙箱下个别节目段出地域版权 slate，待用户香港节点实测）。大爱二台换 pulltv2（帧验《幸福的青鸟》720p）；大爱一台 URL 不变——pulltv1/pulltv2 裸拉 403、带 Referer: https://www.daai.tv/ 即 200，需另配 daai-referer 插件/模块（与 mov3-referer 同类做法），否则 APTV 仍播不了。7 条 pili 候选沙箱无法验证未上；华视新闻/东森新闻/民视/三立新闻/台视/公视3台/中天综合/纬来精采无替源，留着不动。
     "TVBS新闻": "http://38.64.72.148:80/hls/modn/list/4027/playlist.m3u8",
     "DaAi2": "https://pulltv2.wanfudaluye.com/live/tv2.m3u8",  # key 是上游原名 DaAi2 的 norm_key（不是“大爱二台”，断言已验）
     # 2026-11-19 CCTV-4K 高清：原官方 cctvnews 链接签名过期（auth_key 到期 2026-02-19，403），p.ytelc 404。换 107.150.52.50:82/live/cctv4k.m3u8——中继族中唯一真正出分片的源（同族 38.75/107.150.60.122/192.151.150.154/63.141/104.152.209.49 播单能拉、分片全 404）。2026-11-19 帧验：CCTV 4K 超高清角标、真节目，1080p25 约 15Mbps；注意是 1080p 不是真 2160p。主机不在 256 条强制代理里（美 IP，不走 DIRECT 规则，落 FINAL→代理，无需加规则）。
-    "CCTV4K": "http://38.75.136.137:98/gslb/dsdqpub/cctv4k.m3u8?auth=testpub",  # 2026-12-03 run #70：107.150 403 连死两天（12-02/12-03 体检）；38.75 dsdqpub 帧验真节目（CCTV 4K 超高清台标+片尾字幕）1920x1080，302 到 204.12。
+    "CCTV4K": "http://192.151.150.154/live/cctv4k.m3u8",
+    "都市剧场": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dsjchd",  # 2026-12-22 dsdqpub并台卖药换63.141帧验真
+    "广西新闻": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gxxw",  # 2026-12-22
+    "广西国际": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gxgj",  # 2026-12-22
+    "HTV7": "https://dethich.pw/htv7/index.m3u8",  # 2026-12-22上游换无信号占位，override回旧源  # 2026-12-03 run #70：107.150 403 连死两天（12-02/12-03 体检）；38.75 dsdqpub 帧验真节目（CCTV 4K 超高清台标+片尾字幕）1920x1080，302 到 204.12。
     # 2026-11-19 CCTV4K真4K：原 xinketongxun 已死（exit 52）。换央视官方阿里云真 4K 流 liveali-tp4k.cctv.cn/live/4K10M.stream/playlist.m3u8——沙箱 403 地域限制（境外出口），未帧验，待用户国内 IP 实测；若播不了，换与 CCTV-4K 高清相同的 107.150.52.50 1080p 源。
     "CCTV4K真4K": "https://liveali-tp4k.cctv.cn/live/4K10M.stream/playlist.m3u8",
     # 2026-11-19 CETV-1：原 GITV 117.161.133.51 已死（2026-11-14 审计 exit 52）。换移动 PLTV 同族源 .../3221225753（CETV-2 已换 .../3221225756 同族），沙箱无法直连，待用户移动网实测；备选未验：txycsbl.centv.cn/zb/0628cetv1.m3u8（CETV 自有 CDN）、charging-rh.ha.chinamobile.com 河南移动 GITV。
@@ -839,6 +843,8 @@ LIVE_SEA_URLS = {
     'https://dethich.pw/htv2/index.m3u8',
     'https://dethich.pw/htv3/index.m3u8',
     'https://dethich.pw/htv7/index.m3u8',
+    'https://freem3u.xyz/api/live/play.m3u8?vid=193',  # HTV7上游新URL入场券，override换回dethich
+    'https://live.mediatech.vn/live/2859591eef2e92249b682db021f4247c364/chunklist.m3u8',  # 义安1080p新源
     'https://dethich.pw/htv9/index.m3u8',
     'https://dethich.pw/htvcphim/index.m3u8',
     'https://dethich.pw/htvcphunu/index.m3u8',
@@ -1291,6 +1297,10 @@ EXTRA_TW_CHANNELS = [
 # 同日换后端直达218.98.50.141:8089（0.5-0.9s，720p约1.2Mbps帧验OCN台标）。JTBC 音视频
 # 分离 rendition，手机确认有声。SBS 主台唯一真直播 token 仅2小时、静态
 # 播单撑不住，未加。记录 diag-korea-drama-2026-12-20/。
+EXTRA_VN_CHANNELS = [
+    ('HTV7 (1080p)', 'https://dethich.pw/htv7/index.m3u8'),
+    ('Nghe An TV (720p)', 'https://67tz1gnwrvxic.cmccdn.net/hls/NGHEANTV/03.m3u8'),
+]
 EXTRA_KR_CHANNELS = [
     ('KBS1', 'http://43.164.132.11/kakaotv/get_channel.php?channel=kbs1'),
     ('KBS2', 'https://backup.760515.xyz/playlist/KBS2-playlist.m3u8'),
@@ -1345,6 +1355,9 @@ def main():
     for _tw_name, _tw_url in EXTRA_TW_CHANNELS:
         _tw_extinf = f'#EXTINF:-1 group-title="港澳台",{_tw_name}'
         all_entries.append(("hk", _tw_extinf, _tw_name, _tw_url, []))
+    for _vn_name, _vn_url in EXTRA_VN_CHANNELS:
+        _vn_extinf = f'#EXTINF:-1 group-title="越南",{_vn_name}'
+        all_entries.append(("vn", _vn_extinf, _vn_name, _vn_url, []))
     for _kr_name, _kr_url in EXTRA_KR_CHANNELS:
         _kr_extinf = f'#EXTINF:-1 group-title="韩国",{_kr_name}'
         all_entries.append(("kr", _kr_extinf, _kr_name, _kr_url, []))
