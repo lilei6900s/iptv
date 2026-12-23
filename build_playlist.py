@@ -639,10 +639,10 @@ SOURCE_OVERRIDES = {
     "辽宁教育青少": "http://dassby.qqff.top:99/live/辽宁教育青少/index.m3u8",  # 2026-12-07 体检新坏：bfgd 4200000075 分片死；dassby 帧验 教育·青少台标+《豆娘》真节目 1920x1080（run #68 旧备选，12-01 bfgd 自愈后暂缓，今 bfgd 全灭启用）。沙箱拉 9s 分片极慢（170s 仅 4.4MB/4s），dassby 沙箱慢已知；同流“辽宁青少”条目今体检 LIVE，手机侧复核缓冲与否。
     "农林卫视": "http://dassby.qqff.top:99/live/农林卫视/index.m3u8",  # 2026-12-07 体检新坏：bfgd 4200000122 分片死（bfgd 全灭）；dassby 帧验 农林卫视台标+农产品访谈真节目 720x576 50fps，画面时钟 07:59:47 与当天对得上；9s 分片 3.0MB 沙箱拉 82s。63.141 ?id=nlws 播 400-689-3979 麦可通卖药已拒。
     "中华特产": "http://dassby.qqff.top:99/live/中华特产/index.m3u8",  # 2026-12-07 体检新坏：bfgd 4200000158 分片死（bfgd 全灭）；dassby 帧验 中华特产台标+肃北剪纸纪录片真节目 720x576 50fps；9s 分片 3.0MB 沙箱拉 55s。
-    "湖州新闻综合": "https://hzcm-live.media.hugd.com/3f5fa7d64c7c46a38c6bd8ad35e836cc/65128273761b4731ae53729ea6dcf932.m3u8?auth_key=2277598215-9d21c15111244bea8d298c361d31a72e-0-d031198f58d44b0e91ba2e3f3b188865",  # 2026-12-08 体检新坏：hugd.com http://80 端口超时（curl 28），同一源改 https:// 即 200；帧验 公益广告剧带新闻综合台标 1280x720，分片 2s 约 1.7s 拉完；仅改 scheme，同一源同一 auth_key。
+    "湖州新闻综合": "https://ali-xwl.cztv.com/live/huzhouds.m3u8",  # 2026-12-08 体检新坏：hugd.com http://80 端口超时（curl 28），同一源改 https:// 即 200；帧验 公益广告剧带新闻综合台标 1280x720，分片 2s 约 1.7s 拉完；仅改 scheme，同一源同一 auth_key。
     "湖州文化娱乐": "https://hzcm-live.media.hugd.com/613c47f0ab0d4eaa98b21378d0db6ded/0051d31c9dd543a7825eea4e49675b2a.m3u8?auth_key=2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887",  # 2026-12-08 体检新坏：同上 http 超时改 https；帧验《开心大赢家》棋牌节目带文化娱乐台标 1280x720，分片约 1.9s。
     "湖州公共民生": "https://hzcm-live.media.hugd.com/1e6b554b9ab74513958c0e1ffe664d22/9acaa7634309494cb29a85eb12136607.m3u8?auth_key=2272900830-9a2389b8bf4e49d580d4ad807423d326-0-ea78a5c7a678c436263582d368f5009e",  # 2026-12-08 体检新坏：同上 http 超时改 https；帧验电视购物带公共频道台标 1280x720，分片约 1.8s。
-    "黑龙江卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hljwshd",  # 2026-12-17 体检：bfgd 连续第二天 PLAYLIST_ONLY（分片空回），换 63.141 hljwshd 备选，二次帧验龙江台标电视剧《雪狼谷》1920x1080 无卖药
+    "黑龙江卫视": "http://112.123.243.37:50085/tsfile/live/0142_1.m3u8?key=txiptv&playlive=0&authid=0",  # 2026-12-17 体检：bfgd 连续第二天 PLAYLIST_ONLY（分片空回），换 63.141 hljwshd 备选，二次帧验龙江台标电视剧《雪狼谷》1920x1080 无卖药
     "湖南卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hnwshd",  # 2026-11-27 换回 1080p：4K 芒果源手机超时（代理和直连都超时），重找无其他 4K 源；63.141 1080p（run #61 已验）
     # 2026-11-20 run #38: 63.141 中继同一共享广告+全超时，25 台换源（8 台帧验替源 + 17 台换同家中继 107.150.60.122，用户手机上东方/河南走它 133/261ms；海南无替源不动）
     "CCTV1": "http://221.7.175.154:8445/tsfile/live/1000_1.m3u8?key=txiptv&playlive=1&authid=0",  # 2026-12-05 22:52 用户要 1080p：txiptv 1000_1 帧验 CCTV-1《开讲啦》1920x1080 25fps 9.2Mbps，5.4s 分片 4.7/4.4/4.3s 拉完（比值 0.79-0.87）；若家里移动 WiFi 缓冲则回退 38.75 dsdqbv 720p。
@@ -809,7 +809,27 @@ SOURCE_OVERRIDES = {
     "安多卫视": "http://play.kankanlive.com/live/1711956137852982.m3u8",  # DB AndoTV.cn，内容待用户确认
     "新昌新闻综合": "https://l.cztvcloud.com/channels/lantian/SXxinchang1/720p.m3u8",
     "武进生活": "https://live.wjyanghu.com/live/CH2.m3u8",
-    "TonghuaTV": "http://139.211.217.79:9004/hls/75/index.m3u8",  # 沙箱测速很慢，唯一直播源
+    "TonghuaTV": "https://stream2.jlntv.cn/tonghua1/sd/live.m3u8",  # 沙箱测速很慢，唯一直播源
+    # 2026-12-23 体检：freem3u整站502越南17台全灭，16台换源帧验1080p真节目
+    # （vmttv解析器id与freem3u vid同号、间歇404起播慢待手机测；HTV5/Vie两台
+    # dethich优先；ON BiBi duckdns直连起播快；广南已并入岘港、无替源保留待定）
+    "AsianFoodNetworkVietnam": "https://vmttv.dpdns.org/tv360?id=215",
+    "HTV5": "https://dethich.pw/htv5/index.m3u8",
+    "ONBiBi": "http://tldigital-vtvcab-tl4941320.duckdns.org:18080/263.m3u8?AdaptiveType=HLS",
+    "ONCine": "https://vmttv.dpdns.org/tv360?id=176",
+    "ONEChannel": "https://vmttv.dpdns.org/tv360?id=182",
+    "ONInfoTV": "https://vmttv.dpdns.org/tv360?id=189",
+    "ONKids": "https://vmttv.dpdns.org/tv360?id=179",
+    "ONLife": "https://vmttv.dpdns.org/tv360?id=188",
+    "ONMovies": "https://vmttv.dpdns.org/tv360?id=181",
+    "ONMusic": "https://vmttv.dpdns.org/tv360?id=185",
+    "ONStyleTV": "https://vmttv.dpdns.org/tv360?id=184",
+    "ONTrendingTV": "https://vmttv.dpdns.org/tv360?id=186",
+    "ONVieDramas": "https://dethich.pw/vtvcab19/index.m3u8",
+    "ONVieGiaiTri": "https://dethich.pw/vtvcab1/index.m3u8",
+    "OutdoorChannelVietnam": "https://vmttv.dpdns.org/tv360?id=216",
+    "VinhLongTV5": "https://vmttv.dpdns.org/tv360?id=91",
+    "ABCNewsLive": "https://pb-0n3n2ej0w8pl9.akamaized.net/ABCNewsLive_Disney.m3u8",  # 2026-12-23 Xumo 504，换ABC/Disney官方Akamai 1080p HEVC帧验真节目
 }
 
 # 备用线路：同名同组多一条 URL。注意 2026-11-15 实测：APTV 在同一订阅内
@@ -1305,9 +1325,9 @@ EXTRA_KR_CHANNELS = [
     ('KBS1', 'http://43.164.132.11/kakaotv/get_channel.php?channel=kbs1'),
     ('KBS2', 'https://backup.760515.xyz/playlist/KBS2-playlist.m3u8'),
     ('MBC', 'https://5c3639aa99149.streamlock.net/live_TV/tv/playlist.m3u8'),
-    ('tvN', 'http://43.164.132.11/kakaotv/get_channel.php?channel=tvn'),
+    ('tvN', 'https://backup.760515.xyz/playlist/tvN-playlist.m3u8'),
     ('JTBC', 'https://backup.760515.xyz/playlist/JTBC-playlist.m3u8'),
-    ('ENA', 'http://124.222.153.240/kakaotv/get_channel.php?channel=ena'),
+    ('ENA', 'http://218.98.50.141:8089/live/ENA.m3u8'),
     ('OCN', 'http://218.98.50.141:8089/live/OCN.m3u8'),
 ]
 
