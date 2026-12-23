@@ -578,8 +578,6 @@ https://dethich.pw/vtvcab19/index.m3u8
 https://dethich.pw/vtvcab1/index.m3u8
 #EXTINF:-1 tvg-id="OutdoorChannel.us@Vietnam" tvg-logo="https://i.imgur.com/Kh4MWaY.png" group-title="越南",户外频道 (1080p)
 https://vmttv.dpdns.org/tv360?id=216
-#EXTINF:-1 tvg-id="QuangNamTV.vn@SD" tvg-logo="https://i.imgur.com/uWiOoVg.png" group-title="越南",广南电视台
-https://freem3u.xyz/api/live/play.m3u8?vid=80
 #EXTINF:-1 tvg-id="SCTV2.vn@SD" tvg-logo="https://i.imgur.com/8i5DXIg.png" group-title="越南",SCTV2台 (720p)
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/sctv2/master.m3u8
 #EXTINF:-1 tvg-id="SCTV3.vn@SD" tvg-logo="https://i.imgur.com/tfk298I.png" group-title="越南",SCTV3台 (720p)

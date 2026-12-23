@@ -357,6 +357,9 @@ EXCLUDE_KEYS = {
     # Beautiful Life TV 与人间卫视同一 BLTV 流。只留中文名条目，删英文重复。
     "Good", "Good2", "GoodTVTaiwan", "DaliTV", "WXTV", "BeautifulLifeTV",
     "LookThoongTV", "LSTV", "NingTV", "VatiLao",
+    # 2026-12-23 用户同意删广南电视台：已并入岘港、同号替源实播岘港2台重复。
+    # norm_key 为上游原名 QuangNamTV；其 URL 同步移出 LIVE_SEA_URLS 双保险。
+    "QuangNamTV",
     # 2026-12-04 清掉长期死台：截至 2026-12-04 连续非 LIVE >=7 天（体检窗口
     # 2026-11-20 至 2026-12-04），共 197 条 norm_key（上游原名，见 AGENTS.md
     # 教训：SOURCE_OVERRIDES/排除键必须是上游原名 norm_key，不是中文显示名）。
@@ -812,7 +815,7 @@ SOURCE_OVERRIDES = {
     "TonghuaTV": "https://stream2.jlntv.cn/tonghua1/sd/live.m3u8",  # 沙箱测速很慢，唯一直播源
     # 2026-12-23 体检：freem3u整站502越南17台全灭，16台换源帧验1080p真节目
     # （vmttv解析器id与freem3u vid同号、间歇404起播慢待手机测；HTV5/Vie两台
-    # dethich优先；ON BiBi duckdns直连起播快；广南已并入岘港、无替源保留待定）
+    # dethich优先；ON BiBi duckdns直连起播快；广南已并入岘港、2026-12-23 用户同意删条目（EXCLUDE_KEYS））
     "AsianFoodNetworkVietnam": "https://vmttv.dpdns.org/tv360?id=215",
     "HTV5": "https://dethich.pw/htv5/index.m3u8",
     "ONBiBi": "http://tldigital-vtvcab-tl4941320.duckdns.org:18080/263.m3u8?AdaptiveType=HLS",
@@ -895,7 +898,6 @@ LIVE_SEA_URLS = {
     'https://freem3u.xyz/api/live/play.m3u8?vid=189',
     'https://freem3u.xyz/api/live/play.m3u8?vid=215',
     'https://freem3u.xyz/api/live/play.m3u8?vid=216',
-    'https://freem3u.xyz/api/live/play.m3u8?vid=80',
     'https://freem3u.xyz/api/live/play.m3u8?vid=91',
     'https://jstre.am/live/jsl:nX5eC7gQvZb.m3u8',
     'https://live-hq.evgcdn.net/live/2851dc2c9af68834814a89e61db0faee561/chunklist.m3u8',
