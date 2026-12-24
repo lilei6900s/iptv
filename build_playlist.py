@@ -1341,6 +1341,63 @@ EXTRA_KR_CHANNELS = [
 ]
 
 
+# 2026-12-24：港澳台组 EPG 对应关系。键为 norm_key(display)，值为写入
+# EXTINF 的 tvg-id（须与 patch_epg.py 合并出的 EPG channel id 一致；
+# 凤凰资讯/凤凰中文走 fanmingming 底表）。无节目源的台不写：
+# 亚洲武侠、美亚C+、耀才财经、GOOD TV CH2、Supreme Master TV、
+# Angel TV Chinese、Bread TV、新纪实。
+EPG_TVG_IDS = {
+    "凤凰资讯": "凤凰资讯",
+    "无线新闻": "无线新闻",
+    "凤凰卫视": "凤凰中文",  # 与凤凰中文高清同一条流
+    "RTHK31": "RTHK31",
+    "RTHK32": "RTHK32",
+    "RTHK33": "RTHK33",
+    "RTHK34": "RTHK34",
+    "RTHK35": "RTHK35",
+    "娱乐新闻": "TVB娱乐新闻台",
+    "无线星河": "TVB无线星河",
+    "明珠": "TVB明珠台",
+    "翡翠": "TVB翡翠台",
+    "凤凰中文": "凤凰中文",
+    "凤凰香港": "凤凰香港",
+    "华丽翡翠": "华丽翡翠台",
+    "翡翠台北美版": "翡翠台北美版",
+    "HOYTV": "HOY TV",
+    "千禧经典": "千禧经典台",
+    "天映频道": "天映频道",
+    "香港国际财经": "香港国际财经台",
+    "HOY资讯": "HOY资讯台",
+    "ViuTV": "ViuTV",
+    "澳视卫星": "澳视卫星",
+    "澳视澳门": "澳视澳门",
+    "澳门体育": "澳门体育",
+    "澳门综艺": "澳门综艺",
+    "澳门莲花卫视": "澳门莲花卫视",
+    "澳视葡文": "澳视葡文",
+    "TVBS亚洲": "TVBS亚洲",
+    "东森超视": "东森超视",
+    "人间卫视": "人间卫视",
+    "TVBS新闻": "TVBS新闻台",
+    "三立戏剧": "三立戏剧",
+    "台视新闻": "台视新闻",
+    "GOODTVCH1综合": "GOOD TV CH1",
+    "NTDTVAsiaPacific": "NTD TV Asia-Pacific",
+    "唯心电视": "唯心电视",
+    "大立电视": "大立电视台",
+    "纬来精采": "纬来精采",
+    "大爱一": "大爱一台",
+    "大爱二": "大爱二台",
+    "东森财经新闻": "东森财经新闻",
+    "客家电视": "客家电视",
+    "原住民电视": "原住民电视",
+    "TTVTaiwan": "TTV",
+    "中天新闻": "中天新闻",
+    "民视新闻": "民视新闻",
+    "华视新闻": "华视新闻",
+    "CNA": "CNA",
+}
+
 
 def main():
     all_entries = []  # (source, extinf, display, url)
@@ -1587,6 +1644,16 @@ def main():
                     base = re.sub(r'group-title="[^"]*"', f'group-title="{grp}"', base)
                 else:
                     base = base + f' group-title="{grp}"'
+                if grp == "港澳台" and norm_key(display) in EPG_TVG_IDS:
+                    _tid = EPG_TVG_IDS[norm_key(display)]
+                    if 'tvg-id="' in base:
+                        base = re.sub(r'tvg-id="[^"]*"', f'tvg-id="{_tid}"', base)
+                    else:
+                        base = base.replace("#EXTINF:-1", f'#EXTINF:-1 tvg-id="{_tid}"', 1)
+                    if 'tvg-name="' in base:
+                        base = re.sub(r'tvg-name="[^"]*"', f'tvg-name="{_tid}"', base)
+                    else:
+                        base = base.replace(f'tvg-id="{_tid}"', f'tvg-id="{_tid}" tvg-name="{_tid}"', 1)
             else:
                 _, extinf, display, url, vlcopts = entry
                 base = extinf.rsplit(",", 1)[0]
