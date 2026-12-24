@@ -238,9 +238,13 @@ def build(out_path="epg/epg.xml"):
     print(f"patch_epg: added {added} CCTVCat programmes")
     merge_hkmo_tw(root)
 
-    os.makedirs(os.path.dirname(out_path), exist_ok=True)
+    # 瘦身：去掉 desc 并取消缩进（合并港澳台后文件约 8MB，API 推送 413；
+    # 播放器只需要 channel/programme/title）
+    for prog in root.findall("programme"):
+        for desc in prog.findall("desc"):
+            prog.remove(desc)
+    os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     tree = ET.ElementTree(root)
-    ET.indent(tree, space=" ")
     tree.write(out_path, encoding="utf-8", xml_declaration=True)
     print(f"patch_epg: wrote {out_path}")
     return True
