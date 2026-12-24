@@ -240,7 +240,11 @@ def build(out_path="epg/epg.xml"):
 
     # 瘦身：去掉 desc 并取消缩进（合并港澳台后文件约 8MB，API 推送 413；
     # 播放器只需要 channel/programme/title）
-    for prog in root.findall("programme"):
+    _cutoff = (datetime.date.today() - datetime.timedelta(days=1)).strftime("%Y%m%d")
+    for prog in list(root.findall("programme")):
+        if (prog.get("start") or "")[:8] < _cutoff:
+            root.remove(prog)
+            continue
         for desc in prog.findall("desc"):
             prog.remove(desc)
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
