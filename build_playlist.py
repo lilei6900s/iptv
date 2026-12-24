@@ -626,7 +626,7 @@ SOURCE_OVERRIDES = {
     "VTV9": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv9/master.m3u8",  # 2026-12-11 run #73：dethich vtv9 子播单 404 死；官方 manifest 帧验 VTV9 台标+访谈真节目 1280x720。
     "VTV10": "https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv6/master.m3u8",  # 2026-12-11 run #73：dethich vtv10 子播单 404 死；官方 vtv10 slug 返回 400 storage error；注意官方 vtv6 manifest 两次抽帧均为 VTV10 内容（360p 自然风光 + 720p 足球赛，VTV10 台标），故以此作 VTV10 替源，勿作 VTV6 用。
     "BloombergAsia": "https://bloomberg.com/media-manifest/streams/asia.m3u8",  # 2026-12-11 run #73：epg.pw 超时连不上；官方 asia manifest 帧验 Bloomberg The Asia Trade（亚洲股市）真节目 1280x720。
-    "CCTV10": "http://221.7.175.154:8445/tsfile/live/1008_1.m3u8?key=txiptv&playlive=1&authid=0",  # 2026-11-19 用户报超时：SkyGo 在沙箱仍能播（双码率分片均 200），超时是用户到蒙古 CDN 的路径问题。改 txiptv 221.7.175.154（与 5/5+ 移除的 223.78.65.165 不同 host），2026-11-19 帧验真 CCTV-10 科教内容（1080p，分片 ~5.4MB/4s）；备选 59.39.89.130:60901 同内容但慢（18s），74.91 cctv10hd 播单活、分片现 404（中继间歇性，同刻 cctv6hd 也 404）；若再卡先回 SkyGo
+    "CCTV10": "http://69.30.245.50/live/cctv10.m3u8",  # 2026-12-24 txiptv死；69.30帧验科教台标1080约3.3Mbps,  # 2026-11-19 用户报超时：SkyGo 在沙箱仍能播（双码率分片均 200），超时是用户到蒙古 CDN 的路径问题。改 txiptv 221.7.175.154（与 5/5+ 移除的 223.78.65.165 不同 host），2026-11-19 帧验真 CCTV-10 科教内容（1080p，分片 ~5.4MB/4s）；备选 59.39.89.130:60901 同内容但慢（18s），74.91 cctv10hd 播单活、分片现 404（中继间歇性，同刻 cctv6hd 也 404）；若再卡先回 SkyGo
     "CCTV11": "http://120.40.39.246:352/newlive/live/hls/12/live.m3u8",  # 2026-12-04 14:48 用户报超时：38.75 dsdqpub 当天 5XX；F05 slot 12 帧验 CCTV 11 戏曲台标 1920x1080（当时本台广告段）。
     "CCTV12": "http://120.40.39.246:352/newlive/live/hls/13/live.m3u8",  # 2026-12-04 音画不同步：74.91 疑编码层延迟；F05 slot 13 帧验《以法之名》1920x1080。
     "CCTV13": "http://120.40.39.246:352/newlive/live/hls/14/live.m3u8",  # 2026-12-04 音画不同步：74.91 疑编码层延迟；F05 slot 14 帧验《新闻直播间》1920x1080。
@@ -648,7 +648,7 @@ SOURCE_OVERRIDES = {
     "黑龙江卫视": "http://112.123.243.37:50085/tsfile/live/0142_1.m3u8?key=txiptv&playlive=0&authid=0",  # 2026-12-17 体检：bfgd 连续第二天 PLAYLIST_ONLY（分片空回），换 63.141 hljwshd 备选，二次帧验龙江台标电视剧《雪狼谷》1920x1080 无卖药
     "湖南卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hnwshd",  # 2026-11-27 换回 1080p：4K 芒果源手机超时（代理和直连都超时），重找无其他 4K 源；63.141 1080p（run #61 已验）
     # 2026-11-20 run #38: 63.141 中继同一共享广告+全超时，25 台换源（8 台帧验替源 + 17 台换同家中继 107.150.60.122，用户手机上东方/河南走它 133/261ms；海南无替源不动）
-    "CCTV1": "http://221.7.175.154:8445/tsfile/live/1000_1.m3u8?key=txiptv&playlive=1&authid=0",  # 2026-12-05 22:52 用户要 1080p：txiptv 1000_1 帧验 CCTV-1《开讲啦》1920x1080 25fps 9.2Mbps，5.4s 分片 4.7/4.4/4.3s 拉完（比值 0.79-0.87）；若家里移动 WiFi 缓冲则回退 38.75 dsdqbv 720p。
+    "CCTV1": "http://php.jdshipin.com:8880/TVOD/iptv.php?id=rthk33",  # 2026-12-24 txiptv host死；HEVC1080港澳版约4.3Mbps流畅帧验台标，HEVC待手机确认；F05内地版9.1Mbps太重、63.141/198卖药拒,  # 2026-12-05 22:52 用户要 1080p：txiptv 1000_1 帧验 CCTV-1《开讲啦》1920x1080 25fps 9.2Mbps，5.4s 分片 4.7/4.4/4.3s 拉完（比值 0.79-0.87）；若家里移动 WiFi 缓冲则回退 38.75 dsdqbv 720p。
     "浙江卫视": "http://ali-xwl.cztv.com/live/channel011080Plxw.m3u8",  # 2026-11-22 run #49：原 ali-m-l channel001 冻结（序列恒 359977910，PDT 停 2025-12-30），换浙江广电官方另一路 ali-xwl，帧验《津门飞鹰》1080p，序列 101707→101711 推进
     "浙江国际": "http://ali-xwl.cztv.com/live/channel101080Plxw.m3u8",  # 2026-11-22 run #49：原 ali-m-l channel10 同样冻结（序列恒 287140087），换官方 ali-xwl，帧验《孤战迷城》1080p，序列 156835→156840 推进
     "无线新闻": "http://r.jdshipin.com/CkuBd",  # 2026-12-17 用户报无线新闻台坏：原 kylintv 源 720p 帧验机顶盒菜单画面非新闻；换 TVB News 条目的 jdshipin 源，二次帧验无线新闻台台标+2026-12-17 11:06 时钟真直播 1920x1080，序列推进；两条合并只留一条
@@ -660,7 +660,7 @@ SOURCE_OVERRIDES = {
     "新视觉HD": "http://221.7.49.226:50085/tsfile/live/0016_2.m3u8?key=txiptv&playlive=1&authid=0",  # 2026-12-18 体检新坏：bfgd 4200000249 播单活、分片 host 空回（bfgd 全站故障）；换 CCSH txiptv 0016_2，两次帧验新视觉HD台标英超回放真节目 1920x1080，seq 推进无 ENDLIST，5s 分片 4.3MB。备选 txiptv 120.238.84.45:9901 1097_1 分片慢已拒。
     "镇江二套社会民生": "http://cm-wshls.homecdn.com/live/2aa16.m3u8",  # 2026-12-18 体检新坏：原 zjtv-wshls.homecdn.com 同 id 2aa16 主机抖动（播单/分片间歇超时，曾自愈帧验真节目）；换同频道 id 的 cm-wshls.homecdn.com 主机，两次帧验教育·民生台标《健康之路》真节目 1920x1080，seq 推进无 ENDLIST，分片 1.1MB。
     "河北卫视": "https://restream.pdtvhd.com/memfs/1db8c005-9365-4b32-94a4-3736987b5646.m3u8",  # 帧验《大决战》；官方 live101 是美丽河北慢直播风景画面，不用
-    "吉林卫视": "http://221.7.175.154:8445/tsfile/live/1014_1.m3u8?key=txiptv&playlive=1&authid=0",  # 帧验《薛仁贵传奇》ep41
+    "吉林卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jlwshd",  # 2026-12-24 txiptv死；63.141帧验台标1080约3.2Mbps,  # 帧验《薛仁贵传奇》ep41
     "云南卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ynwshd",  # 2026-12-14 体检新坏：WCETV yunnantv 播单 404（复测仍 404）；换 Guovin 63.141 ynwshd，两次帧验云南卫视台标养生节目真节目 1920x1080，序列推进，分片 1.9-2.7s。备选 192.151.150.154 同 feed 亦干净；107.150 播无台标卖药、bestK nn.7x9d.cn 404 已拒，bfgd 能播但分片 9.9s 偏慢且 bfgd 今日抖动。63.141 中继池会轮换，每日体检盯并台，待手机确认。
     "北京卫视": "http://38.75.136.137:98/gslb/dsdqbv/bjwshd.m3u8?auth=test20251009",  # 2026-11-29 run #67：63.141 并到 400-689-3979/金鹿丸卖药循环；Guovin 38.75 dsdqbv 帧验带台标广告时段 1920x1080（次选：38.75 dsdq 中继，bv 分支本次帧验为真节目）。
     "重庆卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=cqwshd",  # 2026-11-22 run #48：107.150 中继并台播同一广告，换回 63.141（播单已验各台独立）
@@ -741,10 +741,10 @@ SOURCE_OVERRIDES = {
     # 120.198.84.146:9901/tsfile（与 5/5+ 移除的 223.78.65.165 不同 host），帧验
     # 真节目（珠江=电视剧，体育=CBA 俱乐部杯广州龙狮直播，新闻=纪录片，卡通=动画）。
     # 注意是 txiptv 家族，若用户反馈卡，先回 38.75 再找。
-    "广东珠江": "http://120.198.84.146:9901/tsfile/live/1012_1.m3u8",
-    "广东体育": "http://120.198.84.146:9901/tsfile/live/1015_1.m3u8",
-    "广东新闻": "http://120.198.84.146:9901/tsfile/live/1013_1.m3u8",
-    "金鹰卡通": "http://120.198.84.146:9901/tsfile/live/1040_1.m3u8",
+    "广东珠江": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gdzj",  # 2026-12-24 txiptv9901死；63.141帧验1080,
+    "广东体育": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gdty",  # 2026-12-24 63.141帧验720流畅，163189版1080约8.6Mbps重,
+    "广东新闻": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gdxw",  # 2026-12-24 63.141帧验720唯一合格,
+    "金鹰卡通": "http://dassby.qqff.top:99/live/%E9%87%91%E9%B9%B0%E5%8D%A1%E9%80%9A/index.m3u8",  # 2026-12-24 dassby帧验1080唯一，沙箱慢待手机验缓冲,
     # Astro欢喜台：原 QTV DRM 源无法解码；换 cdn3.indevs.in，帧验真节目（《金针缘》）。
     "Astro欢喜": "https://cdn3.indevs.in/stream/live/hxt/",
     # 辽宁影视剧：原 dassby 生路径（中文未编码）分片 404；换同一 URL 的百分号编码版，
@@ -828,6 +828,7 @@ SOURCE_OVERRIDES = {
     "ONMusic": "https://vmttv.dpdns.org/tv360?id=185",
     "ONStyleTV": "https://vmttv.dpdns.org/tv360?id=184",
     "ONTrendingTV": "https://vmttv.dpdns.org/tv360?id=186",
+    "CaoBangTV": "https://vtvgolive-ott4.vtvdigital.vn/live/caobangtv/playlist.m3u8",  # 2026-12-24 thingnet后端404；VTV ott4帧验CRTV台标720最高档起播5/5
     "ONVieDramas": "https://dethich.pw/vtvcab19/index.m3u8",
     "ONVieGiaiTri": "https://dethich.pw/vtvcab1/index.m3u8",
     "OutdoorChannelVietnam": "https://vmttv.dpdns.org/tv360?id=216",
@@ -918,6 +919,7 @@ LIVE_SEA_URLS = {
     'https://stream.langsontv.vn/live/2855dfeccb7f49a41a2b0441b3bfeda413c/playlist.m3u8',
     'https://stream.langsontv.vn/live/285c78da0c246524c90917842f8de03bd21/playlist.m3u8',
     'https://stream.thingnet.vn/live/smil:CRTV.smil/chunklist.m3u8',
+    'https://vtvgolive-ott4.vtvdigital.vn/live/caobangtv/playlist.m3u8',
     'https://streaming.thainguyentv.vn/hls/livestream.m3u8',
     'https://tv.ctvcamau.vn/live/tv/tv.m3u8',
     'https://vtvgolive-sctvdrm.vtvdigital.vn/bsod999cuteptgyoutuber/1234567890/manifest/sctv3/master.m3u8',
@@ -1323,6 +1325,11 @@ EXTRA_VN_CHANNELS = [
     ('HTV7 (1080p)', 'https://dethich.pw/htv7/index.m3u8'),
     ('Nghe An TV (720p)', 'https://67tz1gnwrvxic.cmccdn.net/hls/NGHEANTV/03.m3u8'),
 ]
+# 2026-12-24 iptv-org拆Arirang feed致kr国家表丢Arirang TV条目静默掉台；
+# EXTRA兜底注入，上游恢复时norm_key碰撞自动去重。勿塞EXTRA_KR_CHANNELS(会被搬组首)
+EXTRA_KR_FALLBACK = [
+    ('Arirang TV (1080p)', 'http://amdlive-ch01.ctnd.com.edgesuite.net/arirang_1ch/smil:arirang_1ch.smil/playlist.m3u8'),
+]
 EXTRA_KR_CHANNELS = [
     ('KBS1', 'http://43.164.132.11/kakaotv/get_channel.php?channel=kbs1'),
     ('KBS2', 'https://backup.760515.xyz/playlist/KBS2-playlist.m3u8'),
@@ -1380,6 +1387,9 @@ def main():
     for _vn_name, _vn_url in EXTRA_VN_CHANNELS:
         _vn_extinf = f'#EXTINF:-1 group-title="越南",{_vn_name}'
         all_entries.append(("vn", _vn_extinf, _vn_name, _vn_url, []))
+    for _kr_name, _kr_url in EXTRA_KR_FALLBACK:
+        _kr_extinf = f'#EXTINF:-1 group-title="韩国",{_kr_name}'
+        all_entries.append(("kr", _kr_extinf, _kr_name, _kr_url, []))
     for _kr_name, _kr_url in EXTRA_KR_CHANNELS:
         _kr_extinf = f'#EXTINF:-1 group-title="韩国",{_kr_name}'
         all_entries.append(("kr", _kr_extinf, _kr_name, _kr_url, []))
@@ -1547,7 +1557,7 @@ def main():
         [e[5] for e in deduped], key=lambda g: GROUP_ORDER.index(g)), "groups out of order!"
     for want in ["CCTV-1", "CCTV-5", "CCTV-13", "湖南卫视", "广东卫视", "浙江卫视",
                  "东方卫视", "北京卫视", "江苏卫视", "凤凰卫视", "TVBS新闻台",
-                 "东森财经新闻", "NHK综合电视台", "日本电视台", "东京电视台", "阿里郎",
+                 "东森财经新闻", "NHK综合电视台", "日本电视台", "东京电视台", "阿里郎", "阿里郎电视台",
                  "翡翠", "中天新闻", "RTHK31", "VTV1", "HTV7", "LS TV",
                  "Abante TV", "Thai PBS", "MCOT HD", "NBT 2 HD",
                  "Amarin TV", "泰国公共电视台", "越南电视台1台",
