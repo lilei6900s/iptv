@@ -178,18 +178,10 @@ http://ottproxy2.ist.ooo/livehls/MOB-U1-NO/03.m3u8
 https://v3.mediacast.hk/webcast/bshdlive-pc/chunklist_w99771165.m3u8
 #EXTINF:-1 tvg-id="香港国际财经台" tvg-name="香港国际财经台" tvg-logo="https://i.imgur.com/jaIdkbz.png" group-title="港澳台",香港国际财经台
 https://ch76-live-stream.hoy.tv/ch76/index-fhd.m3u8
-#EXTINF:-1 tvg-id="HOY76.hk@SD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/a/a5/HOY_76_%282026%29.png" group-title="港澳台",HOY 76
-http://70.39.201.210/gatt/?id=gat%3A%3Ahoy76
-#EXTINF:-1 tvg-id="HOY77.hk@SD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/4/45/HOY_77_%282026%29.png" group-title="港澳台",HOY 77
-http://70.39.201.210/gatt/?id=gat%3A%3Ahoy77
-#EXTINF:-1 tvg-id="HOY78.hk@SD" tvg-logo="https://static.wikia.nocookie.net/logopedia/images/4/44/HOY_78_%282026%29.png" group-title="港澳台",HOY 78
-http://70.39.201.210/gatt/?id=gat%3A%3Ahoy78
 #EXTINF:-1 tvg-id="HOY资讯台" tvg-name="HOY资讯台" tvg-logo="https://i.imgur.com/LNokYLQ.png" group-title="港澳台",HOY资讯台
 https://cdn.qd.je/163189/hoy78
 #EXTINF:-1 tvg-id="ViuTV" tvg-name="ViuTV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/ViuTV_logo.svg/960px-ViuTV_logo.svg.png" group-title="港澳台",ViuTV (1080i)
 http://128.14.206.166/pull-f5.flive.douyincdn.com/live/viu.flv
-#EXTINF:-1 tvg-id="ViuTVsix.hk@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/ViuTVsix-logo.svg/960px-ViuTVsix-logo.svg.png" group-title="港澳台",ViuTVsix
-http://70.39.201.210/gatt/?id=gat%3A%3Aviutv6
 #EXTINF:-1 tvg-id="澳视卫星" tvg-name="澳视卫星" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/澳视卫星.png" group-title="港澳台",澳视卫星
 https://live5.tdm.com.mo/ch3/ch3.live/playlist.m3u8
 #EXTINF:-1 tvg-id="澳视澳门" tvg-name="澳视澳门" tvg-logo="https://gitee.com/suxuang/logo/raw/master/mylogo/澳视澳门.png" group-title="港澳台",澳视澳门
@@ -199,7 +191,7 @@ https://live5.tdm.com.mo/ch4/sport_ch4.live/playlist.m3u8
 #EXTINF:-1 tvg-id="澳门综艺" tvg-name="澳门综艺" tvg-logo="https://live.fanmingming.cn/tv/澳门综艺.png" group-title="港澳台",澳门综艺
 https://live5.tdm.com.mo/ch6/hd_ch6.live/playlist.m3u8
 #EXTINF:-1 tvg-id="澳门莲花卫视" tvg-name="澳门莲花卫视" tvg-logo="https://www.lotustv.mo/view/assets/image/logo.png" group-title="港澳台",澳门莲花卫视
-https://play-sh-qudao.quklive.com/live/1793853943346050.m3u8?token=e42d90d2d3396108e9afc97b1c6d96c5-cca0ff237089b37958993c2645b543dd&auth_key=2109213943-baec122a884d0dc319e3c9ab35376f52-0-8d6175cf97efd15869ff5050daa0d867
+https://play-sh-qudao.quklive.com/live/1793853943346050.m3u8?token=c895f7ab6f3ea341861cf4825c764a6c-47975a22899799cd191022ef20f1b334&auth_key=2109213943-baec122a884d0dc319e3c9ab35376f52-0-8d6175cf97efd15869ff5050daa0d867
 #EXTINF:-1 tvg-id="澳视葡文" tvg-name="澳视葡文" group-title="港澳台",澳视葡文
 https://live5.tdm.com.mo/ch2/ch2.live/playlist.m3u8
 #EXTINF:-1 tvg-id="TVBS亚洲" tvg-name="TVBS亚洲" tvg-logo="https://www.xn--rgv465a.top/tvlogo/TVBS亚洲.png" group-title="港澳台",TVBS亚洲
@@ -234,10 +226,6 @@ https://pulltv1.wanfudaluye.com/live/tv1.m3u8
 https://pulltv2.wanfudaluye.com/live/tv2.m3u8
 #EXTINF:-1 tvg-id="东森财经新闻" tvg-name="东森财经新闻" tvg-logo="https://i.imgur.com/uFDkOhV.png" group-title="港澳台",EBC Financial News (1080p) [Not 24/7]
 http://seb.sason.top/sc/dscjxw_fhd.m3u8
-#EXTINF:-1 tvg-id="EBCMovie.tw@SD" tvg-logo="https://i.imgur.com/wCHFqoD.png" group-title="港澳台",EBC Movie
-http://70.39.201.210/gatt/?id=gat%3A%3Aebc-movie
-#EXTINF:-1 tvg-id="EBCVariety.tw@SD" tvg-logo="https://i.imgur.com/H0lfVpg.png" group-title="港澳台",EBC Variety
-http://70.39.201.210/gatt/?id=gat%3A%3Aebc-metro
 #EXTINF:-1 tvg-id="客家电视" tvg-name="客家电视" tvg-logo="https://i.imgur.com/1CdGSbU.png" group-title="港澳台",客家电视
 https://h5cul1yar48um3t.wcetv.com/hls/hakkatv.m3u8
 #EXTINF:-1 tvg-id="原住民电视" tvg-name="原住民电视" tvg-logo="https://i.imgur.com/vmk4F9u.png" group-title="港澳台",原住民电视
@@ -258,22 +246,6 @@ https://video.bread-tv.com:8091/hls-live24/online/index.m3u8
 https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index_5.m3u8
 #EXTINF:-1 tvg-name="新纪实" tvg-logo="https://live.fanmingming.cn/tv/纪实人文.png" group-title="港澳台",新纪实
 http://bp-resource-dfl.bestv.cn/155/3/video.m3u8
-#EXTINF:-1 tvg-id="nowBaoguMovies.hk@SD" tvg-logo="https://i.imgur.com/3BnztrM.png" group-title="港澳台",now Baogu Movies
-http://70.39.201.210/gatt/?id=gat%3A%3Anow-baogu-y
-#EXTINF:-1 tvg-id="nowBaoguSuperstars.hk@SD" tvg-logo="https://i.imgur.com/d2atGOi.png" group-title="港澳台",now Baogu Superstars
-http://70.39.201.210/gatt/?id=gat%3A%3Anow-superstars-y
-#EXTINF:-1 tvg-id="nowChineseDramaChannel.hk@SD" tvg-logo="https://i.imgur.com/yNPdhWu.png" group-title="港澳台",now Chinese Drama Channel
-http://70.39.201.210/gatt/?id=gat%3A%3Anow-chinese-drama
-#EXTINF:-1 tvg-id="CTiEntertainment.tw@SD" tvg-logo="https://i.imgur.com/FLzDLMv.png" group-title="港澳台",CTi Entertainment
-http://70.39.201.210/gatt/?id=gat%3A%3Acti-yule
-#EXTINF:-1 tvg-id="VideolandDrama.tw@SD" tvg-logo="https://drama.videoland.com.tw/images/drama_logo.png" group-title="港澳台",Videoland Drama
-http://70.39.201.210/gatt/?id=gat%3A%3Avideoland-drama
-#EXTINF:-1 tvg-id="VideolandMaxTV.tw@SD" tvg-logo="https://i.imgur.com/YGOpkiy.png" group-title="港澳台",Videoland Max TV
-http://70.39.201.210/gatt/?id=gat%3A%3Avideoland-yule
-#EXTINF:-1 tvg-id="VideolandMovie.tw@SD" tvg-logo="https://i.imgur.com/nrurO3e.png" group-title="港澳台",Videoland Movie
-http://70.39.201.210/gatt/?id=gat%3A%3Avideoland-movie
-#EXTINF:-1 tvg-id="VideolandSports.tw@SD" tvg-logo="https://i.imgur.com/9FCjq5E.png" group-title="港澳台",Videoland Sports
-http://70.39.201.210/gatt/?id=gat%3A%3Avideoland-sport
 #EXTINF:-1 tvg-id="CartoonitoAsia.sg@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Cartoonito_-_Logo_2021.svg/960px-Cartoonito_-_Logo_2021.svg.png" http-user-agent="Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36" group-title="新加坡",卡通尼托亚洲 (720p)
 #EXTVLCOPT:http-user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/144.0.0.0 Safari/537.36
 http://cdn4.skygo.mn/live/disk1/Boomerang/HLSv3-FTA/Boomerang.m3u8
@@ -358,8 +330,6 @@ https://amdlive-ch01-ctnd-com.akamaized.net/arirang_1ch/smil:arirang_1ch.smil/ch
 https://vod2.abn.co.kr/IPHONE/abn.m3u8
 #EXTINF:-1 tvg-id="ArirangRadio.kr@SD" tvg-logo="https://i.imgur.com/dtfiG9k.png" group-title="韩国",阿里郎电台 (720p)
 http://amdlive-ch01.ctnd.com.edgesuite.net/arirang_3ch/smil:arirang_3ch.smil/playlist.m3u8
-#EXTINF:-1 tvg-id="ArirangTV.kr@Korea" tvg-logo="https://i.imgur.com/Asu5pE9.png" group-title="韩国",Arirang TV Korea (1080p)
-https://amdlive-ch04-ctnd-com.akamaized.net/arirang_4ch/smil:arirang_4ch.smil/playlist.m3u8
 #EXTINF:-1 tvg-id="BBSTV.kr@SD" tvg-logo="https://i.imgur.com/01UmXRe.png" group-title="韩国",韩国佛教电视台 (1080p)
 http://bbstv.clouducs.com:1935/bbstv-live/livestream/playlist.m3u8
 #EXTINF:-1 tvg-id="BTNTV.kr@SD" tvg-logo="https://i.imgur.com/sOoS7RQ.png" group-title="韩国",BTN佛教电视台 (1080p)
@@ -686,7 +656,7 @@ https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv9/master.m3u8
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv6/master.m3u8
 #EXTINF:-1 tvg-id="OhMuangLaoTV.la@SD" tvg-logo="https://i.imgur.com/SdB3Vyr.jpg" group-title="老挝",Oh Muang Lao TV (720p)
 https://livefta.malimarcdn.com/ftaedge00/ohmuanglao.stream/playlist.m3u8
-#EXTINF:-1 tvg-id="AbanteTV.ph@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/d/d9/Abante_masthead.svg" group-title="菲律宾",Abante TV (1080p)
+#EXTINF:-1 tvg-id="AbanteNewsTV.ph@HD" tvg-logo="https://i.imgur.com/1h0XQlb.png" group-title="菲律宾",Abante News TV (1080p)
 https://amg19223-amg19223c12-amgplt0352.playout.now3.amagi.tv/playlist/amg19223-amg19223c12-amgplt0352/playlist.m3u8
 #EXTINF:-1 tvg-id="BilyonaryoNewsChannel.ph@SD" tvg-logo="https://i.imgur.com/iTH9Z0j.png" group-title="菲律宾",Bilyonaryo新闻台 (1080p) [Geo-blocked]
 https://amg19223-amg19223c11-amgplt0352.playout.now3.amagi.tv/playlist/amg19223-amg19223c11-amgplt0352/playlist.m3u8

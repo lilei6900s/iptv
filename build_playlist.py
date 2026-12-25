@@ -360,6 +360,21 @@ EXCLUDE_KEYS = {
     # 2026-12-23 用户同意删广南电视台：已并入岘港、同号替源实播岘港2台重复。
     # norm_key 为上游原名 QuangNamTV；其 URL 同步移出 LIVE_SEA_URLS 双保险。
     "QuangNamTV",
+    # 2026-12-25 上游新进 15 台清理（用户选清死台/重复台、留能播新台；帧验后
+    # 4 台候选亦不合格，15 台全删，norm_key 为上游原名）：
+    # 重复：HOY76/77/78 与香港国际财经/HOY TV/HOY资讯同信号，
+    # ArirangTVKorea 与阿里郎电视台重复。
+    # 死台：ViuTVsix、nowBaoguMovies、nowBaoguSuperstars 404；
+    # EBCMovie、EBCVariety、CTiEntertainment、VideolandMaxTV 超时连不上。
+    # 帧验不合格：VideolandMovie、VideolandSports 两次帧验均为同一张
+    # “暂无可用视频流”垫片；VideolandDrama 后端多次断连提不出帧；
+    # nowChineseDramaChannel 真直播带 now华剧台台标但仅 1280x720，
+    # 不达 1080p 加台标准。
+    "HOY76", "HOY77", "HOY78", "ArirangTVKorea",
+    "ViuTVsix", "nowBaoguMovies", "nowBaoguSuperstars",
+    "EBCMovie", "EBCVariety", "CTiEntertainment", "VideolandMaxTV",
+    "VideolandMovie", "VideolandSports", "VideolandDrama",
+    "nowChineseDramaChannel",
     # 2026-12-04 清掉长期死台：截至 2026-12-04 连续非 LIVE >=7 天（体检窗口
     # 2026-11-20 至 2026-12-04），共 197 条 norm_key（上游原名，见 AGENTS.md
     # 教训：SOURCE_OVERRIDES/排除键必须是上游原名 norm_key，不是中文显示名）。
