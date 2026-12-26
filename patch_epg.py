@@ -57,11 +57,35 @@ def parse_cctvcat(page):
 # 无节目源未映射：亚洲武侠（FAST 轮播）、美亚C+、耀才财经、GOOD TV CH2、
 # Supreme Master TV、Angel TV Chinese、Bread TV、新纪实；澳门莲花卫视
 # 来源节目表停在 2026-12-20，映射保留、源恢复即自动有节目。
+# 值: (URL, offset_fix)。offset_fix 非 None 时把 programme 时间尾部
+# offset 替换为该值（数字不动）：epg.pw 整国包数字为北京时间、offset
+# 错写 +0000；epgshare VN1 数字为越南当地时间、offset 错写 -0600。
+# epg.pw 单台 API 数字为 UTC、+0000 正确，offset_fix=None 不改。
 EXTRA_EPG_SOURCES = {
-    "twepg": "https://github.com/zzq1234567890/epg/raw/refs/heads/main/twepg.xml.gz",
-    "epgpw_hk": "https://epg.pw/xmltv/epg_HK.xml.gz",
-    "epgpw_tw": "https://epg.pw/xmltv/epg_TW.xml.gz",
-    "epgpw_cn": "https://epg.pw/xmltv/epg_CN.xml.gz",
+    "twepg": ("https://github.com/zzq1234567890/epg/raw/refs/heads/main/twepg.xml.gz", None),
+    "epgpw_hk": ("https://epg.pw/xmltv/epg_HK.xml.gz", "+0800"),
+    "epgpw_tw": ("https://epg.pw/xmltv/epg_TW.xml.gz", "+0800"),
+    "epgpw_cn": ("https://epg.pw/xmltv/epg_CN.xml.gz", "+0800"),
+    "epgpw_api_452935": ("https://epg.pw/api/epg.xml?channel_id=452935", None),
+    "epgpw_api_577080": ("https://epg.pw/api/epg.xml?channel_id=577080", None),
+    "epgpw_api_7374": ("https://epg.pw/api/epg.xml?channel_id=7374", None),
+    "epgpw_api_7501": ("https://epg.pw/api/epg.xml?channel_id=7501", None),
+    "epgpw_ca": ("https://epg.pw/xmltv/epg_CA.xml.gz", "+0800"),
+    "epgpw_jp": ("https://epg.pw/xmltv/epg_JP.xml.gz", "+0800"),
+    "epgpw_us": ("https://epg.pw/xmltv/epg_US.xml.gz", "+0800"),
+    "epgshare_kr1": ("https://epgshare01.online/epgshare01/epg_ripper_KR1.xml.gz", None),
+    "epgshare_ph2": ("https://epgshare01.online/epgshare01/epg_ripper_PH2.xml.gz", None),
+    "epgshare_th1": ("https://epgshare01.online/epgshare01/epg_ripper_TH1.xml.gz", None),
+    "epgshare_vn1": ("https://epgshare01.online/epgshare01/epg_ripper_VN1.xml.gz", "+0700"),
+    "iptvepg_ph": ("https://iptv-epg.org/files/epg-ph.xml.gz", None),
+    "iptvepg_sg": ("https://iptv-epg.org/files/epg-sg.xml.gz", None),
+    "iptvepg_vn": ("https://iptv-epg.org/files/epg-vn.xml.gz", None),
+    "karenda": ("https://github.com/karenda-jp/etc/raw/refs/heads/main/guides.xml", None),
+    "koreatv_epg": ("https://kenpark76.github.io/koreatvEPG.xml", None),
+    "loccc": ("https://epg.cdn.loc.cc/xml", None),
+    "openepg_vn": ("https://www.open-epg.com/files/vietnam.xml", None),
+    "pp112114": ("https://epg.112114.xyz/pp.xml", None),
+    "src136605": ("https://epg.136605.xyz/9days.xml.gz", None),
 }
 HKMO_TW_EPG_MAP = {
     "无线新闻": ("twepg", "無線新聞(國際版)"),
@@ -120,6 +144,216 @@ HKMO_TW_EPG_MAP = {
     "CETV3": ("epgpw_cn", "545955"),
 }
 
+# 2026-12-26：其余分组（地方台/日本/韩国/新加坡/泰国/越南/菲律宾/
+# 其他）EPG 映射，键为我方 tvg-id，值为 (来源, 来源 channel id)。
+# 逐台核验记录见 diag-epg-rest-groups-2026-12-26；无源台不映射
+# （县区级地方台、FAST 轮播、地方加盟台等公开源无节目表）。
+REST_EPG_MAP = {
+    "广东珠江": ("twepg", "廣東珠江"),
+    "广东体育": ("twepg", "廣東體育"),
+    "广东新闻": ("twepg", "廣東新聞"),
+    "广东民生": ("twepg", "廣東民生"),
+    "广州综合": ("loccc", "132"),
+    "浙江钱江": ("twepg", "浙江錢江都市"),
+    "浙江经济生活": ("twepg", "浙江經濟"),
+    "浙江教育": ("twepg", "浙江科教"),
+    "浙江民生": ("twepg", "浙江民生"),
+    "浙江新闻": ("twepg", "浙江新聞"),
+    "浙江少儿": ("twepg", "浙江少兒"),
+    "之江纪录": ("src136605", "244"),
+    "浙江国际": ("twepg", "浙江國際"),
+    "浙江数码时代": ("twepg", "浙江數碼時代"),
+    "浙江公共新闻": ("pp112114", "浙江公共新闻"),
+    "北京新闻": ("src136605", "835"),
+    "北京科教": ("src136605", "81"),
+    "上海第一财经": ("twepg", "第一財經"),
+    "新闻综合": ("loccc", "150"),
+    "重庆新闻": ("loccc", "101"),
+    "苏州4k": ("loccc", "191"),
+    "苏州文化生活": ("loccc", "190"),
+    "苏州生活资讯": ("loccc", "192"),
+    "苏州社会经济": ("loccc", "193"),
+    "辽宁影视剧": ("loccc", "246"),
+    "辽宁教育青少": ("loccc", "247"),
+    "辽宁生活": ("loccc", "248"),
+    "辽宁经济": ("loccc", "249"),
+    "广西新闻": ("twepg", "廣西新聞頻道"),
+    "广西国际": ("twepg", "廣西國際頻道"),
+    "福建新闻": ("src136605", "33"),
+    "吉林乡村": ("loccc", "265"),
+    "天津体育": ("loccc", "283"),
+    "东莞新闻综合": ("src136605", "415"),
+    "中华特产": ("loccc", "348"),
+    "南京十八": ("src136605", "142"),
+    "南京教科": ("src136605", "143"),
+    "南京新闻综合": ("src136605", "141"),
+    "南通新闻综合": ("src136605", "191"),
+    "哈尔滨影视": ("src136605", "808"),
+    "哈尔滨新闻综合": ("src136605", "806"),
+    "哈尔滨生活": ("src136605", "807"),
+    "四川科教": ("loccc", "85"),
+    "广州新闻": ("src136605", "405"),
+    "河北农民": ("twepg", "河北三農"),
+    "河北影视": ("pp112114", "河北影视"),
+    "河北经济": ("twepg", "河北經濟"),
+    "河北都市": ("twepg", "河北都市"),
+    "淮安新闻综合": ("src136605", "177"),
+    "福建综合": ("src136605", "30"),
+    "西宁新闻综合": ("pp112114", "西宁综合"),
+    "西安新闻": ("loccc", "227"),
+    "西安都市": ("loccc", "228"),
+    "辽宁体育": ("loccc", "243"),
+    "辽宁公共": ("loccc", "244"),
+    "辽宁北方": ("loccc", "245"),
+    "辽宁都市": ("loccc", "250"),
+    "连云港新闻综合": ("src136605", "171"),
+    "陕西体育休闲": ("src136605", "853"),
+    "陕西新闻资讯": ("src136605", "852"),
+    "陕西秦腔": ("twepg", "陝西秦腔頻道"),
+    "陕西都市青春": ("twepg", "陝西都市青春"),
+    "陕西银龄": ("src136605", "849"),
+    "QTV-3": ("pp112114", "青岛tv3"),
+    "QTV-1": ("pp112114", "青岛tv1"),
+    "QTV-2": ("pp112114", "青岛tv2"),
+    "QTV-4": ("pp112114", "青岛tv4"),
+    "QTV-5": ("pp112114", "青岛tv5"),
+    "QTV-6": ("pp112114", "青岛tv6"),
+    "南国都市": ("loccc", "130"),
+    "新视觉HD": ("loccc", "365"),
+    "CNNj (1080p)": ("karenda", "CNNj_jp"),
+    "Disney Channel (Japan)": ("karenda", "ディズニー・チャンネル_jp"),
+    "Fuji TV [Not 24/7]": ("karenda", "フジテレビ_jp"),
+    "GSTV (720p)": ("karenda", "ジュエリー☆GSTV_jp"),
+    "MTV (Japan)": ("karenda", "MTV_jp"),
+    "NHK综合电视台 (1080i)": ("karenda", "NHK山形・総合_jp"),
+    "日本电视台": ("karenda", "日本テレビ_jp"),
+    "TV Asahi [Not 24/7]": ("karenda", "テレビ朝日_jp"),
+    "东京电视台": ("karenda", "テレ東_jp"),
+    "气象新闻台 (720p)": ("karenda", "rch_45"),
+    "日本TBS电视台": ("karenda", "TBS_jp"),
+    "日本时代剧TV": ("karenda", "FastTV_samri"),
+    "日本亚洲娱乐台": ("karenda", "FastTV_asdrm"),
+    "LeminoTV": ("karenda", "FastTV_comdy"),
+    "Animax FREE": ("karenda", "FastTV_kids"),
+    "KBS1": ("epgshare_kr1", "KBS1.kr"),
+    "KBS2": ("epgshare_kr1", "KBS2.kr"),
+    "MBC": ("epgshare_kr1", "MBC.kr"),
+    "tvN": ("epgshare_kr1", "tvN.kr"),
+    "JTBC": ("epgshare_kr1", "JTBC.kr"),
+    "ENA": ("epgshare_kr1", "ENA.kr"),
+    "OCN": ("epgshare_kr1", "OCN.kr"),
+    "阿里郎": ("epgshare_kr1", "아리랑TV.kr"),
+    "韩国佛教电视台 (1080p)": ("epgshare_kr1", "BBS.불교방송.kr"),
+    "BTN佛教电视台 (1080p)": ("epgshare_kr1", "BTN불교TV.kr"),
+    "Channel A [Geo-blocked]": ("epgshare_kr1", "채널A.kr"),
+    "韩国EBS1台 (400p) [Not 24/7]": ("epgshare_kr1", "EBS.kr"),
+    "韩国EBS2台 (400p) [Not 24/7]": ("koreatv_epg", "2438226.naver"),
+    "韩国EBS英语台 (400p) [Not 24/7]": ("epgshare_kr1", "EBS.English.kr"),
+    "韩国EBS Plus 1台 (400p)": ("epgshare_kr1", "EBS플러스1.kr"),
+    "韩国EBS Plus 2台 (400p)": ("epgshare_kr1", "EBS플러스2.kr"),
+    "韩国国防电视台 (1080p) [Not 24/7]": ("epgshare_kr1", "KFN.kr"),
+    "HLQS-DTV (540p) [Not 24/7]": ("epgshare_kr1", "OBS.kr"),
+    "韩国政策电视台 (1080p)": ("epgshare_kr1", "KTV.kr"),
+    "NBS (720p)": ("epgshare_kr1", "NBS한국농업방송.kr"),
+    "OUN (1080p)": ("epgshare_kr1", "OUN.kr"),
+    "TV朝鲜2台 (720p)": ("epgshare_kr1", "TVCHOSUN2.kr"),
+    "TV朝鲜 (720p)": ("epgshare_kr1", "TV조선.kr"),
+    "WBC TV (1080p)": ("epgshare_kr1", "복지TV.kr"),
+    "新加坡8频道 (720p)": ("iptvepg_sg", "Ch8.sg"),
+    "新加坡U频道 (720p)": ("iptvepg_sg", "ChU.sg"),
+    "CNA亚洲新闻台 (1080p) [Geo-blocked]": ("iptvepg_sg", "CNA.sg"),
+    "CNA原创纪录片 (1080p)": ("iptvepg_sg", "cnaoriginals.sg"),
+    "泰国3台 (576p)": ("epgshare_th1", "TH.-.3HD.th"),
+    "阿玛林电视台 (576p)": ("epgshare_th1", "TH.-.AMARIN.th"),
+    "泰国8台 (576p)": ("epgshare_th1", "TH.-.CH8.th"),
+    "T Sports 7 (240p)": ("epgshare_th1", "TH.-.T.SPORT.7.th"),
+    "泰叻电视台 (576p)": ("epgshare_th1", "TH.-.TRATH.th"),
+    "Workpoint TV (576p)": ("epgshare_th1", "TH.-.WORKPOINT.th"),
+    "亚洲美食频道 (1080p)": ("openepg_vn", "AsianFoodNetwork.vn"),
+    "金瓯电视台 (720p) [Geo-blocked]": ("openepg_vn", "CaMau.vn"),
+    "芹苴电视台2台 (1080p)": ("epgshare_vn1", "Cần.Thơ.TV2.vn"),
+    "芹苴电视台3台 (1080p)": ("epgshare_vn1", "Cần.Thơ.TV3.vn"),
+    "芹苴电视台 (1080p)": ("iptvepg_vn", "CANTHO.vn"),
+    "高平电视台 (720p)": ("openepg_vn", "CaoBNgTV.vn"),
+    "岘港电视台1台 (1080p) [Not 24/7]": ("openepg_vn", "DaNNg1.vn"),
+    "岘港电视台2台 (1080p) [Not 24/7]": ("openepg_vn", "DaNNg2.vn"),
+    "奠边电视台 (1080p)": ("openepg_vn", "DiNBienTV.vn"),
+    "嘉莱电视台 (720p)": ("epgshare_vn1", "Gia.Lai.TV.vn"),
+    "胡志明电视台5台 (1080p)": ("epgshare_vn1", "HTV5.vn"),
+    "胡志明电视台7台 (1080p)": ("iptvepg_vn", "HTV7.vn"),
+    "HTVC电影台 (720p)": ("iptvepg_vn", "HTVCPhimTruyen.vn"),
+    "HTVC女性台 (720p)": ("openepg_vn", "HTVPhN.vn"),
+    "谅山电视台 (720p) [Geo-blocked]": ("openepg_vn", "LNgSNTV.vn"),
+    "ON BiBi (1080p)": ("epgshare_vn1", "ON.Bibi.HD.vn"),
+    "ON Cine": ("openepg_vn", "ONCine.vn"),
+    "ON E Channel (1080p)": ("epgshare_vn1", "ON.E.Channel.vn"),
+    "ON资讯台 (1080p)": ("epgshare_vn1", "ON.InfoTV.HD.vn"),
+    "ON少儿台 (720p)": ("openepg_vn", "ONKids.vn"),
+    "ON生活台 (720p)": ("openepg_vn", "ONLife.vn"),
+    "ON电影台 (720p)": ("openepg_vn", "ONMOVIES.vn"),
+    "ON音乐台 (1080p)": ("openepg_vn", "ONMUSIC.vn"),
+    "ON时尚台 (1080p)": ("openepg_vn", "ONStyleTV.vn"),
+    "ON潮流台 (1080p)": ("epgshare_vn1", "ON.Trending.HD.vn"),
+    "ON Vie电视剧台 (1080i)": ("iptvepg_vn", "VTVCab19-VIEDRAMAS.vn"),
+    "ON Vie娱乐台 (1080p)": ("openepg_vn", "ONVieGiITri.vn"),
+    "户外频道 (1080p)": ("openepg_vn", "Outdoor.vn"),
+    "SCTV2台 (720p)": ("openepg_vn", "SCTV2.vn"),
+    "SCTV3台 (720p)": ("openepg_vn", "SCTV3.vn"),
+    "SCTV6台 (720p)": ("iptvepg_vn", "SCTV6.vn"),
+    "SCTV7台 (720p)": ("openepg_vn", "SCTV7.vn"),
+    "SCTV11台 (720p)": ("openepg_vn", "SCTV11.vn"),
+    "SCTV12台 (720p)": ("epgshare_vn1", "SCTV12.vn"),
+    "SCTV14台 (720p)": ("openepg_vn", "SCTV14.vn"),
+    "SCTV16台 (720p)": ("openepg_vn", "SCTV16.vn"),
+    "SCTV18台 (720p)": ("openepg_vn", "SCTV18.vn"),
+    "太原电视台 (720p)": ("iptvepg_vn", "THAINGUYEN.vn"),
+    "前江电视台 (540p)": ("openepg_vn", "TiNGiang.vn"),
+    "永隆电视台1台 (720p)": ("iptvepg_vn", "VINHLONG1.vn"),
+    "永隆电视台4台 (720p)": ("openepg_vn", "VinhLong4.vn"),
+    "永隆电视台5台 (1080p)": ("epgshare_vn1", "Vĩnh.Long.5.vn"),
+    "越南电视台1台 (720p)": ("iptvepg_vn", "VTV1.vn"),
+    "越南电视台2台 (1080p)": ("iptvepg_vn", "VTV2.vn"),
+    "越南电视台3台 (720p)": ("iptvepg_vn", "VTV3.vn"),
+    "越南电视台4台 (720p)": ("iptvepg_vn", "VTV4.vn"),
+    "越南电视台5台 (720p)": ("iptvepg_vn", "VTV5.vn"),
+    "越南电视台5台西南部 (1080p)": ("openepg_vn", "VTV5TayNamB.vn"),
+    "越南电视台5台西原 (1080p)": ("iptvepg_vn", "VTV5TayNguyen.vn"),
+    "越南电视台7台 (720p)": ("iptvepg_vn", "VTV7.vn"),
+    "越南电视台8台 (720p)": ("iptvepg_vn", "VTV8.vn"),
+    "越南电视台9台 (720p)": ("iptvepg_vn", "VTV9.vn"),
+    "越南电视台10台 (720p)": ("iptvepg_vn", "VTV6.vn"),
+    "Abante News TV (1080p)": ("epgshare_ph2", "ABANTE.ph"),
+    "Bilyonaryo新闻台 (1080p) [Geo-blocked]": ("epgshare_ph2", "Bilyonaryo.News.Channel.ph"),
+    "CLTV 36 (720p) [Not 24/7]": ("iptvepg_ph", "cltv36.ph"),
+    "Premier体育2台 (1080p)": ("epgshare_ph2", "Premier.Sports.2.ph"),
+    "SMNI (720p)": ("iptvepg_ph", "smni.ph"),
+    "TAP体育台 (1080p) [Geo-blocked]": ("epgshare_ph2", "Tap.Sports.ph"),
+    "纪实科教": ("pp112114", "纪实科教"),
+    "ABC News Live": ("epgpw_us", "465150"),
+    "Bloomberg Asia": ("epgpw_hk", "410308"),
+    "CBC News": ("epgpw_ca", "470695"),
+    "Newsmax": ("epgpw_us", "464863"),
+    "Pet Club TV": ("twepg", "Pet Club TV"),
+    "RT Doc-Русский（俄语纪录）": ("epgpw_api_7501", "7501"),
+    "RT Documentary（英语纪录）": ("epgpw_api_7374", "7374"),
+    "Trace Sports": ("epgpw_tw", "370207"),
+    "Wild Earth": ("epgpw_api_452935", "452935"),
+    "WionNews": ("epgpw_api_577080", "577080"),
+    "QVC (Japan) (1080p)": ("epgpw_jp", "10777"),
+    "Shop Channel (1080p) [Not 24/7]": ("epgpw_jp", "10724"),
+    "CJ OnStyle (540p)": ("epgshare_kr1", "CJ.온스타일.kr"),
+    "CJ OnStyle+ (540p)": ("epgshare_kr1", "CJ.온스타일플러스.kr"),
+    "Gongyoung Home Shopping (720p)": ("epgshare_kr1", "공영쇼핑.kr"),
+    "GS My Shop (1080p)": ("epgshare_kr1", "GS.MY.SHOP.kr"),
+    "GS Shop (1080p)": ("epgshare_kr1", "GS.SHOP.kr"),
+    "Home & Shopping (720p)": ("epgshare_kr1", "홈&쇼핑.kr"),
+    "Hyundai Home Shopping (720p)": ("epgshare_kr1", "현대홈쇼핑.kr"),
+    "Hyundai Home Shopping + Shop (720p)": ("epgshare_kr1", "현대홈쇼핑+Shop.kr"),
+    "Lotte Home Shopping (720p)": ("epgshare_kr1", "롯데홈쇼핑.kr"),
+    "Shopping NT (720p)": ("epgshare_kr1", "쇼핑엔티.kr"),
+    "W Shopping (720p)": ("epgshare_kr1", "W쇼핑.kr"),
+}
+
 
 def fetch_bytes(url, timeout=90):
     req = urllib.request.Request(url, headers=UA)
@@ -134,13 +368,15 @@ def merge_hkmo_tw(root):
     """
     existing = {c.get("id") for c in root.findall("channel")}
     by_source = {}
-    for our_id, (src, src_id) in HKMO_TW_EPG_MAP.items():
-        by_source.setdefault(src, {})[src_id] = our_id
+    for our_id, (src, src_id) in {**HKMO_TW_EPG_MAP, **REST_EPG_MAP}.items():
+        by_source.setdefault(src, {}).setdefault(src_id, []).append(our_id)
     cutoff = (datetime.date.today() - datetime.timedelta(days=1)).strftime("%Y%m%d")
+    horizon = (datetime.date.today() + datetime.timedelta(days=1)).strftime("%Y%m%d")
     for src, id_map in by_source.items():
+        src_url, offset_fix = EXTRA_EPG_SOURCES[src]
         try:
-            raw = fetch_bytes(EXTRA_EPG_SOURCES[src])
-            if EXTRA_EPG_SOURCES[src].endswith(".gz"):
+            raw = fetch_bytes(src_url)
+            if src_url.endswith(".gz") or raw[:2] == b"\x1f\x8b":
                 raw = gzip.decompress(raw)
             src_root = ET.fromstring(raw)
         except Exception as e:
@@ -149,39 +385,40 @@ def merge_hkmo_tw(root):
         added = 0
         seen = set()
         for prog in src_root.findall("programme"):
-            our_id = id_map.get(prog.get("channel"))
-            if not our_id:
+            our_ids = id_map.get(prog.get("channel"))
+            if not our_ids:
                 continue
             start = prog.get("start") or ""
             stop = prog.get("stop") or ""
-            if start[:8] < cutoff:
+            if start[:8] < cutoff or start[:8] > horizon:
                 continue
             title_el = prog.find("title")
             title = (title_el.text or "").strip() if title_el is not None else ""
-            if not title:
+            if not title or title in ("精彩节目", "电视节目", "暂无导播信息",
+                                      "편성예정 입니다") or title.startswith("暂无"):
                 continue
-            key = (our_id, start[:14], title)
-            if key in seen:
-                continue
-            seen.add(key)
-            if src.startswith("epgpw"):
-                # epg.pw 时间数字为当地时间、offset 错写 +0000，改回 +0800
-                start = re.sub(r"\+0000$", "+0800", start)
-                stop = re.sub(r"\+0000$", "+0800", stop)
-            new_prog = ET.Element("programme", {
-                "channel": our_id, "start": start, "stop": stop,
-            })
-            t = ET.SubElement(new_prog, "title", {"lang": "zh"})
-            t.text = title
-            root.append(new_prog)
-            added += 1
-            if our_id not in existing:
-                ch = ET.Element("channel", {"id": our_id})
-                dn = ET.SubElement(ch, "display-name", {"lang": "zh"})
-                dn.text = our_id
-                root.insert(0, ch)
-                existing.add(our_id)
-        print(f"patch_epg: {src}: merged {added} HK/MO/TW programmes")
+            if offset_fix:
+                start = re.sub(r"\s*[+-]\d{4}$", " " + offset_fix, start)
+                stop = re.sub(r"\s*[+-]\d{4}$", " " + offset_fix, stop)
+            for our_id in our_ids:
+                key = (our_id, start[:14], title)
+                if key in seen:
+                    continue
+                seen.add(key)
+                new_prog = ET.Element("programme", {
+                    "channel": our_id, "start": start, "stop": stop,
+                })
+                t = ET.SubElement(new_prog, "title", {"lang": "zh"})
+                t.text = title
+                root.append(new_prog)
+                added += 1
+                if our_id not in existing:
+                    ch = ET.Element("channel", {"id": our_id})
+                    dn = ET.SubElement(ch, "display-name", {"lang": "zh"})
+                    dn.text = our_id
+                    root.insert(0, ch)
+                    existing.add(our_id)
+        print(f"patch_epg: {src}: merged {added} programmes")
 
 
 def build(out_path="epg/epg.xml"):
@@ -249,13 +486,26 @@ def build(out_path="epg/epg.xml"):
 
     # 瘦身：去掉 desc 并取消缩进（合并港澳台后文件约 8MB，API 推送 413；
     # 播放器只需要 channel/programme/title）
-    _cutoff = (datetime.date.today() - datetime.timedelta(days=1)).strftime("%Y%m%d")
+    _today = datetime.date.today()
+    _horizon = (_today + datetime.timedelta(days=1)).strftime("%Y%m%d")
+    _day_start = datetime.datetime(_today.year, _today.month, _today.day,
+                                   tzinfo=datetime.timezone(datetime.timedelta(hours=8)))
     for prog in list(root.findall("programme")):
-        if (prog.get("start") or "")[:8] < _cutoff:
+        if (prog.get("start") or "")[:8] > _horizon:
             root.remove(prog)
             continue
+        try:
+            _stop = datetime.datetime.strptime(prog.get("stop") or "",
+                                               "%Y%m%d%H%M%S %z")
+            if _stop <= _day_start:
+                root.remove(prog)
+                continue
+        except ValueError:
+            pass
         for desc in prog.findall("desc"):
             prog.remove(desc)
+        for t in prog.findall("title"):
+            t.attrib.pop("lang", None)
     os.makedirs(os.path.dirname(out_path) or ".", exist_ok=True)
     tree = ET.ElementTree(root)
     tree.write(out_path, encoding="utf-8", xml_declaration=True)
