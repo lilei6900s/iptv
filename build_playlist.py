@@ -1416,6 +1416,23 @@ EPG_TVG_IDS = {
     "民视新闻": "民视新闻",
     "华视新闻": "华视新闻",
     "CNA": "CNA",
+    # 2026-12-26：央视/卫视 EPG。fanmingming 底表 channel id 为 CCTV1
+    # （无连字符），播单原 tvg-id 为 CCTV-1，对不上致央视整组无节目信息。
+    # 键为 norm_key(display)。CCTV-6电影/CCTV-9纪录/4K 变体与主台同信号
+    # 同节目表；东方卫视4K/江苏卫视4K 同理。CETV-3/大湾区卫视/海峡卫视/
+    # 农林卫视底表无，由 patch_epg.py 合并 twepg/epg.pw CN。
+    "CCTV1": "CCTV1", "CCTV2": "CCTV2", "CCTV3": "CCTV3",
+    "CCTV4": "CCTV4", "CCTV5": "CCTV5", "CCTV5+": "CCTV5+",
+    "CCTV6": "CCTV6", "CCTV7": "CCTV7", "CCTV8": "CCTV8",
+    "CCTV9": "CCTV9", "CCTV10": "CCTV10", "CCTV11": "CCTV11",
+    "CCTV12": "CCTV12", "CCTV13": "CCTV13", "CCTV14": "CCTV14",
+    "CCTV15": "CCTV15", "CCTV16": "CCTV16", "CCTV17": "CCTV17",
+    "CETV1": "CETV1", "CETV2": "CETV2", "CETV3": "CETV3",
+    "CCTV4K": "CCTV4K", "CCTV4K真4K": "CCTV4K",
+    "CCTV6电影": "CCTV6", "CCTV9纪录": "CCTV9",
+    "大湾区卫视": "大湾区卫视", "福建海峡卫视": "海峡卫视",
+    "农林卫视": "农林卫视", "安多卫视": "安多卫视",
+    "东方卫视4K": "东方卫视", "江苏卫视4K": "江苏卫视",
 }
 
 
@@ -1664,7 +1681,7 @@ def main():
                     base = re.sub(r'group-title="[^"]*"', f'group-title="{grp}"', base)
                 else:
                     base = base + f' group-title="{grp}"'
-                if grp == "港澳台" and norm_key(display) in EPG_TVG_IDS:
+                if grp in ("港澳台", "央视", "卫视") and norm_key(display) in EPG_TVG_IDS:
                     _tid = EPG_TVG_IDS[norm_key(display)]
                     if 'tvg-id="' in base:
                         base = re.sub(r'tvg-id="[^"]*"', f'tvg-id="{_tid}"', base)

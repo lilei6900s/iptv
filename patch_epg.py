@@ -61,6 +61,7 @@ EXTRA_EPG_SOURCES = {
     "twepg": "https://github.com/zzq1234567890/epg/raw/refs/heads/main/twepg.xml.gz",
     "epgpw_hk": "https://epg.pw/xmltv/epg_HK.xml.gz",
     "epgpw_tw": "https://epg.pw/xmltv/epg_TW.xml.gz",
+    "epgpw_cn": "https://epg.pw/xmltv/epg_CN.xml.gz",
 }
 HKMO_TW_EPG_MAP = {
     "无线新闻": ("twepg", "無線新聞(國際版)"),
@@ -109,6 +110,14 @@ HKMO_TW_EPG_MAP = {
     "民视新闻": ("twepg", "民視新聞台HD"),
     "华视新闻": ("twepg", "華視新聞資訊HD"),
     "CNA": ("twepg", "CNA"),
+    # 2026-12-26：央视/卫视缺口（fanmingming 底表无此四台）。
+    # 大湾区卫视用 twepg 廣東大灣區衛視（epg.pw CN 同名条目实为职教台
+    # 节目，错台不用）；海峡卫视用 epg.pw CN 590911（twepg 同 id 重复
+    # 条目致节目翻倍）；农林卫视即陕西农林卫视；CETV-3 只有 epg.pw CN。
+    "大湾区卫视": ("twepg", "廣東大灣區衛視"),
+    "海峡卫视": ("epgpw_cn", "590911"),
+    "农林卫视": ("twepg", "陝西農林"),
+    "CETV3": ("epgpw_cn", "545955"),
 }
 
 
