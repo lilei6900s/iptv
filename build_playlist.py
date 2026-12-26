@@ -133,6 +133,8 @@ DISPLAY_NAMES = {
 JP_KR_DISPLAY_NAMES = {
     "NipponTV": "日本电视台",
     "TVTokyo": "东京电视台",
+    "FujiTV": "富士电视台",  # 2026-12-26 用户点名添加，改中文名方便搜（后缀 [Not 24/7] 保留）
+    "TVAsahi": "朝日电视台",
     "Arirang": "阿里郎",
     "ArirangTV": "阿里郎电视台",
     "ArirangRadio": "阿里郎电台",
@@ -1302,12 +1304,13 @@ def resolve_kcm_url():
 
 # 日本电视剧/娱乐台补充（2026-12-11 用户要求多加能播电视剧的日本台；
 # 以下 6 条均已抽帧验为真节目。TBS 走 mov3，需已有 Referer 插件）。
+# fastv 四台 2026-12-26 钉 720p 档 master_3（1080p 峰值 4.3-14.2Mbps 手机慢/超时，720p 平均 0.64-1.12Mbps 流畅优先；variant 相对路径无 token）。
 EXTRA_JP_CHANNELS = [
     ('日本TBS电视台', 'https://tbs5.mov3.co/hls/tbs.m3u8'),
-    ('日本时代剧TV', 'https://livetv.fastv.jp/channel_assembly/696074B664B80F46A876/master.m3u8'),
-    ('日本亚洲娱乐台', 'https://livetv.fastv.jp/channel_assembly/696078CF64B81069221E/master.m3u8'),
-    ('LeminoTV', 'https://livetv.fastv.jp/channel_assembly/696082290000105F1525/master.m3u8'),
-    ('Animax FREE', 'https://livetv.fastv.jp/channel_assembly/69608FB2725E0FA3B972/master.m3u8'),
+    ('日本时代剧TV', 'https://livetv.fastv.jp/channel_assembly/696074B664B80F46A876/master_3.m3u8'),
+    ('日本亚洲娱乐台', 'https://livetv.fastv.jp/channel_assembly/696078CF64B81069221E/master_3.m3u8'),
+    ('LeminoTV', 'https://livetv.fastv.jp/channel_assembly/696082290000105F1525/master_3.m3u8'),
+    ('Animax FREE', 'https://livetv.fastv.jp/channel_assembly/69608FB2725E0FA3B972/master_3.m3u8'),
     ('日本电影电视剧台', 'https://cdn-apne1.tsv2.amagi.tv/linear/amg01287-rakutentvjapan-moviecmaf-rakutenjp/playlist.m3u8'),  # ムビドラTV（Rakuten TV Japan 电影电视剧 FAST 台；2026-12-11 run #73 补加：播单 200、10 分片、序列推进、无 ENDLIST，probe 1920x1080，抽帧真实动画节目画面；电影+电视剧轮播，非剧集专属台）
 ]
 
@@ -1529,12 +1532,12 @@ EPG_TVG_IDS = {
     "苏州4K": "苏州4k",
     "CNNj": "CNNj (1080p)",
     "DisneyChannelJapan": "Disney Channel (Japan)",
-    "FujiTV": "Fuji TV [Not 24/7]",
+    "富士电视": "Fuji TV [Not 24/7]",  # 2026-12-26 显示名改富士电视台，tvg-id 不变保 EPG
     "GSTV": "GSTV (720p)",
     "MTVJapan": "MTV (Japan)",
     "NHK综合电视": "NHK综合电视台 (1080i)",
     "日本电视": "日本电视台",
-    "TVAsahi": "TV Asahi [Not 24/7]",
+    "朝日电视": "TV Asahi [Not 24/7]",  # 2026-12-26 显示名改朝日电视台，tvg-id 不变保 EPG
     "东京电视": "东京电视台",
     "气象新闻": "气象新闻台 (720p)",
     "日本TBS电视": "日本TBS电视台",
@@ -1698,8 +1701,13 @@ def main():
                      'group-title="港澳台",澳门莲花卫视')
     all_entries.append(("hk", _lotus_extinf, "澳门莲花卫视", _lotus_url, []))
     for _jp_name, _jp_url in EXTRA_JP_CHANNELS:
-        _jp_extinf = f'#EXTINF:-1 group-title="日本",{_jp_name}'
-        all_entries.append(("jp", _jp_extinf, _jp_name, _jp_url, []))
+        if "mov3.co" in _jp_url:  # TBS: mov3 需 Referer，补标签与富士/朝日等一致（2026-12-26）
+            _jp_extinf = f'#EXTINF:-1 http-referrer="https://mov3.co/" group-title="日本",{_jp_name}'
+            all_entries.append(("jp", _jp_extinf, _jp_name, _jp_url,
+                                ["#EXTVLCOPT:http-referrer=https://mov3.co/"]))
+        else:
+            _jp_extinf = f'#EXTINF:-1 group-title="日本",{_jp_name}'
+            all_entries.append(("jp", _jp_extinf, _jp_name, _jp_url, []))
     for _mo_name, _mo_url in EXTRA_MO_CHANNELS:
         _mo_extinf = f'#EXTINF:-1 group-title="港澳台",{_mo_name}'
         all_entries.append(("hk", _mo_extinf, _mo_name, _mo_url, []))

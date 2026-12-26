@@ -1269,7 +1269,7 @@ https://d2p4mrcwl6ly4.cloudfront.net/out/v1/8d50f69fdbbf411a8d302743e4263716/CGN
 http://103.255.250.188:5002/cs16.m3u8?channel=zhongying&gid=cs16&token=guoziyun
 #EXTINF:-1 tvg-id="Disney Channel (Japan)" tvg-name="Disney Channel (Japan)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/f/ff/2024_Disney_Channel_text_logo.svg" group-title="Kids",Disney Channel (Japan)
 http://103.255.250.188:5002/bs24.m3u8?channel=zhongying&gid=bs24&token=guoziyun
-#EXTINF:-1 tvg-id="Fuji TV [Not 24/7]" tvg-name="Fuji TV [Not 24/7]" tvg-logo="https://i.imgur.com/sEWDmMD.png" http-referrer="https://mov3.co/" group-title="General",Fuji TV [Not 24/7]
+#EXTINF:-1 tvg-id="Fuji TV [Not 24/7]" tvg-name="Fuji TV [Not 24/7]" tvg-logo="https://i.imgur.com/sEWDmMD.png" http-referrer="https://mov3.co/" group-title="General",富士电视台 [Not 24/7]
 #EXTVLCOPT:http-referrer=https://mov3.co/
 https://fujitv4.mov3.co/hls/fujitv.m3u8
 #EXTINF:-1 tvg-id="GSTV (720p)" tvg-name="GSTV (720p)" tvg-logo="https://i.imgur.com/ECnVG5I.png" group-title="Shop",GSTV (720p)
@@ -1287,7 +1287,7 @@ https://d1flvb4iqlercm.cloudfront.net/live/live_1080p_2nd.m3u8
 https://tv-stream-test.daydreamer-json.cc/stream/bd2dd29080c36c9b01338d329156febe/master.m3u8
 #EXTINF:-1 tvg-id="Shop Channel (1080p) [Not 24/7]" tvg-name="Shop Channel (1080p) [Not 24/7]" tvg-logo="https://www.shopch.jp/com/images/common/logo_2021.png" group-title="Shop",Shop Channel (1080p) [Not 24/7]
 https://stream3.shopch.jp/HLS/master.m3u8
-#EXTINF:-1 tvg-id="TV Asahi [Not 24/7]" tvg-name="TV Asahi [Not 24/7]" tvg-logo="https://i.imgur.com/YCqB5Kj.png" http-referrer="https://mov3.co/" group-title="General",TV Asahi [Not 24/7]
+#EXTINF:-1 tvg-id="TV Asahi [Not 24/7]" tvg-name="TV Asahi [Not 24/7]" tvg-logo="https://i.imgur.com/YCqB5Kj.png" http-referrer="https://mov3.co/" group-title="General",朝日电视台 [Not 24/7]
 #EXTVLCOPT:http-referrer=https://mov3.co/
 https://tvasahi.mov3.co/hls/tvasahi.m3u8
 #EXTINF:-1 tvg-id="TVTokyo.jp@JOTXDTV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/c/c1/TV_Tokyo_%28Japanese%29_2023.svg/960px-TV_Tokyo_%28Japanese%29_2023.svg.png" http-referrer="https://mov3.co/" group-title="General",TV Tokyo
@@ -1740,16 +1740,17 @@ https://amg01082-cna-amg01082c1-rlaxx-us-11304.playouts.now.amagi.tv/playlist.m3
 https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg02159-kcglobalmediasi-kcm-asia-hls-sooka-sooka/playlist.m3u8
 #EXTINF:-1 tvg-id="LotusTV.mo" tvg-name="澳门莲花卫视" tvg-logo="https://www.lotustv.mo/view/assets/image/logo.png" group-title="港澳台",澳门莲花卫视
 https://play-sh-qudao.quklive.com/live/1793853943346050.m3u8?token=c895f7ab6f3ea341861cf4825c764a6c-47975a22899799cd191022ef20f1b334&auth_key=2109213943-baec122a884d0dc319e3c9ab35376f52-0-8d6175cf97efd15869ff5050daa0d867
-#EXTINF:-1 tvg-id="日本TBS电视台" tvg-name="日本TBS电视台" group-title="日本",日本TBS电视台
+#EXTINF:-1 http-referrer="https://mov3.co/" tvg-id="日本TBS电视台" tvg-name="日本TBS电视台" group-title="日本",日本TBS电视台
+#EXTVLCOPT:http-referrer=https://mov3.co/
 https://tbs5.mov3.co/hls/tbs.m3u8
 #EXTINF:-1 tvg-id="日本时代剧TV" tvg-name="日本时代剧TV" group-title="日本",日本时代剧TV
-https://livetv.fastv.jp/channel_assembly/696074B664B80F46A876/master.m3u8
+https://livetv.fastv.jp/channel_assembly/696074B664B80F46A876/master_3.m3u8
 #EXTINF:-1 tvg-id="日本亚洲娱乐台" tvg-name="日本亚洲娱乐台" group-title="日本",日本亚洲娱乐台
-https://livetv.fastv.jp/channel_assembly/696078CF64B81069221E/master.m3u8
+https://livetv.fastv.jp/channel_assembly/696078CF64B81069221E/master_3.m3u8
 #EXTINF:-1 tvg-id="LeminoTV" tvg-name="LeminoTV" group-title="日本",LeminoTV
-https://livetv.fastv.jp/channel_assembly/696082290000105F1525/master.m3u8
+https://livetv.fastv.jp/channel_assembly/696082290000105F1525/master_3.m3u8
 #EXTINF:-1 tvg-id="Animax FREE" tvg-name="Animax FREE" group-title="日本",Animax FREE
-https://livetv.fastv.jp/channel_assembly/69608FB2725E0FA3B972/master.m3u8
+https://livetv.fastv.jp/channel_assembly/69608FB2725E0FA3B972/master_3.m3u8
 #EXTINF:-1 group-title="日本",日本电影电视剧台
 https://cdn-apne1.tsv2.amagi.tv/linear/amg01287-rakutentvjapan-moviecmaf-rakutenjp/playlist.m3u8
 #EXTINF:-1 group-title="港澳台",澳视葡文
