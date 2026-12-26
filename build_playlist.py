@@ -675,6 +675,10 @@ SOURCE_OVERRIDES = {
     "新视觉HD": "http://221.7.49.226:50085/tsfile/live/0016_2.m3u8?key=txiptv&playlive=1&authid=0",  # 2026-12-18 体检新坏：bfgd 4200000249 播单活、分片 host 空回（bfgd 全站故障）；换 CCSH txiptv 0016_2，两次帧验新视觉HD台标英超回放真节目 1920x1080，seq 推进无 ENDLIST，5s 分片 4.3MB。备选 txiptv 120.238.84.45:9901 1097_1 分片慢已拒。
     "镇江二套社会民生": "http://cm-wshls.homecdn.com/live/2aa16.m3u8",  # 2026-12-18 体检新坏：原 zjtv-wshls.homecdn.com 同 id 2aa16 主机抖动（播单/分片间歇超时，曾自愈帧验真节目）；换同频道 id 的 cm-wshls.homecdn.com 主机，两次帧验教育·民生台标《健康之路》真节目 1920x1080，seq 推进无 ENDLIST，分片 1.1MB。
     "河北卫视": "https://restream.pdtvhd.com/memfs/1db8c005-9365-4b32-94a4-3736987b5646.m3u8",  # 帧验《大决战》；官方 live101 是美丽河北慢直播风景画面，不用
+    "河北经济": "https://tv.pull.hebtv.com/jishi/jingjishenghuo.m3u8?t=1861317538&k=e8306e9c96fbf115da84e7d286ad8734",  # 2026-12-26体检新坏：1.94.31.214签名后端整组死；换河北广电官方tv.pull 960x540唯一档（经济生活台标真节目帧验，签名t至2028-12，官方频道表api.cmc.hebrts.cn可重签）
+    "河北都市": "https://tv.pull.hebtv.com/jishi/dushipindao.m3u8?t=1861317538&k=a980d35e55b21c3c19e394a42d2c06b4",  # 2026-12-26体检新坏同上；官方960x540唯一档（河北都市台标真节目帧验，签名至2028-12）
+    "河北农民": "https://tv.pull.hebtv.com/jishi/nongminpindao.m3u8?t=1861317538&k=c5151ff181b242b3ffbff7cd14aad195",  # 2026-12-26体检新坏同上；官方现名三农频道960x540唯一档（三农台标真节目帧验，签名至2028-12）
+    "河北影视": "https://tv.pull.hebtv.com/zhibo/yingshijupindao.m3u8?t=1861317538&k=b5f6aed98e9c9f5a94993b419a880d58",  # 2026-12-26体检新坏同上；官方2026-05-08已改名文旅体育，960x540唯一档（文旅体育台标真节目帧验，签名至2028-12），条目名暂保留河北影视
     "吉林卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=jlwshd",  # 2026-12-24 txiptv死；63.141帧验台标1080约3.2Mbps,  # 帧验《薛仁贵传奇》ep41
     "云南卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=ynwshd",  # 2026-12-14 体检新坏：WCETV yunnantv 播单 404（复测仍 404）；换 Guovin 63.141 ynwshd，两次帧验云南卫视台标养生节目真节目 1920x1080，序列推进，分片 1.9-2.7s。备选 192.151.150.154 同 feed 亦干净；107.150 播无台标卖药、bestK nn.7x9d.cn 404 已拒，bfgd 能播但分片 9.9s 偏慢且 bfgd 今日抖动。63.141 中继池会轮换，每日体检盯并台，待手机确认。
     "北京卫视": "http://38.75.136.137:98/gslb/dsdqbv/bjwshd.m3u8?auth=test20251009",  # 2026-11-29 run #67：63.141 并到 400-689-3979/金鹿丸卖药循环；Guovin 38.75 dsdqbv 帧验带台标广告时段 1920x1080（次选：38.75 dsdq 中继，bv 分支本次帧验为真节目）。
@@ -695,7 +699,7 @@ SOURCE_OVERRIDES = {
     "都市剧场": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=dsjchd",  # 2026-12-22 dsdqpub并台卖药换63.141帧验真
     "广西新闻": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gxxw",  # 2026-12-22
     "广西国际": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gxgj",  # 2026-12-22
-    "HTV7": "https://dethich.pw/htv7/index.m3u8",  # 2026-12-22上游换无信号占位，override回旧源  # 2026-12-03 run #70：107.150 403 连死两天（12-02/12-03 体检）；38.75 dsdqpub 帧验真节目（CCTV 4K 超高清台标+片尾字幕）1920x1080，302 到 204.12。
+    "HTV7": "https://tv.vietanhtv.top/vieon/vieon.php?id=htv7-hd",  # 2026-12-26体检404：dethich间歇404(4/10后5/5)，同vieon后端vietanhtv入口10/10起播1080p帧验HTV7台标AAC有声  # 2026-12-22上游换无信号占位，override回旧源  # 2026-12-03 run #70：107.150 403 连死两天（12-02/12-03 体检）；38.75 dsdqpub 帧验真节目（CCTV 4K 超高清台标+片尾字幕）1920x1080，302 到 204.12。
     # 2026-11-19 CCTV4K真4K：原 xinketongxun 已死（exit 52）。换央视官方阿里云真 4K 流 liveali-tp4k.cctv.cn/live/4K10M.stream/playlist.m3u8——沙箱 403 地域限制（境外出口），未帧验，待用户国内 IP 实测；若播不了，换与 CCTV-4K 高清相同的 107.150.52.50 1080p 源。
     "CCTV4K真4K": "https://liveali-tp4k.cctv.cn/live/4K10M.stream/playlist.m3u8",
     # 2026-11-19 CETV-1：原 GITV 117.161.133.51 已死（2026-11-14 审计 exit 52）。换移动 PLTV 同族源 .../3221225753（CETV-2 已换 .../3221225756 同族），沙箱无法直连，待用户移动网实测；备选未验：txycsbl.centv.cn/zb/0628cetv1.m3u8（CETV 自有 CDN）、charging-rh.ha.chinamobile.com 河南移动 GITV。
@@ -1338,7 +1342,7 @@ EXTRA_TW_CHANNELS = [
 # 分离 rendition，手机确认有声。SBS 主台唯一真直播 token 仅2小时、静态
 # 播单撑不住，未加。记录 diag-korea-drama-2026-12-20/。
 EXTRA_VN_CHANNELS = [
-    ('HTV7 (1080p)', 'https://dethich.pw/htv7/index.m3u8'),
+    ('HTV7 (1080p)', 'https://tv.vietanhtv.top/vieon/vieon.php?id=htv7-hd'),
     ('Nghe An TV (720p)', 'https://67tz1gnwrvxic.cmccdn.net/hls/NGHEANTV/03.m3u8'),
 ]
 # 2026-12-24 iptv-org拆Arirang feed致kr国家表丢Arirang TV条目静默掉台；

@@ -545,7 +545,7 @@ http://tldigital-17th06day-tl9648290.duckdns.org/tv.m3u8
 #EXTINF:-1 tvg-id="HTV5.vn@HD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/c/c3/HTV5_Bchannel.png" group-title="越南",胡志明电视台5台 (1080p)
 https://dethich.pw/htv5/index.m3u8
 #EXTINF:-1 tvg-id="HTV7.vn@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/c/c0/HTV7_logo.webp" group-title="越南",胡志明电视台7台 (1080p)
-https://dethich.pw/htv7/index.m3u8
+https://tv.vietanhtv.top/vieon/vieon.php?id=htv7-hd
 #EXTINF:-1 tvg-id="HTVCMovies.vn@SD" tvg-logo="https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/HTVC%20Phim%20HD.png" group-title="越南",HTVC电影台 (720p)
 https://dethich.pw/htvcphim/index.m3u8
 #EXTINF:-1 tvg-id="HTVCWomen.vn@SD" tvg-logo="https://upload.wikimedia.org/wikipedia/vi/a/a9/HTVC_PHUNU.png" group-title="越南",HTVC女性台 (720p)
@@ -953,13 +953,13 @@ https://event.pull.hebtv.com:443/live/live101.m3u8
 #EXTINF:-1 tvg-name="河北公共" tvg-logo="https://live.fanmingming.cn/tv/河北公共.png" group-title="地方台",河北公共
 http://1.94.31.214/php/hebei.php?id=hbgg
 #EXTINF:-1 tvg-name="河北农民" tvg-logo="https://live.fanmingming.cn/tv/河北农民.png" group-title="地方台",河北农民
-http://1.94.31.214/php/hebei.php?id=nmpd
+https://tv.pull.hebtv.com/jishi/nongminpindao.m3u8?t=1861317538&k=c5151ff181b242b3ffbff7cd14aad195
 #EXTINF:-1 tvg-name="河北影视" tvg-logo="https://live.fanmingming.cn/tv/河北影视.png" group-title="地方台",河北影视
-http://1.94.31.214/php/hebei.php?id=hbys
+https://tv.pull.hebtv.com/zhibo/yingshijupindao.m3u8?t=1861317538&k=b5f6aed98e9c9f5a94993b419a880d58
 #EXTINF:-1 tvg-name="河北经济" tvg-logo="https://live.fanmingming.cn/tv/河北经济.png" group-title="地方台",河北经济
-http://1.94.31.214/php/hebei.php?id=jjsh
+https://tv.pull.hebtv.com/jishi/jingjishenghuo.m3u8?t=1861317538&k=e8306e9c96fbf115da84e7d286ad8734
 #EXTINF:-1 tvg-name="河北都市" tvg-logo="https://live.fanmingming.cn/tv/河北都市.png" group-title="地方台",河北都市
-http://1.94.31.214/php/hebei.php?id=hbds
+https://tv.pull.hebtv.com/jishi/dushipindao.m3u8?t=1861317538&k=a980d35e55b21c3c19e394a42d2c06b4
 #EXTINF:-1 tvg-name="洞头综合" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/fanmingming/live/main/tv/洞头综合.png" group-title="地方台",洞头综合
 http://l.cztvcloud.com/channels/lantian/SXdongtou1/720p.m3u8
 #EXTINF:-1 tvg-name="浙江民生休闲" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/fanmingming/live/main/tv/浙江民生休闲.png" group-title="地方台",浙江民生休闲
