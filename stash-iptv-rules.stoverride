@@ -1,0 +1,60 @@
+# IPTV+抖音分流与Referer补全（Stash覆写，2026-12-27由Loon规则迁移）
+# 规则策略统一指向 ZacBi 的「漏网之鱼」组（与 stash-iptv-force-proxy.stoverride 一致），
+# 在 Stash 里把「漏网之鱼」切到想要的节点即可：看美国/英法FAST台切美国节点，平时切香港。
+# 注意：本覆写在列表中的位置必须在 ZacBi 覆写之下（后应用），
+# 否则 ZacBi 的 rules #!replace 会盖掉这些规则。与 IPTV 强制代理覆写放一起即可。
+# Referer补全需要 Stash 首页 MITM 开关打开，且 Stash CA 已安装并在iOS设置中信任
+# （与Loon的CA是两套，换Stash要重新生成信任一次）。
+name: IPTV分流与Referer补全
+desc: 'JTBC/美英法/抖音走策略节点 + Mov3日本台/大爱台Referer补全（2026-12-27）'
+author: 'Muse'
+category: '📺 IPTV'
+
+rules: #!prepend
+  - "DOMAIN-SUFFIX,mujilive.com,漏网之鱼"
+  - "DOMAIN-SUFFIX,jk-cdn.com,漏网之鱼"
+  - "IP-CIDR,43.164.132.11/32,漏网之鱼,no-resolve"
+  - "DOMAIN-SUFFIX,streamlock.net,漏网之鱼"
+  - "DOMAIN-SUFFIX,pbs.org,漏网之鱼"
+  - "DOMAIN-SUFFIX,pb-tcsruiaw9dc0i.akamaized.net,漏网之鱼"
+  - "DOMAIN-SUFFIX,pb-xp0ozx9lyqeiv.akamaized.net,漏网之鱼"
+  - "DOMAIN-SUFFIX,pb-7k9tqpp5wqdnj.akamaized.net,漏网之鱼"
+  - "DOMAIN-SUFFIX,pb-clwlfvkqpn19r.akamaized.net,漏网之鱼"
+  - "DOMAIN-SUFFIX,pb-iiczlgfysam0q.akamaized.net,漏网之鱼"
+  - "DOMAIN-SUFFIX,cdn-euronews.akamaized.net,漏网之鱼"
+  - "DOMAIN-SUFFIX,sinclairstoryline.com,漏网之鱼"
+  - "DOMAIN-SUFFIX,playouts.now.amagi.tv,漏网之鱼"
+  - "DOMAIN-SUFFIX,buzzr-vizio.amagi.tv,漏网之鱼"
+  - "DOMAIN-SUFFIX,moviesphereuk-samsunguk.amagi.tv,漏网之鱼"
+  - "DOMAIN-SUFFIX,klowdtv.com,漏网之鱼"
+  - "DOMAIN-SUFFIX,cbsivideo.com,漏网之鱼"
+  - "DOMAIN-SUFFIX,cbsnews.com,漏网之鱼"
+  - "DOMAIN-SUFFIX,cdn-redge.media,漏网之鱼"
+  - "IP-CIDR,85.237.89.70/32,漏网之鱼,no-resolve"
+  - "DOMAIN-SUFFIX,frequency.stream,漏网之鱼"
+  - "DOMAIN-SUFFIX,wurl.com,漏网之鱼"
+  - "DOMAIN-SUFFIX,omxx.net,漏网之鱼"
+  - "DOMAIN-SUFFIX,d15aro46bnpfm8.cloudfront.net,漏网之鱼"
+  - "DOMAIN-SUFFIX,d16zzycxcd0m0r.cloudfront.net,漏网之鱼"
+  - "DOMAIN-SUFFIX,d1tvu4639eiqii.cloudfront.net,漏网之鱼"
+  - "DOMAIN-SUFFIX,d3nvxupr08boay.cloudfront.net,漏网之鱼"
+  - "DOMAIN-SUFFIX,dq37unyetkpcz.cloudfront.net,漏网之鱼"
+  - "IP-CIDR,99.27.51.147/32,漏网之鱼,no-resolve"
+  - "IP-CIDR,5.9.121.178/32,漏网之鱼,no-resolve"
+  - "IP-CIDR,23.237.104.27/32,漏网之鱼,no-resolve"
+  - "DOMAIN-SUFFIX,douyin.com,漏网之鱼"
+  - "DOMAIN-SUFFIX,iesdouyin.com,漏网之鱼"
+  - "DOMAIN-SUFFIX,douyincdn.com,漏网之鱼"
+  - "DOMAIN-SUFFIX,douyinstatic.com,漏网之鱼"
+  - "DOMAIN-SUFFIX,douyinvod.com,漏网之鱼"
+  - "DOMAIN-SUFFIX,aweme.snssdk.com,漏网之鱼"
+  - "DOMAIN-SUFFIX,mov3.co,漏网之鱼"
+  - "DOMAIN-SUFFIX,wanfudaluye.com,漏网之鱼"
+
+http:
+  mitm:
+    - '*.mov3.co'
+    - '*.wanfudaluye.com'
+  header-rewrite:
+    - '^https://.*\.mov3\.co/ request-add Referer https://mov3.co/'
+    - '^https://.*\.wanfudaluye\.com/ request-add Referer https://www.daai.tv/'
