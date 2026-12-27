@@ -106,7 +106,6 @@ HKMO_TW_EPG_MAP = {
     "HOY TV": ("twepg", "HOY 77"),
     "千禧经典台": ("twepg", "千禧經典台"),
     "天映频道": ("twepg", "CELESTIAL"),  # 21:00 临场决斗与官网排期一致
-    "香港国际财经台": ("twepg", "HOY 76"),
     "HOY资讯台": ("twepg", "HOY 78"),
     "ViuTV": ("twepg", "ViuTV"),
     "澳视卫星": ("twepg", "澳門-Macau 96台"),

@@ -356,6 +356,8 @@ EXCLUDE_KEYS = {
     "OhMuangLaoTV",
     # 2026-12-27 用户要求删三立戏剧（全球无合格真直播源、现源冻结循环），勿重加。
     "三立戏剧",
+    # 2026-12-27 用户要求删香港国际财经台（HOY 76，香港限定），勿重加。
+    "HongKongInternationalBusinessChannel", "香港国际财经台", "香港国际财经",
     # 2026-12-18 台湾段重复条目合并（用户重开台湾台线，要求能换就换）：
     # Good/Good TV (Taiwan) 与 GOOD TV CH1 同一 URL、Good 2 与 CH2 同一 URL、
     # Dali TV 与大立电视台同一 URL、WXTV 与唯心电视同一 URL、
@@ -674,7 +676,6 @@ SOURCE_OVERRIDES = {
     "无线新闻": "http://r.jdshipin.com/CkuBd",  # 2026-12-17 用户报无线新闻台坏：原 kylintv 源 720p 帧验机顶盒菜单画面非新闻；换 TVB News 条目的 jdshipin 源，二次帧验无线新闻台台标+2026-12-17 11:06 时钟真直播 1920x1080，序列推进；两条合并只留一条
     "ViuTV": "http://128.14.206.166/pull-f5.flive.douyincdn.com/live/viu.flv",  # 2026-12-17 用户报ViuTV画面卡住后快进追赶：原php.jdshipin跳163189中继，1080p50 4.6Mbps音视频分离fMP4、8s分片4.5MB，沙箱分片拉取不稳（IncompleteRead）真直播带台标；全球搜无muxed HLS替源（iptv-org/Guovin同源，bestK/fanmingming无，indevs池全404，官方viu.tv DRM+香港限定），换douyincdn muxed FLV 1920x1080+AAC约4.7Mbps，两次帧验ViuTV台标真节目内容推进，持续拉流稳定；APTV对FLV支持待手机确认，播不了回退原jdshipin源
     "HOYInfotainment": "https://cdn.qd.je/163189/hoy78",  # 2026-12-19 用户报HOY资讯台播不了：官方hoy.tv全CloudFront国家geo-block（沙箱403，Referer/UA无关），官网已迁ch78-live-stream子域+签名；全球搜中继163189 hoy78帧验HOY78台标真直播1920x1080、画面时钟与当前吻合、序列推进无ENDLIST，换此源免香港节点。原官方 https://hoytv-live-stream.hoy.tv/ch78/index.m3u8 作回退
-    "HongKongInternationalBusinessChannel": "https://ch76-live-stream.hoy.tv/ch76/index-fhd.m3u8",  # 2026-12-19 同上：76台全球无中继替源（163189 hoy76 404、聚合只有官方geo-block地址），换官网现行官方子域index-fhd（api2.hoy.tv liveCheckout下发，旧hoytv-live-stream域名已弃用）；仍香港geo-block+可能需签名，沙箱无法验播，须用户香港节点手机确认，播不了回退旧链 https://hoytv-live-stream.hoy.tv/ch76/index-fhd.m3u8
     "HyundaiHomeShopping": "https://cdnlive.hmall.com/live/ngrp:hmall.stream_pc/playlist.m3u8",  # 2026-12-19 体检新坏：原 livejj.hyundaihmall.com:8443 variant/分片约半数404（Wowza集群不一致）；换官方 cdnlive.hmall.com 同体系pc入口，1280x720约2.1Mbps（官方最高档），12/12全200、两次帧验现代购物LIVE台标真直播、序列推进无ENDLIST
     "RTDocРусский（俄语纪录）": "https://rt-doc.rttv.com/live/rtdru/playlist.m3u8",  # 2026-12-18 体检新坏：原 dvr/rtdru/rtdru1080.m3u8 多次 404（bestK 同死路径）；换官方 live 路径，主播单三档至 1080p/4.35Mbps，两次帧验 RTД 台标俄语纪录片真节目 1920x1080，seq 推进无 ENDLIST，分片 8s 拉 2.9-3.2s。备选 dvr/rtdru/playlist.m3u8 同 feed 但 DVR 窗口 4 小时起播风险，thestream 仅 720p 慢，均拒。
     "新视觉HD": "http://221.7.49.226:50085/tsfile/live/0016_2.m3u8?key=txiptv&playlive=1&authid=0",  # 2026-12-18 体检新坏：bfgd 4200000249 播单活、分片 host 空回（bfgd 全站故障）；换 CCSH txiptv 0016_2，两次帧验新视觉HD台标英超回放真节目 1920x1080，seq 推进无 ENDLIST，5s 分片 4.3MB。备选 txiptv 120.238.84.45:9901 1097_1 分片慢已拒。
@@ -1472,7 +1473,6 @@ EPG_TVG_IDS = {
     "HOYTV": "HOY TV",
     "千禧经典": "千禧经典台",
     "天映频道": "天映频道",
-    "香港国际财经": "香港国际财经台",
     "HOY资讯": "HOY资讯台",
     "ViuTV": "ViuTV",
     "澳视卫星": "澳视卫星",
