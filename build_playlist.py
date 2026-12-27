@@ -1361,7 +1361,7 @@ EXTRA_KR_FALLBACK = [
 EXTRA_KR_CHANNELS = [
     ('KBS1', 'http://43.164.132.11/kakaotv/get_channel.php?channel=kbs1'),
     ('KBS2', 'https://backup.760515.xyz/playlist/KBS2-playlist.m3u8'),
-    ('MBC', 'https://5c3639aa99149.streamlock.net/live_TV/tv/playlist.m3u8'),
+    ('MBC', 'http://koreatv.dothome.co.kr/mbc.php'),  # 2026-12-27 streamlock实为丽水MBC加盟台1080p手机慢起播、分片6.1-6.6s/10s；换dothome解析器跳imbc主台720p、帧验MBC UHD台标同节目、分片2.7-4.0s/10s、AAC韩语
     ('tvN', 'https://backup.760515.xyz/playlist/tvN-playlist.m3u8'),
     ('JTBC', 'http://43.164.132.11/kakaotv/get_channel.php?channel=jtbc'),  # 2026-12-27 backup.760515 TVING token过期整组401/403未续；kakaotv解析器720p帧验JTBC台标时钟、AAC韩语、起播5/5
     ('ENA', 'http://218.98.50.141:8089/live/ENA.m3u8'),
