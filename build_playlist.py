@@ -23,7 +23,6 @@ SOURCES = [
     ("hk", "https://iptv-org.github.io/iptv/countries/hk.m3u"),
     ("tw", "https://iptv-org.github.io/iptv/countries/tw.m3u"),
     ("vn", "https://iptv-org.github.io/iptv/countries/vn.m3u"),
-    ("la", "https://iptv-org.github.io/iptv/countries/la.m3u"),
     ("th", "https://iptv-org.github.io/iptv/countries/th.m3u"),
     ("sg", "https://iptv-org.github.io/iptv/countries/sg.m3u"),
 ]
@@ -353,6 +352,8 @@ EXCLUDE_KEYS = {
     # 2026-12-17 用户要求老挝组只留 Oh Muang Lao TV，其余 8 台删掉
     # （norm_key 为上游原名；其 URL 同步移出 LIVE_SEA_URLS 双保险）。
     "BrianTV", "HmongStarTV", "ISTV", "LaoNetTV",
+    # 2026-12-27 用户要求老挝组整组删掉（只剩 Oh Muang Lao TV 一台不要了）
+    "OhMuangLaoTV",
     # 2026-12-18 台湾段重复条目合并（用户重开台湾台线，要求能换就换）：
     # Good/Good TV (Taiwan) 与 GOOD TV CH1 同一 URL、Good 2 与 CH2 同一 URL、
     # Dali TV 与大立电视台同一 URL、WXTV 与唯心电视同一 URL、
@@ -933,7 +934,6 @@ LIVE_SEA_URLS = {
     'https://live.mediatech.vn/live/285b59a111d76974225a8e3004bfc31a509/chunklist.m3u8',
     'https://livefta.malimarcdn.com/ftaedge00/laosvtv.stream/playlist.m3u8',
     'https://livefta.malimarcdn.com/ftaedge00/laothaius.sdp/playlist.m3u8',
-    'https://livefta.malimarcdn.com/ftaedge00/ohmuanglao.stream/playlist.m3u8',
     'https://livefta.malimarcdn.com/ftaedge00/teatv.sdp/playlist.m3u8',
     'https://livefta.malimarcdn.com/ftaedge00/uniquely.sdp/playlist.m3u8',
     'https://stream-243529.castr.net/6842a712b68c56f675d988f1/live_b60a96e056fc11f084c05f5d0649296b/rewind-1800.m3u8',
@@ -1047,7 +1047,7 @@ LIVE_SG_URLS = {
     'https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg02159-kcglobalmediasi-kcm-asia-hls-sooka-sooka/playlist.m3u8',
 }
 
-GROUP_ORDER = ["央视", "卫视", "港澳台", "新加坡", "日本", "韩国", "泰国", "越南", "老挝", "美国", "英国", "法国", "地方台", "其他"]  # 2026-12-27 删菲律宾组、新增美英法三组（老挝后地方台前）
+GROUP_ORDER = ["央视", "卫视", "港澳台", "新加坡", "日本", "韩国", "泰国", "越南", "美国", "英国", "法国", "地方台", "其他"]  # 2026-12-27 删菲律宾组、新增美英法三组（老挝后地方台前）
 
 # 港澳台组内排序（2026-11-11 用户要求）：香港在上，澳门其次，台湾最后，
 # 归属不明的（CNA 等海外/综合台）排在末尾、保持原有相对顺序。
