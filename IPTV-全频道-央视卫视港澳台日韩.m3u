@@ -1785,14 +1785,6 @@ http://85.237.89.70:9590/uk-s/BBC-Two-HD/index.m3u8
 http://85.237.89.70:9590/uk-s/BBC-Four-HD/index.m3u8
 #EXTINF:-1 group-title="英国",第四频道 Channel 4 (720p)
 http://85.237.89.70:9590/uk-s/Channel-4/index.m3u8
-#EXTINF:-1 group-title="英国",ITV一台 ITV1 (1080p)
-http://85.237.89.70:9590/uk-s/ITV-1/index.m3u8
-#EXTINF:-1 group-title="英国",ITV二台 ITV2 (1080p)
-http://85.237.89.70:9590/uk-s/ITV-2/index.m3u8
-#EXTINF:-1 group-title="英国",ITV三台 ITV3 (1080p)
-http://85.237.89.70:9590/uk-s/ITV-3/index.m3u8
-#EXTINF:-1 group-title="英国",ITV四台 ITV4 (720p)
-http://85.237.89.70:9590/uk-s/ITV-4/index.m3u8
 #EXTINF:-1 group-title="英国",GREAT!电影台 GREAT! movies (1080p)
 https://amg01753-narrativeuk-amg01753c3-lg-gb-1833.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatmovies-lggb/playlist.m3u8
 #EXTINF:-1 group-title="英国",GREAT!浪漫电影台 GREAT! romance (720p)

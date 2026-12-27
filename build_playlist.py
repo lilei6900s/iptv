@@ -1412,15 +1412,12 @@ EXTRA_US_CHANNELS = [
     ('娱乐今夜 Entertainment Tonight (720p)', 'https://enterbcef94b.airspace-cdn.cbsivideo.com/master_6.m3u8'),
     ('CBS新闻24/7 (720p)', 'https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master_23.m3u8'),
 ]
+# 2026-12-27 用户确认删除ITV一/二/三/四台（全球无合格源、港/美出口播不了），勿重加。
 EXTRA_UK_CHANNELS = [
     ('BBC一台 BBC One (1080p)', 'http://85.237.89.70:9590/uk-s/BBC-One-HD/index.m3u8'),
     ('BBC二台 BBC Two (720p)', 'http://85.237.89.70:9590/uk-s/BBC-Two-HD/index.m3u8'),
     ('BBC四台 BBC Four (1080p)', 'http://85.237.89.70:9590/uk-s/BBC-Four-HD/index.m3u8'),
     ('第四频道 Channel 4 (720p)', 'http://85.237.89.70:9590/uk-s/Channel-4/index.m3u8'),
-    ('ITV一台 ITV1 (1080p)', 'http://85.237.89.70:9590/uk-s/ITV-1/index.m3u8'),
-    ('ITV二台 ITV2 (1080p)', 'http://85.237.89.70:9590/uk-s/ITV-2/index.m3u8'),
-    ('ITV三台 ITV3 (1080p)', 'http://85.237.89.70:9590/uk-s/ITV-3/index.m3u8'),
-    ('ITV四台 ITV4 (720p)', 'http://85.237.89.70:9590/uk-s/ITV-4/index.m3u8'),
     ('GREAT!电影台 GREAT! movies (1080p)', 'https://amg01753-narrativeuk-amg01753c3-lg-gb-1833.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatmovies-lggb/playlist.m3u8'),
     ('GREAT!浪漫电影台 GREAT! romance (720p)', 'https://amg01753-narrativeuk-amg01753c2-lg-gb-1832.playouts.now.amagi.tv/720p/index.m3u8'),
     ('BBC剧集台 BBC Drama (720p)', 'https://linear-938.frequency.stream/mt/vizio/938/hls/master/playlist_1280x720.m3u8'),
@@ -1738,10 +1735,6 @@ EPG_TVG_IDS = {
     "BBC二台BBCTwo": "BBC二台 BBC Two (720p)",
     "BBC四台BBCFour": "BBC四台 BBC Four (1080p)",
     "第四频道Channel4": "第四频道 Channel 4 (720p)",
-    "ITV一台ITV1": "ITV一台 ITV1 (1080p)",
-    "ITV二台ITV2": "ITV二台 ITV2 (1080p)",
-    "ITV三台ITV3": "ITV三台 ITV3 (1080p)",
-    "ITV四台ITV4": "ITV四台 ITV4 (720p)",
     "GREAT!电影台GREAT!movies": "GREAT!电影台 GREAT! movies (1080p)",
     "BBC新闻台BBCNews": "BBC新闻台 BBC News (720p)",
     "法国二台France2": "法国二台 France 2 (1080p)",
