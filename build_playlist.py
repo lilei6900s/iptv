@@ -927,6 +927,7 @@ LIVE_SEA_URLS = {
     'https://live.canthotv.vn/cs2/live.stream/playlist.m3u8',
     'https://live.canthotv.vn/cs3/tv/chunklist.m3u8',
     'https://live.canthotv.vn/live/tv/chunklist.m3u8',
+    'http://tldigital-vtvcab-tl4941320.duckdns.org:18080/263.m3u8?AdaptiveType=HLS',
     'https://live.cltv36.tv:5443/LiveApp/streams/cltvlive.m3u8',
     'https://live.mediatech.vn/live/2859145290d0d7947ef88b6240123b62474/chunklist.m3u8',
     'https://live.mediatech.vn/live/285b59a111d76974225a8e3004bfc31a509/chunklist.m3u8',
@@ -1306,6 +1307,7 @@ def resolve_kcm_url():
 # 以下 6 条均已抽帧验为真节目。TBS 走 mov3，需已有 Referer 插件）。
 # fastv 四台 2026-12-26 钉 720p 档 master_3（1080p 峰值 4.3-14.2Mbps 手机慢/超时，720p 平均 0.64-1.12Mbps 流畅优先；variant 相对路径无 token）。
 EXTRA_JP_CHANNELS = [
+    ('日本电视台', 'https://ntv5.mov3.co/hls/ntv.m3u8'),  # 2026-12-27 上游jp表删条目致重建掉台/断言失败；现源带Referer实测活，兜底注入防再掉
     ('日本TBS电视台', 'https://tbs5.mov3.co/hls/tbs.m3u8'),
     ('日本时代剧TV', 'https://livetv.fastv.jp/channel_assembly/696074B664B80F46A876/master_3.m3u8'),
     ('日本亚洲娱乐台', 'https://livetv.fastv.jp/channel_assembly/696078CF64B81069221E/master_3.m3u8'),
@@ -1345,6 +1347,9 @@ EXTRA_TW_CHANNELS = [
 # 分离 rendition，手机确认有声。SBS 主台唯一真直播 token 仅2小时、静态
 # 播单撑不住，未加。记录 diag-korea-drama-2026-12-20/。
 EXTRA_VN_CHANNELS = [
+    ('芹苴电视台 (1080p)', 'https://live.canthotv.vn/live/tv/chunklist.m3u8'),  # 2026-12-27 上游vn表删条目，现源实测活，兜底防掉台
+    ('芹苴电视台3台 (1080p)', 'https://live.canthotv.vn/cs3/tv/chunklist.m3u8'),
+    ('ON BiBi (1080p)', 'http://tldigital-vtvcab-tl4941320.duckdns.org:18080/263.m3u8?AdaptiveType=HLS'),
     ('HTV7 (1080p)', 'https://tv.vietanhtv.top/vieon/vieon.php?id=htv7-hd'),
     ('Nghe An TV (720p)', 'https://67tz1gnwrvxic.cmccdn.net/hls/NGHEANTV/03.m3u8'),
 ]
@@ -1358,7 +1363,7 @@ EXTRA_KR_CHANNELS = [
     ('KBS2', 'https://backup.760515.xyz/playlist/KBS2-playlist.m3u8'),
     ('MBC', 'https://5c3639aa99149.streamlock.net/live_TV/tv/playlist.m3u8'),
     ('tvN', 'https://backup.760515.xyz/playlist/tvN-playlist.m3u8'),
-    ('JTBC', 'https://backup.760515.xyz/playlist/JTBC-playlist.m3u8'),
+    ('JTBC', 'http://43.164.132.11/kakaotv/get_channel.php?channel=jtbc'),  # 2026-12-27 backup.760515 TVING token过期整组401/403未续；kakaotv解析器720p帧验JTBC台标时钟、AAC韩语、起播5/5
     ('ENA', 'http://218.98.50.141:8089/live/ENA.m3u8'),
     ('OCN', 'http://218.98.50.141:8089/live/OCN.m3u8'),
 ]

@@ -257,8 +257,8 @@ https://cdn.qd.je/163189/chu
 https://d2e1asnsl7br7b.cloudfront.net/7782e205e72f43aeb4a48ec97f66ebbe/index.m3u8
 #EXTINF:-1 tvg-id="CNA原创纪录片 (1080p)" tvg-name="CNA原创纪录片 (1080p)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/8/83/CNA_new_logo.svg/500px-CNA_new_logo.svg.png" group-title="新加坡",CNA原创纪录片 (1080p)
 https://amg01082-cna-amg01082c1-rlaxx-us-11304.playouts.now.amagi.tv/playlist.m3u8
-#EXTINF:-1 tvg-id="KCM.sg@SD" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/KCM.png" group-title="新加坡",KCM电影电视剧台
-https://amg02159-amg02159c7-samsung-in-4001.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg02159-kcglobal-kcm-samsungin/cb573e1e6570678f84cc3d78d2f54082847b3dcb0e6c886470af4a9765d97800dbe8ae84ae5b910c4c9e1fc061017d360439cd1dd56c49c1da63b820743c4b21fdcde00080dd0d0cb1df11292ca36265299a7369cc350f7bd2ec5a2f803ebe764c53cb017c593f88f258af724cc59e0a957f39e8fc8b307b24455a9c5a43e6a64cb7ade15a46df6cf3b40148952e43fa83439fd601b3818553834bd775f1119ac3f3df81438be4c159816f639f943a581facb33bfefc53bfce9f6d79af6529521b4694dbf99c601df68ac7c19a85a6916aed07c6c9048c6525b2039935e47aea39ec612f863f2368407b02c11b84bdc352a4651eb4b25b7f5c9c6bfeb0e0de7233bafe1d7b46ce62e2ef4a529fd0c40e8dcf1997f976cbe429550fc99f41948aa1c3c184cd1bcc6b9a9cb4af344c18375f429e0bf6d32dfa39cd74adf91623774450e2cf0693c88a08702a64aeb473f85f5bb5d280869f293ec96b1413a843d1490a61c97b3d2eb163a9d46c22d9663984333ce9517ad511abf67fa3d5ae8f6c0cbcd0c34de87cafe45aa0912c9d2d6d094ce3886f35236b72dfe96a084a09e04df6dcc7e4374440dbfec3facf442b455e33571f80f6e86091ef94c97cd770849f0635b464d1fb4e495b5b899a48f6bac0d0/4/1280x720_3706560/index.m3u8
+#EXTINF:-1 tvg-id="KCM.sg@SD" tvg-logo="https://jiotvimages.cdn.jio.com/dare_images/images/KCM.png" group-title="新加坡",KCM电影电视剧台 (1080p)
+https://amg02159-amg02159c7-samsung-in-4001.playouts.now.amagi.tv/ts-eu-w1-n2/playlist/amg02159-kcglobal-kcm-samsungin/cb463e4f7b766f8acfce3e6cd2f94aa4db07338b5d6282636fa0079774903d06f8e3bb9ab117be7759811fce796d340f09388c5ace0265d7df7ab6513f6c702dc49eb670c9d1140dabc87e6a6aef2f7904ac754c943a56218ea7495ec5759e51313ec4452e5a3b86b849da23019edf139b0c71c9f28034267c585b815d43e5be5eb39cb00b149a35beb41f4f8b2c43f59617ced248e98080588343877ea3099c93a689ce428086917efb51b7620a082724cad42f91fb62dca2f2e892011352242b66a4cea6f047288343036fecfedfba768d6ba4eb0ba010fa3f9dfa35e91e8579be01e7c043a5bfb2dc433b59eea409244fa494234f0091733d44dbdb71eef0b962e22cd80da64cd527393193fc84378cca1697b12cbf79087737ed9e5f9291be82a0e5c31adc6dfdcefa9c32555d232a36c60cf2d43d8069ea71a698477a1c5512f9d315e596c95235554a84ab57c05c4eea8cc5d0894e73e1482f77c42c99570c67c9744b79e626f6d37c4f813405883072aa0a61ce12b2e862a5e7e8e4003aa7d78817ac38a1e65ca08368c35a355706bce53f1f141c0fb7c0524d61298d159e90a08750060febfbc884b0703015361a574cc6a2d079958acf3e0e54a67723737f0418860eb5388a57a961891cbf6aca260108cfb133f1691ec1127d5b217ca2/157/1280x720_3706560/index.m3u8
 #EXTINF:-1 tvg-id="CGNTVJapan.jp@SD" tvg-logo="https://i.imgur.com/5LNZeVq.png" http-referrer="http://japan.cgntv.net/HD_player_jp.html" group-title="日本",CGNTV Japan (1080p)
 #EXTVLCOPT:http-referrer=http://japan.cgntv.net/HD_player_jp.html
 https://d2p4mrcwl6ly4.cloudfront.net/out/v1/8d50f69fdbbf411a8d302743e4263716/CGNWebLiveJP.m3u8
@@ -275,9 +275,6 @@ https://japaneast.av.mk.io/mediakindcdn-mediakind/ca01a143-f823-4432-b670-c22ff9
 http://103.255.250.188:5002/cs18.m3u8?channel=zhongying&gid=cs18&token=guoziyun
 #EXTINF:-1 tvg-id="NHK综合电视台 (1080i)" tvg-name="NHK综合电视台 (1080i)" tvg-logo="https://i.imgur.com/fAZ2BEZ.png" group-title="日本",NHK综合电视台 (1080i)
 https://tv-stream-test.daydreamer-json.cc/fe8bf835820fb530467f75a9cb761504/master.m3u8
-#EXTINF:-1 tvg-id="日本电视台" tvg-name="日本电视台" tvg-logo="https://i.imgur.com/IxD8V5X.png" http-referrer="https://mov3.co/" group-title="日本",日本电视台
-#EXTVLCOPT:http-referrer=https://mov3.co/
-https://ntv5.mov3.co/hls/ntv.m3u8
 #EXTINF:-1 tvg-id="SakuranboTV.jp@JOCYDTV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/a/a8/SAY_logo_1997.svg" group-title="日本",Sakuranbo TV (1080i)
 https://tv-stream-test.daydreamer-json.cc/stream/bd2dd29080c36c9b01338d329156febe/master.m3u8
 #EXTINF:-1 tvg-id="TV Asahi [Not 24/7]" tvg-name="TV Asahi [Not 24/7]" tvg-logo="https://i.imgur.com/YCqB5Kj.png" http-referrer="https://mov3.co/" group-title="日本",朝日电视台 [Not 24/7]
@@ -292,7 +289,10 @@ https://tv-stream-test.daydreamer-json.cc/stream/1668b5a43560598b385ccf33fd2d5f4
 https://rch01e-alive-hls.akamaized.net/38fb45b25cdb05a1/out/v1/4e907bfabc684a1dae10df8431a84d21/index.m3u8
 #EXTINF:-1 tvg-id="YTSYamagataTV.jp@JOYIDTV" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/e/ec/YTS2024.svg" group-title="日本",YTS Yamagata TV (1080i)
 https://tv-stream-test.daydreamer-json.cc/stream/407fd00ebd2a059c9cd1ea3fa7156097/master.m3u8
-#EXTINF:-1 http-referrer="https://mov3.co/" tvg-id="日本TBS电视台" tvg-name="日本TBS电视台" group-title="日本",日本TBS电视台
+#EXTINF:-1 tvg-id="日本电视台" tvg-name="日本电视台" http-referrer="https://mov3.co/" group-title="日本",日本电视台
+#EXTVLCOPT:http-referrer=https://mov3.co/
+https://ntv5.mov3.co/hls/ntv.m3u8
+#EXTINF:-1 tvg-id="日本TBS电视台" tvg-name="日本TBS电视台" http-referrer="https://mov3.co/" group-title="日本",日本TBS电视台
 #EXTVLCOPT:http-referrer=https://mov3.co/
 https://tbs5.mov3.co/hls/tbs.m3u8
 #EXTINF:-1 tvg-id="日本时代剧TV" tvg-name="日本时代剧TV" group-title="日本",日本时代剧TV
@@ -314,7 +314,7 @@ https://5c3639aa99149.streamlock.net/live_TV/tv/playlist.m3u8
 #EXTINF:-1 tvg-id="tvN" tvg-name="tvN" group-title="韩国",tvN
 https://backup.760515.xyz/playlist/tvN-playlist.m3u8
 #EXTINF:-1 tvg-id="JTBC" tvg-name="JTBC" group-title="韩国",JTBC
-https://backup.760515.xyz/playlist/JTBC-playlist.m3u8
+http://43.164.132.11/kakaotv/get_channel.php?channel=jtbc
 #EXTINF:-1 tvg-id="ENA" tvg-name="ENA" group-title="韩国",ENA
 http://218.98.50.141:8089/live/ENA.m3u8
 #EXTINF:-1 tvg-id="OCN" tvg-name="OCN" group-title="韩国",OCN
@@ -527,10 +527,6 @@ https://vmttv.dpdns.org/tv360?id=215
 https://tv.ctvcamau.vn/live/tv/tv.m3u8
 #EXTINF:-1 tvg-id="芹苴电视台2台 (1080p)" tvg-name="芹苴电视台2台 (1080p)" tvg-logo="https://i.ibb.co/JjVvkMsf/cantho2-2025.png" group-title="越南",芹苴电视台2台 (1080p)
 https://live.canthotv.vn/cs2/live.stream/playlist.m3u8
-#EXTINF:-1 tvg-id="芹苴电视台3台 (1080p)" tvg-name="芹苴电视台3台 (1080p)" tvg-logo="https://i.ibb.co/d4G2PD9s/cantho3-2025.png" group-title="越南",芹苴电视台3台 (1080p)
-https://live.canthotv.vn/cs3/tv/chunklist.m3u8
-#EXTINF:-1 tvg-id="芹苴电视台 (1080p)" tvg-name="芹苴电视台 (1080p)" tvg-logo="https://i.ibb.co/MDhNH26J/cantho1-2025.png" group-title="越南",芹苴电视台 (1080p)
-https://live.canthotv.vn/live/tv/chunklist.m3u8
 #EXTINF:-1 tvg-id="高平电视台 (720p)" tvg-name="高平电视台 (720p)" tvg-logo="https://i.imgur.com/dGonewm.png" group-title="越南",高平电视台 (720p)
 https://vtvgolive-ott4.vtvdigital.vn/live/caobangtv/playlist.m3u8
 #EXTINF:-1 tvg-id="岘港电视台1台 (1080p) [Not 24/7]" tvg-name="岘港电视台1台 (1080p) [Not 24/7]" tvg-logo="https://i.imgur.com/EOMuO1z.png" group-title="越南",岘港电视台1台 (1080p) [Not 24/7]
@@ -655,6 +651,10 @@ https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv8/master.m3u8
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv9/master.m3u8
 #EXTINF:-1 tvg-id="越南电视台10台 (720p)" tvg-name="越南电视台10台 (720p)" tvg-logo="https://upload.wikimedia.org/wikipedia/commons/thumb/7/70/VTV10_logo_2026.png/960px-VTV10_logo_2026.png" group-title="越南",越南电视台10台 (720p)
 https://vtvgolive-sctvdrm.vtvdigital.vn/manifest/vtv6/master.m3u8
+#EXTINF:-1 tvg-id="芹苴电视台 (1080p)" tvg-name="芹苴电视台 (1080p)" group-title="越南",芹苴电视台 (1080p)
+https://live.canthotv.vn/live/tv/chunklist.m3u8
+#EXTINF:-1 tvg-id="芹苴电视台3台 (1080p)" tvg-name="芹苴电视台3台 (1080p)" group-title="越南",芹苴电视台3台 (1080p)
+https://live.canthotv.vn/cs3/tv/chunklist.m3u8
 #EXTINF:-1 tvg-id="OhMuangLaoTV.la@SD" tvg-logo="https://i.imgur.com/SdB3Vyr.jpg" group-title="老挝",Oh Muang Lao TV (720p)
 https://livefta.malimarcdn.com/ftaedge00/ohmuanglao.stream/playlist.m3u8
 #EXTINF:-1 tvg-id="Abante News TV (1080p)" tvg-name="Abante News TV (1080p)" tvg-logo="https://i.imgur.com/1h0XQlb.png" group-title="菲律宾",Abante News TV (1080p)
