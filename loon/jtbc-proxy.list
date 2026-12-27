@@ -1,0 +1,4 @@
+# JTBC 走策略节点 (Loon 远程规则, 粘贴链接到 Loon 配置 > 远程规则, 放最上面)
+DOMAIN-SUFFIX,mujilive.com,🚀 策略选择
+DOMAIN-SUFFIX,jk-cdn.com,🚀 策略选择
+IP-CIDR,43.164.132.11/32,🚀 策略选择,no-resolve
