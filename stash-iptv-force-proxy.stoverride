@@ -6,7 +6,7 @@ desc: 'IPTV分流：77个国内CDN域名走DIRECT，179个中继/海外地址走
 author: 'Muse'
 category: '📺 IPTV'
 
-rules: #!prepend
+rules:
   - "IP-CIDR,1.94.31.214/32,漏网之鱼,no-resolve"
   - "IP-CIDR,1.222.207.80/32,漏网之鱼,no-resolve"
   - "IP-CIDR,8.138.7.223/32,漏网之鱼,no-resolve"

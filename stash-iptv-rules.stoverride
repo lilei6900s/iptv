@@ -10,7 +10,7 @@ desc: 'JTBC/美英法/抖音走策略节点 + Mov3日本台/大爱台Referer补�
 author: 'Muse'
 category: '📺 IPTV'
 
-rules: #!prepend
+rules:
   - "DOMAIN-SUFFIX,mujilive.com,漏网之鱼"
   - "DOMAIN-SUFFIX,jk-cdn.com,漏网之鱼"
   - "IP-CIDR,43.164.132.11/32,漏网之鱼,no-resolve"
@@ -48,6 +48,8 @@ rules: #!prepend
   - "DOMAIN-SUFFIX,douyinstatic.com,漏网之鱼"
   - "DOMAIN-SUFFIX,douyinvod.com,漏网之鱼"
   - "DOMAIN-SUFFIX,aweme.snssdk.com,漏网之鱼"
+  - "DOMAIN-SUFFIX,douyinpic.com,漏网之鱼"
+  - "DOMAIN-SUFFIX,amemv.com,漏网之鱼"
   - "DOMAIN-SUFFIX,mov3.co,漏网之鱼"
   - "DOMAIN-SUFFIX,wanfudaluye.com,漏网之鱼"
 
