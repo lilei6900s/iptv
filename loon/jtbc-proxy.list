@@ -28,3 +28,6 @@ DOMAIN-SUFFIX,d16zzycxcd0m0r.cloudfront.net,🚀 策略选择
 DOMAIN-SUFFIX,d1tvu4639eiqii.cloudfront.net,🚀 策略选择
 DOMAIN-SUFFIX,d3nvxupr08boay.cloudfront.net,🚀 策略选择
 DOMAIN-SUFFIX,dq37unyetkpcz.cloudfront.net,🚀 策略选择
+IP-CIDR,99.27.51.147/32,🚀 策略选择,no-resolve
+IP-CIDR,5.9.121.178/32,🚀 策略选择,no-resolve
+IP-CIDR,23.237.104.27/32,🚀 策略选择,no-resolve
