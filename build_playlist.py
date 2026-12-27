@@ -354,6 +354,8 @@ EXCLUDE_KEYS = {
     "BrianTV", "HmongStarTV", "ISTV", "LaoNetTV",
     # 2026-12-27 用户要求老挝组整组删掉（只剩 Oh Muang Lao TV 一台不要了）
     "OhMuangLaoTV",
+    # 2026-12-27 用户要求删三立戏剧（全球无合格真直播源、现源冻结循环），勿重加。
+    "三立戏剧",
     # 2026-12-18 台湾段重复条目合并（用户重开台湾台线，要求能换就换）：
     # Good/Good TV (Taiwan) 与 GOOD TV CH1 同一 URL、Good 2 与 CH2 同一 URL、
     # Dali TV 与大立电视台同一 URL、WXTV 与唯心电视同一 URL、
@@ -1483,7 +1485,6 @@ EPG_TVG_IDS = {
     "东森超视": "东森超视",
     "人间卫视": "人间卫视",
     "TVBS新闻": "TVBS新闻台",
-    "三立戏剧": "三立戏剧",
     "台视新闻": "台视新闻",
     "GOODTVCH1综合": "GOOD TV CH1",
     "NTDTVAsiaPacific": "NTD TV Asia-Pacific",
