@@ -1,14 +1,14 @@
 # IPTV 直播源（每天自动更新）
 
-一个台只留一条的去重版订阅：央视 + 卫视 + 港澳台 + 日韩，约 789 台。
+一个台只留一条的去重版订阅：央视、卫视、港澳台、新加坡、日本、韩国、泰国、越南、老挝、菲律宾、地方台、其他，共 592 台，带节目信息。
 
 ## 订阅链接（APTV 直接用这个）
 
 ```
-https://raw.githubusercontent.com/lilei6900s/iptv/main/iptv.m3u
+https://lilei6900s.github.io/iptv/iptv.m3u
 ```
 
-国内访问不顺（比如移动宽带打不开上面那个链接）可以用这个镜像，内容一样：
+备用镜像（内容一样，但缓存刷新较慢，修复后可能要等一段时间才更新）：
 
 ```
 https://cdn.jsdelivr.net/gh/lilei6900s/iptv@main/iptv.m3u
@@ -28,6 +28,6 @@ https://cdn.jsdelivr.net/gh/lilei6900s/iptv@main/iptv.m3u
 
 ## 文件
 
-- `iptv.m3u` — 订阅用这个（去重版，约 789 台）
+- `iptv.m3u` — 订阅用这个（去重版，592 台）
 - `IPTV-全频道-去重版.m3u` — 与上面内容相同
 - `IPTV-全频道-央视卫视港澳台日韩.m3u` — 未去重原版（约 1100 条，某台播不了可以从这里换源）
