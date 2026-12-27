@@ -1690,7 +1690,8 @@ def main():
     # 用 CCTVCat 的完整节目表替换；每天重建时由 patch_epg.py 重新生成）。
     # 注意：黑龙江（整周只有“暂无导播信息”占位）、重庆（每天 12:49–17:47
     # 空档）的缺失是节目单数据源本身没有这两台的数据，换源修不了，只能这样补。
-    _epg_url = "https://cdn.jsdelivr.net/gh/lilei6900s/iptv@main/epg/epg.xml"
+    # 2026-12-27：EPG 地址改 GitHub Pages，避免 jsDelivr @main 分支缓存滞后。
+    _epg_url = "https://lilei6900s.github.io/iptv/epg/epg.xml"
     header = [x for x in header if "x-tvg-url" not in x]
     if header and header[0].startswith("#EXTM3U"):
         header[0] = f'#EXTM3U x-tvg-url="{_epg_url}"'
