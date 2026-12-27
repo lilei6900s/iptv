@@ -10,6 +10,7 @@ Run daily by GitHub Actions (.github/workflows/daily-rebuild.yml).
 
 import json
 import re
+import subprocess
 import sys
 import urllib.parse
 import urllib.request
@@ -23,7 +24,6 @@ SOURCES = [
     ("tw", "https://iptv-org.github.io/iptv/countries/tw.m3u"),
     ("vn", "https://iptv-org.github.io/iptv/countries/vn.m3u"),
     ("la", "https://iptv-org.github.io/iptv/countries/la.m3u"),
-    ("ph", "https://iptv-org.github.io/iptv/countries/ph.m3u"),
     ("th", "https://iptv-org.github.io/iptv/countries/th.m3u"),
     ("sg", "https://iptv-org.github.io/iptv/countries/sg.m3u"),
 ]
@@ -1047,7 +1047,7 @@ LIVE_SG_URLS = {
     'https://cdn-apse1-prod.tsv2.amagi.tv/linear/amg02159-kcglobalmediasi-kcm-asia-hls-sooka-sooka/playlist.m3u8',
 }
 
-GROUP_ORDER = ["央视", "卫视", "港澳台", "新加坡", "日本", "韩国", "泰国", "越南", "老挝", "菲律宾", "地方台", "其他"]
+GROUP_ORDER = ["央视", "卫视", "港澳台", "新加坡", "日本", "韩国", "泰国", "越南", "老挝", "美国", "英国", "法国", "地方台", "其他"]  # 2026-12-27 删菲律宾组、新增美英法三组（老挝后地方台前）
 
 # 港澳台组内排序（2026-11-11 用户要求）：香港在上，澳门其次，台湾最后，
 # 归属不明的（CNA 等海外/综合台）排在末尾、保持原有相对顺序。
@@ -1130,8 +1130,12 @@ def classify(display, upstream_group, source):
         return "越南"
     if source == "la":
         return "老挝"
-    if source == "ph":
-        return "菲律宾"
+    if source == "us":
+        return "美国"
+    if source == "uk":
+        return "英国"
+    if source == "fr":
+        return "法国"
     if source == "sg":
         return "新加坡"
     if d.startswith("CCTV") or d.startswith("CGTN") or d.startswith("CETV"):
@@ -1174,11 +1178,28 @@ def group_of_extinf(extinf):
 
 
 def fetch(url):
-    req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0"})
-    with urllib.request.urlopen(req, timeout=30) as r:
-        if r.status != 200:
-            raise SystemExit(f"fetch failed {r.status}: {url}")
-        return r.read().decode("utf-8", errors="ignore")
+    # 2026-12-27: iptv-org 经代理偶发 IncompleteRead/断连，重试3次
+    last = None
+    for _ in range(3):
+        try:
+            req = urllib.request.Request(url, headers={"User-Agent": "Mozilla/5.0", "Accept-Encoding": "identity"})
+            with urllib.request.urlopen(req, timeout=30) as r:
+                if r.status != 200:
+                    raise SystemExit(f"fetch failed {r.status}: {url}")
+                return r.read().decode("utf-8", errors="ignore")
+        except SystemExit:
+            raise
+        except Exception as e:
+            last = e
+    # urllib 经代理截断时 curl 可完整拉取，作兜底
+    try:
+        r = subprocess.run(["curl", "-sL", "--max-time", "30", url],
+                           capture_output=True, timeout=40)
+        if r.returncode == 0 and r.stdout:
+            return r.stdout.decode("utf-8", errors="ignore")
+    except Exception as e:
+        last = e
+    raise SystemExit(f"fetch failed after retries: {url}: {last}")
 
 
 def parse(text):
@@ -1366,6 +1387,64 @@ EXTRA_KR_CHANNELS = [
     ('JTBC', 'http://43.164.132.11/kakaotv/get_channel.php?channel=jtbc'),  # 2026-12-27 backup.760515 TVING token过期整组401/403未续；kakaotv解析器720p帧验JTBC台标时钟、AAC韩语、起播5/5
     ('ENA', 'http://218.98.50.141:8089/live/ENA.m3u8'),
     ('OCN', 'http://218.98.50.141:8089/live/OCN.m3u8'),
+]
+
+
+# 美国/英国/法国组（2026-12-27 用户要求新增三组电视/电影/综艺高清台，
+# 显示名中文+英文原名；同日删菲律宾组）。全部帧验真节目带台标、序列
+# 推进、无ENDLIST、起播3/3；记录 diag-us-uk-fr-2026-12-27/。
+# 美12台：CBS amagi源实为Scripps News错台已拒，MeTV低清/CW/NBC帧验
+# 失败不收，Pluto系沙箱超时不收。英15台：BBC/C4为redge中继720/1080p
+# 分片贴近实时余量小，ITV/Comedy Central为http裸IP中继，BBC News为
+# 国际版信号。法15台：France2/TF1/Arte为redge中继1080p分片贴近实时，
+# 其余omxx/cloudfront/官方海外流。
+EXTRA_US_CHANNELS = [
+    ('美国公共电视台 PBS (1080p)', 'https://pbs.lls.cdn.pbs.org/est/index.m3u8'),
+    ('ION综合台 ION Plus (1080p)', 'https://pb-tcsruiaw9dc0i.akamaized.net/Ion_Plus_US.m3u8'),
+    ('Bounce XL娱乐台 (1080p)', 'https://pb-xp0ozx9lyqeiv.akamaized.net/BounceXL_US.m3u8'),
+    ('Grit Xtra西部台 (1080p)', 'https://pb-7k9tqpp5wqdnj.akamaized.net/Grit_Xtra_US.m3u8'),
+    ('贺曼电影台 Hallmark Movies & More (1080p)', 'https://pb-clwlfvkqpn19r.akamaized.net/Hallmark_Movies_&_More.m3u8'),
+    ('彗星电影台 Comet (1080p)', 'https://fast-channels.sinclairstoryline.com/COMET/index.m3u8'),
+    ('MovieSphere电影台 (1080p)', 'https://amg00353-amg00353c32-samsung-nz-3588.playouts.now.amagi.tv/playlist.m3u8'),
+    ('Buzzr游戏综艺台 (1080p)', 'https://buzzr-vizio.amagi.tv/playlist.m3u8'),
+    ('Laff More喜剧台 (1080p)', 'https://amg01438-amg01438c45-vizio-us-9921.playouts.now.amagi.tv/playlist.m3u8'),
+    ('游戏秀频道 Game Show Network (720p)', 'https://a-cdn.klowdtv.com/live2/gsn_720p/playlist.m3u8'),
+    ('娱乐今夜 Entertainment Tonight (1080p)', 'https://enterbcef94b.airspace-cdn.cbsivideo.com/master.m3u8'),
+    ('CBS新闻24/7 (720p)', 'https://cbsn-us.cbsnstream.cbsnews.com/out/v1/55a8648e8f134e82a470f83d562deeca/master.m3u8'),
+]
+EXTRA_UK_CHANNELS = [
+    ('BBC一台 BBC One (720p)', 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_one/live.livx/playlist.m3u8'),
+    ('BBC二台 BBC Two (720p)', 'https://n-5-1.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_two/live.livx/playlist.m3u8'),
+    ('BBC四台 BBC Four (720p)', 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/bbc_four/live.livx/playlist.m3u8'),
+    ('第四频道 Channel 4 (1080p)', 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/channel_4/live.livx/playlist.m3u8'),
+    ('ITV一台 ITV1 (1080p)', 'http://85.237.89.70:9590/uk-s/ITV-1/index.m3u8'),
+    ('ITV二台 ITV2 (1080p)', 'http://85.237.89.70:9590/uk-s/ITV-2/index.m3u8'),
+    ('ITV三台 ITV3 (1080p)', 'http://85.237.89.70:9590/uk-s/ITV-3/index.m3u8'),
+    ('ITV四台 ITV4 (720p)', 'http://85.237.89.70:9590/uk-s/ITV-4/index.m3u8'),
+    ('GREAT!电影台 GREAT! movies (1080p)', 'https://amg01753-narrativeuk-amg01753c3-lg-gb-1833.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatmovies-lggb/playlist.m3u8'),
+    ('GREAT!浪漫电影台 GREAT! romance (1080p)', 'https://amg01753-narrativeuk-amg01753c2-lg-gb-1832.playouts.now.amagi.tv/playlist/amg01753-narrativeuk-greatchristmas-lggb/playlist.m3u8'),
+    ('BBC剧集台 BBC Drama (1080p)', 'https://linear-938.frequency.stream/mt/vizio/938/hls/master/playlist.m3u8'),
+    ('MovieSphere英国电影台 (1080p)', 'https://moviesphereuk-samsunguk.amagi.tv/playlist.m3u8'),
+    ('True Crime犯罪纪实台 (1080p)', 'https://b6cca454.wurl.com/master/f36d25e7e52f1ba8d7e56eb859c636563214f541/U2Ftc3VuZy1nYl9UcnVlQ3JpbWVVS2Zyb21DQlNSZWFsaXR5X0hMUw/playlist.m3u8'),
+    ('喜剧中心 Comedy Central (720p)', 'http://85.237.89.70:9590/uk-s/Comedy-Central-HD/index.m3u8'),
+    ('BBC新闻台 BBC News (1080p)', 'https://pb-iiczlgfysam0q.akamaized.net/v1/amcnetworks_bbcnews_1/samsungheadend_us/latest/main/hls/playlist.m3u8'),
+]
+EXTRA_FR_CHANNELS = [
+    ('法国二台 France 2 (1080p)', 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/france_2/live.livx/playlist.m3u8'),
+    ('法国一台 TF1 (1080p)', 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tf1/live.livx/playlist.m3u8'),
+    ('法德文化台 Arte (1080p)', 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/arte_fr/live.livx/playlist.m3u8'),
+    ('M6综合台 M6 (1080p)', 'http://edge02.cdn.omxx.net/live/fr/fr/unit/m6_international/index.m3u8'),
+    ('TV5Monde法语台 (720p)', 'http://edge02.cdn.omxx.net/live/fr/fr/unit/tv5_monde/index.m3u8'),
+    ('W9娱乐台 (1080p)', 'http://edge02.cdn.omxx.net/live/fr/fr/unit/w9/index.m3u8'),
+    ('TMC娱乐台 (1080p)', 'http://edge02.cdn.omxx.net/live/fr/fr/unit/tmc/index.m3u8'),
+    ('CStar娱乐台 (720p)', 'http://edge02.cdn.omxx.net/live/fr/fr/unit/c_star/index.m3u8'),
+    ('RMC故事台 RMC Story (1080p)', 'https://d15aro46bnpfm8.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-fqkqiax1078up/RMC_Story_FR.m3u8'),
+    ('RMC探索台 RMC Découverte (1080p)', 'https://d16zzycxcd0m0r.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-hixvx5kymecr9/RMC_Decouverte_FR.m3u8'),
+    ('Sony One动作电影台 (1080p)', 'https://d1tvu4639eiqii.cloudfront.net/playlist.m3u8'),
+    ('Sony One喜剧电影台 (1080p)', 'https://d3nvxupr08boay.cloudfront.net/playlist.m3u8'),
+    ("队报体育台 L'Équipe (1080p)", 'https://dq37unyetkpcz.cloudfront.net/v1/master/3722c60a815c199d9c0ef36c5b73da68a62b09d1/cc-m04j89j7k5gtp/LEquipe_FR.m3u8'),
+    ('欧洲新闻法语台 Euronews (720p)', 'https://cdn-euronews.akamaized.net/live/eds/euronews-fr/25026/index.m3u8'),
+    ('法国24英语台 France 24 (1080p)', 'https://france24.lls.pbs.org/index.m3u8'),
 ]
 
 
@@ -1646,6 +1725,37 @@ EPG_TVG_IDS = {
     "TAP体育": "TAP体育台 (1080p) [Geo-blocked]",
     "天元围棋": "天元围棋",
     "纪实科教": "纪实科教",
+    # 2026-12-27 美英法组 EPG（值=显示名，与patch_epg映射键一致）
+    "美国公共电视台PBS": "美国公共电视台 PBS (1080p)",
+    "BounceXL娱乐": "Bounce XL娱乐台 (1080p)",
+    "GritXtra西部": "Grit Xtra西部台 (1080p)",
+    "彗星电影台Comet": "彗星电影台 Comet (1080p)",
+    "Buzzr游戏综艺": "Buzzr游戏综艺台 (1080p)",
+    "LaffMore喜剧": "Laff More喜剧台 (1080p)",
+    "游戏秀频道GameShowNetwork": "游戏秀频道 Game Show Network (720p)",
+    "CBS新闻24/7": "CBS新闻24/7 (720p)",
+    "BBC一台BBCOne": "BBC一台 BBC One (720p)",
+    "BBC二台BBCTwo": "BBC二台 BBC Two (720p)",
+    "BBC四台BBCFour": "BBC四台 BBC Four (720p)",
+    "第四频道Channel4": "第四频道 Channel 4 (1080p)",
+    "ITV一台ITV1": "ITV一台 ITV1 (1080p)",
+    "ITV二台ITV2": "ITV二台 ITV2 (1080p)",
+    "ITV三台ITV3": "ITV三台 ITV3 (1080p)",
+    "ITV四台ITV4": "ITV四台 ITV4 (720p)",
+    "GREAT!电影台GREAT!movies": "GREAT!电影台 GREAT! movies (1080p)",
+    "BBC新闻台BBCNews": "BBC新闻台 BBC News (1080p)",
+    "法国二台France2": "法国二台 France 2 (1080p)",
+    "法国一台TF1": "法国一台 TF1 (1080p)",
+    "法德文化台Arte": "法德文化台 Arte (1080p)",
+    "M6综合台M6": "M6综合台 M6 (1080p)",
+    "TV5Monde法语": "TV5Monde法语台 (720p)",
+    "W9娱乐": "W9娱乐台 (1080p)",
+    "TMC娱乐": "TMC娱乐台 (1080p)",
+    "CStar娱乐": "CStar娱乐台 (720p)",
+    "RMC故事台RMCStory": "RMC故事台 RMC Story (1080p)",
+    "RMC探索台RMCDécouverte": "RMC探索台 RMC Découverte (1080p)",
+    "欧洲新闻法语台Euronews": "欧洲新闻法语台 Euronews (720p)",
+    "法国24英语台France24": "法国24英语台 France 24 (1080p)",
     "ABCNewsLive": "ABC News Live",
     "BloombergAsia": "Bloomberg Asia",
     "CBCNews": "CBC News",
@@ -1729,6 +1839,16 @@ def main():
     for _kr_name, _kr_url in EXTRA_KR_CHANNELS:
         _kr_extinf = f'#EXTINF:-1 group-title="韩国",{_kr_name}'
         all_entries.append(("kr", _kr_extinf, _kr_name, _kr_url, []))
+
+    for _us_name, _us_url in EXTRA_US_CHANNELS:
+        _us_extinf = f'#EXTINF:-1 group-title="美国",{_us_name}'
+        all_entries.append(("us", _us_extinf, _us_name, _us_url, []))
+    for _uk_name, _uk_url in EXTRA_UK_CHANNELS:
+        _uk_extinf = f'#EXTINF:-1 group-title="英国",{_uk_name}'
+        all_entries.append(("uk", _uk_extinf, _uk_name, _uk_url, []))
+    for _fr_name, _fr_url in EXTRA_FR_CHANNELS:
+        _fr_extinf = f'#EXTINF:-1 group-title="法国",{_fr_name}'
+        all_entries.append(("fr", _fr_extinf, _fr_name, _fr_url, []))
 
     # merged: drop exact (display, url) duplicates, drop junk entries
     merged = []
@@ -1895,9 +2015,9 @@ def main():
                  "东方卫视", "北京卫视", "江苏卫视", "凤凰卫视", "TVBS新闻台",
                  "东森财经新闻", "NHK综合电视台", "日本电视台", "东京电视台", "阿里郎", "阿里郎电视台",
                  "翡翠", "中天新闻", "RTHK31", "VTV1", "HTV7", "LS TV",
-                 "Abante TV", "Thai PBS", "MCOT HD", "NBT 2 HD",
+                 "Thai PBS", "MCOT HD", "NBT 2 HD",
                  "Amarin TV", "泰国公共电视台", "越南电视台1台",
-                 "胡志明电视台7台", "希望频道"]:
+                 "胡志明电视台7台"]:
         hit = [d for d in disps if norm_key(d) == norm_key(want)]
         print(f"  check {want}: {'OK ' + str(hit) if hit else 'MISSING'}")
 
