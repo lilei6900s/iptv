@@ -720,6 +720,7 @@ SOURCE_OVERRIDES = {
     # 2026-11-19 福建海峡卫视：原 Guovin 源 38.64.72.148 modn 404 已死（2026-11-14 审计即死，用户 2026-11-19 04:00 报不能看）。换官方源：r.jdshipin 短链跳转到 live1-fuyun.fjtv.net/haixiapd/hd/live.m3u8（海博TV 官方流，640x360/25fps，分片实测 200）。注意：2026-11-19 04:0x 帧验为“因版权问题暂时无法观看”slate——官方流在部分节目时段黑屏，待用户白天实测内容；短链每次跳转带 _upt 参数，勿写死最终 URL。备选未验：pi.0472.org/hls/hxws.m3u8（沙箱无法直连）。
     # 2026-12-15 体检新坏：r.jdshipin 短链 302 跳 127.0.0.1 死，官方 fjtv 直链同样跳 127（沙箱出口拦截）；Guovin modn 4009 仍 404、italkbbtv 是网页、pi.0472 空回應。换 iptv-org streams 的 ip1.xiaomidadi.cn:8004 源，两次帧验海峡卫视台标真节目《本色华年》1920x1080 HEVC、序列推进（7149→7164）、分片 2.1s。
     "福建海峡卫视": "http://ip1.xiaomidadi.cn:8004/pull/Jz1noGIw0vdIts18/hls.m3u8",
+    "福建综合": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=fjzh",  # 2026-12-28 原8.138源官方360p版权垫片；63.141 720p帧验f综合台标《公诉》国语约0.8Mbps流畅；F05 slot18有1080p但8.57Mbps太重备选http://120.40.39.246:352/newlive/live/hls/18/live.m3u8；后端107.150中继池体检盯并台
     # 2026-11-19 澳门体育/澳门综艺：原 cdn6.163189.xyz 中继已死（200 但无 #EXTM3U，2026-11-14 审计即死，用户 2026-11-19 12:04 报不能看）。先换 TDM 官方流（live3.tdm.com.mo）run #28 上线，但用户刷新后仍超时——TDM 直连疑似限澳门 IP。改换同中继的另一入口 cdn.qd.je/163189/{amty,amzy}（与在播的澳视卫星/澳视澳门同族：jdshipin 短链解析后就是 cdn.qd.je/163189/as、asam），2026-11-19 12:25 沙箱实测：主播单→cdn6.cc.cd 变体→分片 200（~3.5MB/10s），1080p25 h264，帧验真内容（体育=澳门大赛车直播，综艺=电视剧+澳门综艺角标）。
     # 2026-12-06 还原：TDM 官方 720p 四路用户手机全超时（与 11-19 相同，疑限澳门 IP），换回 163189 中继（录播循环，至少能放；待中继恢复直播再复查）。
     # 2026-12-17 全球深查：163189 四台仍录播（ENDLIST 6分片）。发现澳广视官方海外CDN
@@ -1386,7 +1387,7 @@ EXTRA_KR_CHANNELS = [
     ('KBS1', 'http://43.164.132.11/kakaotv/get_channel.php?channel=kbs1'),
     ('KBS2', 'https://backup.760515.xyz/playlist/KBS2-playlist.m3u8'),
     ('MBC', 'http://koreatv.dothome.co.kr/mbc.php'),  # 2026-12-27 streamlock实为丽水MBC加盟台1080p手机慢起播、分片6.1-6.6s/10s；换dothome解析器跳imbc主台720p、帧验MBC UHD台标同节目、分片2.7-4.0s/10s、AAC韩语
-    ('tvN', 'https://backup.760515.xyz/playlist/tvN-playlist.m3u8'),
+    ('tvN', 'http://43.164.132.11/kakaotv/get_channel.php?channel=tvn'),  # 2026-12-28 760515 variant403未续期；kakaotv真主台720p帧验tvN台标韩语，起播间歇约4/15需重试，mujilive规则已覆盖
     ('JTBC', 'http://43.164.132.11/kakaotv/get_channel.php?channel=jtbc'),  # 2026-12-27 backup.760515 TVING token过期整组401/403未续；kakaotv解析器720p帧验JTBC台标时钟、AAC韩语、起播5/5
     ('ENA', 'http://218.98.50.141:8089/live/ENA.m3u8'),
     ('OCN', 'http://218.98.50.141:8089/live/OCN.m3u8'),
@@ -1430,9 +1431,9 @@ EXTRA_UK_CHANNELS = [
     ('BBC新闻台 BBC News (720p)', 'https://pb-iiczlgfysam0q.akamaized.net/v1/amcnetworks_bbcnews_1/samsungheadend_us/V00000002/0/HLS/playlist_3000k.m3u8'),
 ]
 EXTRA_FR_CHANNELS = [
-    ('法国二台 France 2 (1080p)', 'http://edge02.cdn.omxx.net/live/fr/fr/unit/france_2_hd/index.m3u8'),
-    ('法国一台 TF1 (1080p)', 'http://edge02.cdn.omxx.net/live/fr/fr/unit/tf_1/index.m3u8'),
-    ('法德文化台 Arte (1080p)', 'http://edge02.cdn.omxx.net/live/fr/fr/unit/arte/index.m3u8'),
+    ('法国二台 France 2 (1080p)', 'http://99.27.51.147:8080/France2/index.m3u8'),  # 2026-12-28 omxx整组401死；换迈阿密池1080p法语音轨帧验france.tv台标，美国节点播，码率约5.7-6.7Mbps偏重无低档
+    ('法国一台 TF1 (720p)', 'https://r.eu.cdn-redge.media/livehls/oeu/mt/live/tf1/live.livx/playlist.m3u8?bitrate=5192000&audioId=1&videoId=4'),  # 2026-12-28 omxx401死、迈阿密池TF1后端挂死；redge钉720p法语，分片贴实时，节点host轮换靠cdn-redge.media后缀规则
+    ('法德文化台 Arte (1080p)', 'http://99.27.51.147:8080/Arte/index.m3u8'),  # 2026-12-28 omxx401死；换迈阿密池1080p，音轨fra确认法语版，帧验arte台标未串台，美国节点播
     ('M6综合台 M6 (1080p)', 'http://99.27.51.147:8080/M6/index.m3u8'),
     ('TV5Monde法语台 (720p)', 'http://5.9.121.178/tv5monde/index.m3u8'),
     ('W9娱乐台 (1080p)', 'http://99.27.51.147:8080/W9/index.m3u8'),
@@ -1739,7 +1740,7 @@ EPG_TVG_IDS = {
     "GREAT!电影台GREAT!movies": "GREAT!电影台 GREAT! movies (1080p)",
     "BBC新闻台BBCNews": "BBC新闻台 BBC News (720p)",
     "法国二台France2": "法国二台 France 2 (1080p)",
-    "法国一台TF1": "法国一台 TF1 (1080p)",
+    "法国一台TF1": "法国一台 TF1 (720p)",
     "法德文化台Arte": "法德文化台 Arte (1080p)",
     "M6综合台M6": "M6综合台 M6 (1080p)",
     "TV5Monde法语": "TV5Monde法语台 (720p)",

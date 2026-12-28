@@ -342,7 +342,7 @@ REST_EPG_MAP = {
     "GREAT!电影台 GREAT! movies (1080p)": ("epgpw_gb", "12143"),
     "BBC新闻台 BBC News (720p)": ("epgpw_gb", "12162"),
     "法国二台 France 2 (1080p)": ("epgpw_fr", "55812"),
-    "法国一台 TF1 (1080p)": ("epgpw_fr", "443174"),
+    "法国一台 TF1 (720p)": ("epgpw_fr", "443174"),
     "法德文化台 Arte (1080p)": ("epgpw_fr", "55730"),
     "M6综合台 M6 (1080p)": ("epgpw_fr", "485681"),
     "TV5Monde法语台 (720p)": ("epgpw_fr", "54020"),
