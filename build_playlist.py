@@ -604,6 +604,8 @@ def excluded(display):
 # URLs (gslb redirectors). Applied in the dedup step, so every daily rebuild
 # keeps the live source and the merged file still holds all backups.
 SOURCE_OVERRIDES = {
+    "HTVCMovies": "https://tv.vietanhtv.top/vieon/vieon.php?id=htvc-phim",  # 2026-12-29 dethich整簇间歇404；换vietanhtv同VieON后端入口8/8起播，帧验HTVC台标真节目1080p档，序列推进无ENDLIST
+    "HTVCWomen": "https://tv.vietanhtv.top/vieon/vieon.php?id=htvc-phu-nu",  # 2026-12-29 同上，720p帧验PHU NU台标
     "湖南卫视": "http://hlsal-ldvt.qing.mgtv.com/nn_live/nn_x64/dWlwPTEyNy4wLjAuMSZ1aWQ9cWluZy1jbXMmbm5fdGltZXpvbmU9OCZjZG5leF9pZD1hbF9obHNfbGR2dCZ1dWlkPTliODY4NmU5ZTM2YzYwMmMmZT02OTE0NjA0JnY9MSZpZD1ITldTWkdTVCZzPTcwN2RiYTc2YzJjNmJmMTQ4MmUyZGYzOWU2NWM3YWFi/HNWSZGST.m3u8",  # 芒果 4K HEVC 源（3840x2160，沙箱验过是活的）；2026-11-27 用户要 4K 换上后手机超时，加 DIRECT 规则仍超时，重找无其他 4K 源，同日换回 63.141 1080p。勿无证据再换回。
     "广东卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=gdwshd",  # 2026-12-14 体检新坏：WCETV gdsatellite 播单 404（同 host CCTV-4 仍活，复测仍 404）；换 Guovin 63.141 gdwshd，两次帧验广东卫视台标真节目/自家广告时段 1920x1080，序列推进，分片 1.6-2.3s。备选 38.75 dsdqpub 同 feed 亦干净；107.150 播无台标卖药已拒，bfgd 分片空回应。63.141 中继池会轮换，每日体检盯并台，待手机确认。
     "四川卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=scwshd",  # 2026-11-22 run #48：107.150 中继并台播同一广告，换回 63.141（播单已验各台独立）
@@ -898,6 +900,8 @@ LIVE_SEA_URLS = {
     'https://live.mediatech.vn/live/2859591eef2e92249b682db021f4247c364/chunklist.m3u8',  # 义安1080p新源
     'https://dethich.pw/htv9/index.m3u8',
     'https://dethich.pw/htvcphim/index.m3u8',
+    'https://tv.vietanhtv.top/vieon/vieon.php?id=htvc-phim',
+    'https://tv.vietanhtv.top/vieon/vieon.php?id=htvc-phu-nu',
     'https://dethich.pw/htvcphunu/index.m3u8',
     'https://dethich.pw/thvl1/index.m3u8',
     'https://dethich.pw/thvl4/index.m3u8',
@@ -1372,6 +1376,7 @@ EXTRA_TW_CHANNELS = [
 # 分离 rendition，手机确认有声。SBS 主台唯一真直播 token 仅2小时、静态
 # 播单撑不住，未加。记录 diag-korea-drama-2026-12-20/。
 EXTRA_VN_CHANNELS = [
+    ('Vietnam Today (1080p)', 'https://amagi-live.ondemandkorea.com/amgplt0456.m3u8'),  # 2026-12-29 上游vn表删条目致Pages614台，现源LIVE，兜底防掉台(URL已在LIVE_SEA_URLS)
     ('芹苴电视台 (1080p)', 'https://live.canthotv.vn/live/tv/chunklist.m3u8'),  # 2026-12-27 上游vn表删条目，现源实测活，兜底防掉台
     ('芹苴电视台3台 (1080p)', 'https://live.canthotv.vn/cs3/tv/chunklist.m3u8'),
     ('ON BiBi (1080p)', 'http://tldigital-vtvcab-tl4941320.duckdns.org:18080/263.m3u8?AdaptiveType=HLS'),
