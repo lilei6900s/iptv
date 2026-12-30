@@ -37,3 +37,5 @@ DOMAIN-SUFFIX,cc.cd,🚀 策略选择
 # 韩国760515续期源 (2026-12-30 JTBC/KBS1/KBS2/tvN)
 DOMAIN-SUFFIX,760515.xyz,🚀 策略选择
 DOMAIN-SUFFIX,tving.com,🚀 策略选择
+# GitHub raw脚本走代理, 防微软规则直连拉不到 (2026-12-30)
+DOMAIN-SUFFIX,githubusercontent.com,🚀 策略选择
