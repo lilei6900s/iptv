@@ -1460,7 +1460,7 @@ EXTRA_FR_CHANNELS = [
 # 2026-12-24：港澳台组 EPG 对应关系。键为 norm_key(display)，值为写入
 # EXTINF 的 tvg-id（须与 patch_epg.py 合并出的 EPG channel id 一致；
 # 凤凰资讯/凤凰中文走 fanmingming 底表）。无节目源的台不写：
-# 亚洲武侠、美亚C+、耀才财经、GOOD TV CH2、Supreme Master TV、
+# 美亚C+、耀才财经、GOOD TV CH2、Supreme Master TV、
 # Angel TV Chinese、Bread TV、新纪实。
 EPG_TVG_IDS = {
     "凤凰资讯": "凤凰资讯",
@@ -1481,6 +1481,7 @@ EPG_TVG_IDS = {
     "翡翠台北美版": "翡翠台北美版",
     "HOYTV": "HOY TV",
     "千禧经典": "千禧经典台",
+    "亚洲武侠": "亚洲武侠",  # EPG 源 twepg TVB功夫台（Asian Action）
     "天映频道": "天映频道",
     "HOY资讯": "HOY资讯台",
     "ViuTV": "ViuTV",

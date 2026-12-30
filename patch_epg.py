@@ -54,7 +54,7 @@ def parse_cctvcat(page):
 # epg.pw HK/TW 为辅（RTHK 31-35、东森超视；其 XMLTV 时间数字是当地时间
 # 但 offset 错写 +0000，合并时改回 +0800）。键为我方 tvg-id（与
 # build_playlist.py 的 EPG_TVG_IDS 值一致），值为 (来源, 来源 channel id)。
-# 无节目源未映射：亚洲武侠（FAST 轮播）、美亚C+、耀才财经、GOOD TV CH2、
+# 无节目源未映射：美亚C+、耀才财经、GOOD TV CH2、
 # Supreme Master TV、Angel TV Chinese、Bread TV、新纪实；澳门莲花卫视
 # 来源节目表停在 2026-12-20，映射保留、源恢复即自动有节目。
 # 值: (URL, offset_fix)。offset_fix 非 None 时把 programme 时间尾部
@@ -105,6 +105,7 @@ HKMO_TW_EPG_MAP = {
     "翡翠台北美版": ("twepg", "翡翠一台(TVB1)"),  # 北美版（含美加新闻）
     "HOY TV": ("twepg", "HOY 77"),
     "千禧经典台": ("twepg", "千禧經典台"),
+    "亚洲武侠": ("twepg", "TVB功夫台"),  # Asian Action=TVB功夫台，2026-12-30 帧验节目名与排期一致
     "天映频道": ("twepg", "CELESTIAL"),  # 21:00 临场决斗与官网排期一致
     "HOY资讯台": ("twepg", "HOY 78"),
     "ViuTV": ("twepg", "ViuTV"),
