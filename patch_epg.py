@@ -140,7 +140,7 @@ HKMO_TW_EPG_MAP = {
     # 节目，错台不用）；海峡卫视用 epg.pw CN 590911（twepg 同 id 重复
     # 条目致节目翻倍）；农林卫视即陕西农林卫视；CETV-3 只有 epg.pw CN。
     "大湾区卫视": ("twepg", "廣東大灣區衛視"),
-    "海峡卫视": ("epgpw_cn", "590911"),
+    "海峡卫视": ("pp112114", "海峡卫视"),  # 2026-12-30 epgpw 590911滞后一天只有12-29；pp112114有当天全天
     "农林卫视": ("twepg", "陝西農林"),
     "CETV3": ("epgpw_cn", "545955"),
 }
@@ -296,7 +296,7 @@ REST_EPG_MAP = {
     "ON时尚台 (1080p)": ("openepg_vn", "ONStyleTV.vn"),
     "ON潮流台 (1080p)": ("epgshare_vn1", "ON.Trending.HD.vn"),
     "ON Vie电视剧台 (1080i)": ("iptvepg_vn", "VTVCab19-VIEDRAMAS.vn"),
-    "ON Vie娱乐台 (1080p)": ("openepg_vn", "ONVieGiITri.vn"),
+    "ON Vie娱乐台 (1080p)": ("epgshare_vn1", "ON.Vie.Giải.trí.vn"),  # 2026-12-30 openepg停12-29；epgshare有12-30
     "户外频道 (1080p)": ("openepg_vn", "Outdoor.vn"),
     "SCTV2台 (720p)": ("openepg_vn", "SCTV2.vn"),
     "SCTV3台 (720p)": ("openepg_vn", "SCTV3.vn"),

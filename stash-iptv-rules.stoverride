@@ -54,6 +54,8 @@ rules:
   - "DOMAIN-SUFFIX,wanfudaluye.com,漏网之鱼"
   - "DOMAIN-SUFFIX,hidns.vip,漏网之鱼"
   - "DOMAIN-SUFFIX,cc.cd,漏网之鱼"
+  - "DOMAIN-SUFFIX,760515.xyz,漏网之鱼"
+  - "DOMAIN-SUFFIX,tving.com,漏网之鱼"
 
 http:
   mitm:

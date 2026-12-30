@@ -34,3 +34,6 @@ IP-CIDR,23.237.104.27/32,🚀 策略选择,no-resolve
 # TVB明珠/翡翠台后端直达 (2026-12-27)
 DOMAIN-SUFFIX,hidns.vip,🚀 策略选择
 DOMAIN-SUFFIX,cc.cd,🚀 策略选择
+# 韩国760515续期源 (2026-12-30 JTBC/KBS1/KBS2/tvN)
+DOMAIN-SUFFIX,760515.xyz,🚀 策略选择
+DOMAIN-SUFFIX,tving.com,🚀 策略选择
