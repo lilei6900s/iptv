@@ -238,6 +238,7 @@ SEA_DISPLAY_NAMES = {
     "ONMusic": "ON音乐台",
     "ONStyleTV": "ON时尚台",
     "ONTrendingTV": "ON潮流台",
+    "VinhLongTV1": "https://tv.vietanhtv.top/vieon/vieon.php?id=thvl1-hd",  # 2027-01-01 dethich404；vietanhtv10/10 1080p帧验THVL1越南语
     "ONVieDramas": "ON Vie电视剧台",
     "ONVieGiaiTri": "ON Vie娱乐台",
     "OutdoorChannelVietnam": "户外频道",
@@ -672,6 +673,7 @@ SOURCE_OVERRIDES = {
     "湖州新闻综合": "https://ali-xwl.cztv.com/live/huzhouds.m3u8",  # 2026-12-08 体检新坏：hugd.com http://80 端口超时（curl 28），同一源改 https:// 即 200；帧验 公益广告剧带新闻综合台标 1280x720，分片 2s 约 1.7s 拉完；仅改 scheme，同一源同一 auth_key。
     "湖州文化娱乐": "https://hzcm-live.media.hugd.com/613c47f0ab0d4eaa98b21378d0db6ded/0051d31c9dd543a7825eea4e49675b2a.m3u8?auth_key=2277598059-0a5ebfa1c0dc4671b42a60810fc37039-0-fa625b7d1feab612062453c12e3c8887",  # 2026-12-08 体检新坏：同上 http 超时改 https；帧验《开心大赢家》棋牌节目带文化娱乐台标 1280x720，分片约 1.9s。
     "湖州公共民生": "https://hzcm-live.media.hugd.com/1e6b554b9ab74513958c0e1ffe664d22/9acaa7634309494cb29a85eb12136607.m3u8?auth_key=2272900830-9a2389b8bf4e49d580d4ad807423d326-0-ea78a5c7a678c436263582d368f5009e",  # 2026-12-08 体检新坏：同上 http 超时改 https；帧验电视购物带公共频道台标 1280x720，分片约 1.8s。
+    "金川乡村": "http://139.203.180.9:90/live/jcxc.m3u8",  # 2027-01-01 域名版死；同池IP版10/10 576p唯一档帧验真节目非并台
     "黑龙江卫视": "http://112.123.243.37:50085/tsfile/live/0142_1.m3u8?key=txiptv&playlive=0&authid=0",  # 2026-12-17 体检：bfgd 连续第二天 PLAYLIST_ONLY（分片空回），换 63.141 hljwshd 备选，二次帧验龙江台标电视剧《雪狼谷》1920x1080 无卖药
     "湖南卫视": "http://63.141.230.178:82/gslb/zbdq5.m3u8?id=hnwshd",  # 2026-11-27 换回 1080p：4K 芒果源手机超时（代理和直连都超时），重找无其他 4K 源；63.141 1080p（run #61 已验）
     # 2026-11-20 run #38: 63.141 中继同一共享广告+全超时，25 台换源（8 台帧验替源 + 17 台换同家中继 107.150.60.122，用户手机上东方/河南走它 133/261ms；海南无替源不动）
@@ -861,8 +863,8 @@ SOURCE_OVERRIDES = {
     "ONStyleTV": "https://vmttv.dpdns.org/tv360?id=184",
     "ONTrendingTV": "https://vmttv.dpdns.org/tv360?id=186",
     "CaoBangTV": "https://vtvgolive-ott4.vtvdigital.vn/live/caobangtv/playlist.m3u8",  # 2026-12-24 thingnet后端404；VTV ott4帧验CRTV台标720最高档起播5/5
-    "ONVieDramas": "https://dethich.pw/vtvcab19/index.m3u8",
-    "ONVieGiaiTri": "https://dethich.pw/vtvcab1/index.m3u8",
+    "ONVieDramas": "https://tv.vietanhtv.top/vieon/vieon.php?id=vie-dramas-hd",  # 2027-01-01 dethich404；vietanhtv10/10 1080p帧验ON Vie DRAMAS越南语,
+    "ONVieGiaiTri": "https://tv.vietanhtv.top/vieon/vieon.php?id=vie-giai-tri-hd",  # 2027-01-01 dethich404；vietanhtv10/10 1080p帧验ON Vie GIAI TRI越南语,
     "OutdoorChannelVietnam": "https://vmttv.dpdns.org/tv360?id=216",
     "VinhLongTV5": "https://vmttv.dpdns.org/tv360?id=91",
     "ABCNewsLive": "https://pb-0n3n2ej0w8pl9.akamaized.net/ABCNewsLive_Disney.m3u8",  # 2026-12-23 Xumo 504，换ABC/Disney官方Akamai 1080p HEVC帧验真节目

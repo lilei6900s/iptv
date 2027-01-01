@@ -570,9 +570,9 @@ https://vmttv.dpdns.org/tv360?id=184
 #EXTINF:-1 tvg-id="ON潮流台 (1080p)" tvg-name="ON潮流台 (1080p)" tvg-logo="https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/VTVCab17%20-%20ON%20Trending%20TV.png" group-title="越南",ON潮流台 (1080p)
 https://vmttv.dpdns.org/tv360?id=186
 #EXTINF:-1 tvg-id="ON Vie电视剧台 (1080i)" tvg-name="ON Vie电视剧台 (1080i)" tvg-logo="https://i.ibb.co/VptvgFVx/IMG-2530.webp" group-title="越南",ON Vie电视剧台 (1080i)
-https://dethich.pw/vtvcab19/index.m3u8
+https://tv.vietanhtv.top/vieon/vieon.php?id=vie-dramas-hd
 #EXTINF:-1 tvg-id="ON Vie娱乐台 (1080p)" tvg-name="ON Vie娱乐台 (1080p)" tvg-logo="https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/VTVCab1%20-%20ON%20Vie%20GI%E1%BA%A2I%20TR%C3%8D.png" group-title="越南",ON Vie娱乐台 (1080p)
-https://dethich.pw/vtvcab1/index.m3u8
+https://tv.vietanhtv.top/vieon/vieon.php?id=vie-giai-tri-hd
 #EXTINF:-1 tvg-id="户外频道 (1080p)" tvg-name="户外频道 (1080p)" tvg-logo="https://i.imgur.com/Kh4MWaY.png" group-title="越南",户外频道 (1080p)
 https://vmttv.dpdns.org/tv360?id=216
 #EXTINF:-1 tvg-id="SCTV2台 (720p)" tvg-name="SCTV2台 (720p)" tvg-logo="https://i.imgur.com/8i5DXIg.png" group-title="越南",SCTV2台 (720p)
@@ -616,7 +616,7 @@ https://amg01868-amg01868c3-tvbanywhere-us-4491.playouts.now.amagi.tv/playlist/a
 #EXTINF:-1 tvg-id="UniquelyThai.vn@SD" tvg-logo="https://i.imgur.com/cTSDB8O.png" group-title="越南",Uniquely Thai (720p)
 https://livefta.malimarcdn.com/ftaedge00/uniquely.sdp/playlist.m3u8
 #EXTINF:-1 tvg-id="永隆电视台1台 (720p)" tvg-name="永隆电视台1台 (720p)" tvg-logo="https://i.imgur.com/5YFsqPx.png" group-title="越南",永隆电视台1台 (720p)
-https://dethich.pw/thvl1/index.m3u8
+https://tv.vietanhtv.top/vieon/vieon.php?id=thvl1-hd
 #EXTINF:-1 tvg-id="永隆电视台4台 (720p)" tvg-name="永隆电视台4台 (720p)" tvg-logo="https://i.imgur.com/ARhIkvR.png" group-title="越南",永隆电视台4台 (720p)
 https://tv.vietanhtv.top/vieon/vieon.php?id=thvl4-hd
 #EXTINF:-1 tvg-id="永隆电视台5台 (1080p)" tvg-name="永隆电视台5台 (1080p)" tvg-logo="https://raw.githubusercontent.com/HaNoiIPTV/HaNoiIPTV.m3u/refs/heads/master/Truy%E1%BB%81n%20h%C3%ACnh%20V%C4%A9nh%20Long%205%20HD.png" group-title="越南",永隆电视台5台 (1080p)
@@ -1074,7 +1074,7 @@ https://jwcdnqx.hebyun.com.cn/live/hdkj/1500k/tzwj_video.m3u8
 #EXTINF:-1 tvg-name="邯郸科教" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/fanmingming/live/main/tv/邯郸科教.png" group-title="地方台",邯郸科教
 https://jwcdnqx.hebyun.com.cn/live/hdkj/1500k/tzwj_video.m3u8
 #EXTINF:-1 tvg-name="金川乡村" tvg-logo="https://live.fanmingming.cn/tv/金川乡村.png" group-title="地方台",金川乡村
-http://live.jinchuanrmt.com:90/live/jcxc.m3u8?zsicd
+http://139.203.180.9:90/live/jcxc.m3u8
 #EXTINF:-1 tvg-id="金鹰卡通" tvg-name="金鹰卡通" tvg-logo="https://live.fanmingming.com/tv/%E9%87%91%E9%B9%B0%E5%8D%A1%E9%80%9A.png" group-title="地方台",金鹰卡通
 http://dassby.qqff.top:99/live/%E9%87%91%E9%B9%B0%E5%8D%A1%E9%80%9A/index.m3u8
 #EXTINF:-1 tvg-name="镇江新闻综合" tvg-logo="https://gh-proxy.com/https://raw.githubusercontent.com/fanmingming/live/main/tv/镇江新闻综合.png" group-title="地方台",镇江新闻综合
