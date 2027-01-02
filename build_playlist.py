@@ -804,7 +804,7 @@ SOURCE_OVERRIDES = {
     "WorkpointTV": "https://live-us1.thaimomo.com/live-as/chworkpointt-3/playlist.m3u8",  # 2026-12-20 体检新坏：Rumble 官方直播间已结束、子播单全404，全球无1080p真直播替源（v2h泰国限定403、AIS/3BB DASH+DRM）；换回 thaimomo 最高档 -3，1024x576约2.22Mbps、10s分片拉1.7-2.0s，两帧LIVE台标曼谷时钟吻合真直播。576p兜底，官方开新1080直播间再换回。
     "13SiamThai": "https://live.x2.co.th/live/13livetv-th_480p/index.m3u8",
     "BoonniyomTV": "https://live.x2.co.th/live/bntv_480p/index.m3u8",
-    "ThaiParliamentTelevision": "https://tv-live.tpchannel.org/live/tv_480p.m3u8?vhost=tv-live.tpchannel.org",
+    "ThaiParliamentTelevision": "https://ch1-live.tpchannel.org/live/channel1.m3u8",
     # 2026-11-14 13:2x 换源（非码率问题）：CCTV-1 播放正常，证明用户线路没问题，
     # 是 thaimomo 服务器本身脆弱（分片窗口仅 1-3 个、90 秒过期）。以下 3 台换到
     # 其他主机（均实测可用）：ThaiPBS->ByteArk 480p（600 分片大窗口）；
@@ -850,23 +850,23 @@ SOURCE_OVERRIDES = {
     # 2026-12-23 体检：freem3u整站502越南17台全灭，16台换源帧验1080p真节目
     # （vmttv解析器id与freem3u vid同号、间歇404起播慢待手机测；HTV5/Vie两台
     # dethich优先；ON BiBi duckdns直连起播快；广南已并入岘港、2026-12-23 用户同意删条目（EXCLUDE_KEYS））
-    "AsianFoodNetworkVietnam": "https://vmttv.dpdns.org/tv360?id=215",
+    "AsianFoodNetworkVietnam": "https://freem3u.xyz/api/live/play.m3u8?vid=215",
     "HTV5": "https://dethich.pw/htv5/index.m3u8",
     "ONBiBi": "http://tldigital-vtvcab-tl4941320.duckdns.org:18080/263.m3u8?AdaptiveType=HLS",
-    "ONCine": "https://vmttv.dpdns.org/tv360?id=176",
-    "ONEChannel": "https://vmttv.dpdns.org/tv360?id=182",
-    "ONInfoTV": "https://vmttv.dpdns.org/tv360?id=189",
-    "ONKids": "https://vmttv.dpdns.org/tv360?id=179",
-    "ONLife": "https://vmttv.dpdns.org/tv360?id=188",
-    "ONMovies": "https://vmttv.dpdns.org/tv360?id=181",
-    "ONMusic": "https://vmttv.dpdns.org/tv360?id=185",
-    "ONStyleTV": "https://vmttv.dpdns.org/tv360?id=184",
-    "ONTrendingTV": "https://vmttv.dpdns.org/tv360?id=186",
+    "ONCine": "https://freem3u.xyz/api/live/play.m3u8?vid=176",
+    "ONEChannel": "https://freem3u.xyz/api/live/play.m3u8?vid=182",
+    "ONInfoTV": "https://freem3u.xyz/api/live/play.m3u8?vid=189",
+    "ONKids": "https://freem3u.xyz/api/live/play.m3u8?vid=179",
+    "ONLife": "https://freem3u.xyz/api/live/play.m3u8?vid=188",
+    "ONMovies": "https://freem3u.xyz/api/live/play.m3u8?vid=181",
+    "ONMusic": "https://freem3u.xyz/api/live/play.m3u8?vid=185",
+    "ONStyleTV": "https://freem3u.xyz/api/live/play.m3u8?vid=184",
+    "ONTrendingTV": "https://freem3u.xyz/api/live/play.m3u8?vid=186",
     "CaoBangTV": "https://vtvgolive-ott4.vtvdigital.vn/live/caobangtv/playlist.m3u8",  # 2026-12-24 thingnet后端404；VTV ott4帧验CRTV台标720最高档起播5/5
     "ONVieDramas": "https://tv.vietanhtv.top/vieon/vieon.php?id=vie-dramas-hd",  # 2027-01-01 dethich404；vietanhtv10/10 1080p帧验ON Vie DRAMAS越南语,
     "ONVieGiaiTri": "https://tv.vietanhtv.top/vieon/vieon.php?id=vie-giai-tri-hd",  # 2027-01-01 dethich404；vietanhtv10/10 1080p帧验ON Vie GIAI TRI越南语,
-    "OutdoorChannelVietnam": "https://vmttv.dpdns.org/tv360?id=216",
-    "VinhLongTV5": "https://vmttv.dpdns.org/tv360?id=91",
+    "OutdoorChannelVietnam": "https://freem3u.xyz/api/live/play.m3u8?vid=216",
+    "VinhLongTV5": "https://freem3u.xyz/api/live/play.m3u8?vid=91",
     "ABCNewsLive": "https://pb-0n3n2ej0w8pl9.akamaized.net/ABCNewsLive_Disney.m3u8",  # 2026-12-23 Xumo 504，换ABC/Disney官方Akamai 1080p HEVC帧验真节目
 }
 
